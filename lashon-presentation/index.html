@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שני צדדים, מטבע אחד – עבודה בלשון</title>
+<link rel="stylesheet" href="assets/reveal/reset.css">
+<link rel="stylesheet" href="assets/reveal/reveal.css">
+<style>
+/* ---------- Fonts (vendored, work offline) ---------- */
+@font-face{font-family:"Frank Ruhl Libre";font-weight:400;src:url(assets/fonts/frank-ruhl-libre-hebrew-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Frank Ruhl Libre";font-weight:500;src:url(assets/fonts/frank-ruhl-libre-hebrew-500-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Frank Ruhl Libre";font-weight:700;src:url(assets/fonts/frank-ruhl-libre-hebrew-700-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Frank Ruhl Libre";font-weight:900;src:url(assets/fonts/frank-ruhl-libre-hebrew-900-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Rubik";font-weight:400;src:url(assets/fonts/rubik-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:block}
+@font-face{font-family:"Rubik";font-weight:400;src:url(assets/fonts/rubik-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:block}
+@font-face{font-family:"Rubik";font-weight:500;src:url(assets/fonts/rubik-hebrew-500-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:block}
+@font-face{font-family:"Rubik";font-weight:500;src:url(assets/fonts/rubik-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:block}
+@font-face{font-family:"Rubik";font-weight:700;src:url(assets/fonts/rubik-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:block}
+@font-face{font-family:"Rubik";font-weight:700;src:url(assets/fonts/rubik-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:block}
+@font-face{font-family:"Rubik";font-weight:800;src:url(assets/fonts/rubik-hebrew-800-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:block}
+@font-face{font-family:"Rubik";font-weight:800;src:url(assets/fonts/rubik-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:block}
+
+/* ---------- Design tokens ---------- */
+:root{
+  --paper:#F6EFE3; --paper-2:#EFE4D1; --ink:#1E1B2E; --ink-soft:#4A4458;
+  --gold:#E0A23B; --gold-deep:#A86F12; --gold-tint:#FBEBC9;
+  --teal:#1F6F78; --teal-deep:#124A51; --teal-tint:#D4ECEC;
+  --coral:#E2574C;
+  --side:var(--ink); --side-deep:var(--ink); --side-tint:#fff;
+  --serif:"Frank Ruhl Libre", "David", serif;
+  --sans:"Rubik", "Arial Hebrew", Arial, sans-serif;
+  --radius:28px;
+  --shadow:0 2px 0 rgba(30,27,46,.06), 0 18px 40px -18px rgba(30,27,46,.35);
+}
+html,body{background:var(--paper)}
+.reveal{font-family:var(--sans);color:var(--ink);font-size:34px;line-height:1.45}
+.reveal .slides{text-align:right}
+.reveal .slides>section{height:100%;padding:0!important;box-sizing:border-box}
+section[data-side="a"]{--side:var(--gold);--side-deep:var(--gold-deep);--side-tint:var(--gold-tint)}
+section[data-side="b"]{--side:var(--teal);--side-deep:var(--teal-deep);--side-tint:var(--teal-tint)}
+
+/* Paper background with soft blobs + grain */
+.reveal .backgrounds{background:
+  radial-gradient(900px 600px at 95% 0%, rgba(224,162,59,.18), transparent 60%),
+  radial-gradient(900px 700px at 0% 100%, rgba(31,111,120,.16), transparent 60%),
+  var(--paper)}
+.reveal .backgrounds::after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- Fixed chrome: kicker + title always in the same place ---------- */
+.head{position:absolute;top:64px;right:120px;left:120px}
+.kicker{display:inline-flex;align-items:center;gap:12px;font:700 24px/1 var(--sans);letter-spacing:.02em;
+  color:var(--side-deep);background:var(--side-tint);padding:10px 18px 10px 20px;border-radius:999px}
+.kicker::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--side)}
+.title{font:900 74px/1.1 var(--serif);margin:18px 0 0;color:var(--ink)}
+.title em{font-style:normal;color:var(--side-deep)}
+.body{position:absolute;top:270px;right:120px;left:120px;bottom:110px;display:flex;flex-direction:column;justify-content:center;gap:34px}
+
+/* Slide number badge (coin) */
+.reveal .slide-number{right:auto!important;left:44px!important;bottom:34px!important;top:auto!important;background:none!important;
+  font:800 22px/1 var(--sans)!important;color:var(--ink)!important;width:58px;height:58px;border-radius:50%;
+  display:grid!important;place-items:center;padding:0!important;
+  background:radial-gradient(circle at 35% 30%, #fff6dc, var(--gold) 55%, var(--gold-deep))!important;
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.45), 0 6px 14px -6px rgba(0,0,0,.5)}
+.reveal.side-b .slide-number{background:radial-gradient(circle at 35% 30%, #e6fbfb, #3a99a3 55%, var(--teal-deep))!important;color:#fff!important}
+.reveal .progress{height:8px;color:var(--ink);background:rgba(30,27,46,.08)}
+.reveal.side-a .progress{color:var(--gold)} .reveal.side-b .progress{color:var(--teal)}
+.reveal .controls{color:var(--ink);right:auto;left:120px;bottom:30px}
+.footer-mark{position:absolute;bottom:44px;right:120px;font:500 20px/1 var(--sans);color:var(--ink-soft);opacity:.7}
+
+/* ---------- Building blocks ---------- */
+.card{background:#fffdf8;border-radius:var(--radius);box-shadow:var(--shadow);padding:38px 42px;position:relative;border:2px solid rgba(30,27,46,.06)}
+.card.side{border-color:var(--side);}
+.row{display:flex;gap:34px}
+.row>*{flex:1}
+.ico{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;background:var(--side-tint);color:var(--side-deep);flex:none}
+.ico svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.big-quote{font:900 96px/1.15 var(--serif);margin:0;color:var(--ink)}
+.q{font-family:var(--serif);font-weight:700}
+mark{background:linear-gradient(transparent 55%, var(--side-tint) 55%);color:var(--side-deep);font-weight:700;padding:0 4px;border-radius:4px}
+.lead{font:500 40px/1.45 var(--sans);margin:0}
+.muted{color:var(--ink-soft)}
+.chip{display:inline-flex;align-items:center;gap:10px;font:700 26px/1 var(--sans);padding:14px 22px;border-radius:999px;background:var(--side-tint);color:var(--side-deep)}
+.chip.a{background:var(--gold-tint);color:var(--gold-deep)} .chip.b{background:var(--teal-tint);color:var(--teal-deep)}
+
+/* Entrance animation (staggered) */
+.reveal .slides section .rise{opacity:0;transform:translateY(28px)}
+.reveal .slides section.present .rise{animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d,0) * 120ms + 150ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.reveal .slides section.present .pop{animation:pop .9s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--d,0) * 120ms + 150ms)}
+@keyframes pop{from{opacity:0;transform:scale(.7) rotate(-6deg)}to{opacity:1;transform:none}}
+.reveal .fragment.lift{opacity:0;transform:translateY(30px) scale(.97);transition:all .55s cubic-bezier(.2,.8,.2,1)}
+.reveal .fragment.lift.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  .reveal .slides section .rise,.reveal .slides section.present .pop{animation:none!important;opacity:1!important;transform:none!important}
+}
+
+/* ---------- 1. Cover ---------- */
+.cover{position:absolute;inset:0;display:grid;grid-template-columns:1fr 820px;align-items:center}
+.cover-text{padding-right:130px}
+.eyebrow{font:700 28px/1 var(--sans);color:var(--ink-soft);letter-spacing:.04em}
+.cover h1{font:900 150px/1.0 var(--serif);margin:24px 0 30px;color:var(--ink)}
+.cover h1 .g{color:var(--gold-deep)} .cover h1 .t{color:var(--teal)}
+.cover .pair{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.cover .pair .chip{font-size:32px;font-family:var(--serif);font-weight:700;padding:16px 28px}
+.presenters{margin-top:56px;display:flex;align-items:center;gap:18px;font:500 32px/1.3 var(--sans)}
+.presenters b{font-weight:800}
+.presenters .dot{width:56px;height:56px;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:var(--paper)}
+.presenters .dot svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2}
+.coin-stage{position:relative;height:820px;display:grid;place-items:center}
+.coin-stage::before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;
+  background:radial-gradient(circle, rgba(224,162,59,.45), rgba(224,162,59,0) 65%);filter:blur(10px)}
+.coin-stage::after{content:"";position:absolute;bottom:70px;width:420px;height:46px;border-radius:50%;background:radial-gradient(rgba(30,27,46,.28),transparent 70%)}
+.coin-stage video,.coin-stage img{position:relative;width:760px;height:760px;object-fit:contain;z-index:1}
+
+/* ---------- 2. Agenda ---------- */
+.agenda{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;position:relative}
+.agenda::before{content:"";position:absolute;top:66px;right:8%;left:8%;height:4px;border-radius:4px;
+  background:linear-gradient(to left, var(--gold), var(--teal))}
+.agenda .step{display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;position:relative}
+.agenda .num{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;font:900 60px/1 var(--serif);color:var(--ink);
+  background:radial-gradient(circle at 35% 30%, #fff6dc, var(--gold) 60%, var(--gold-deep));box-shadow:inset 0 0 0 6px rgba(255,255,255,.4), var(--shadow)}
+.agenda .step.b .num{background:radial-gradient(circle at 35% 30%, #e6fbfb, #3a99a3 60%, var(--teal-deep));color:#fff}
+.agenda .step.mix .num{background:conic-gradient(from 180deg, var(--gold) 0 50%, var(--teal) 50% 100%);color:#fff}
+.agenda .lbl{font:700 32px/1.25 var(--sans)}
+.agenda .sub{font:400 24px/1.35 var(--sans);color:var(--ink-soft)}
+
+/* ---------- 3. The pair ---------- */
+.pair-grid{display:grid;grid-template-columns:1fr 150px 1fr;align-items:stretch}
+.pcard{border-radius:36px;padding:46px 46px 40px;color:var(--ink);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:24px}
+.pcard.a{background:linear-gradient(160deg,#fff4dc, var(--gold-tint));border:3px solid var(--gold)}
+.pcard.b{background:linear-gradient(160deg,#e9f7f7, var(--teal-tint));border:3px solid var(--teal)}
+.pcard .tag{align-self:flex-start;font:800 28px/1 var(--sans);padding:14px 22px;border-radius:999px;color:#fff;display:inline-flex;gap:10px;align-items:center}
+.pcard.a .tag{background:var(--gold-deep)} .pcard.b .tag{background:var(--teal)}
+.pcard .tag svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:3}
+.pcard .q{font-size:64px;line-height:1.15;margin:0}
+.pcard .note{font:500 30px/1.4 var(--sans);color:var(--ink-soft);margin:0}
+.pcard .note b{color:var(--ink)}
+.link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.link .eq{width:104px;height:104px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:900 58px/1 var(--serif)}
+.link small{font:700 22px/1.2 var(--sans);color:var(--ink-soft);text-align:center}
+.words-eq{display:flex;align-items:center;justify-content:center;gap:24px;font:700 46px/1 var(--serif)}
+.words-eq span.w{padding:16px 30px;border-radius:20px;background:#fffdf8;box-shadow:var(--shadow)}
+.words-eq span.w.a{color:var(--gold-deep)} .words-eq span.w.b{color:var(--teal)}
+.words-eq span.op{color:var(--ink-soft);font-size:56px}
+
+/* ---------- Dividers ---------- */
+.divider{position:absolute;inset:0;display:grid;grid-template-columns:1fr 760px;align-items:center}
+.divider .txt{padding-right:130px}
+.divider .huge-num{font:900 300px/0.8 var(--serif);color:var(--side);opacity:.95;margin:0}
+.divider .label{font:800 40px/1 var(--sans);color:var(--side-deep);margin:10px 0 26px}
+.divider .big-quote{font-size:120px}
+.divider .face{position:relative;display:grid;place-items:center;height:760px}
+.divider .face::before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,var(--side-tint),transparent 68%)}
+.divider .face img{position:relative;width:680px;height:680px;object-fit:contain;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px) rotate(-2deg)}}
+
+/* ---------- Meaning slides ---------- */
+.meaning{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:stretch}
+.statement{background:var(--ink);color:var(--paper);border-radius:36px;padding:56px 58px;display:flex;flex-direction:column;justify-content:center;gap:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.statement::after{content:"”";position:absolute;left:36px;top:-30px;font:900 300px/1 var(--serif);color:var(--side);opacity:.22}
+.statement .s-lbl{font:700 26px/1 var(--sans);color:var(--side)}
+.statement p{margin:0;font:700 56px/1.3 var(--serif)}
+.statement .full{font:400 30px/1.5 var(--sans);color:#d9d3c7}
+.gloss{display:flex;flex-direction:column;gap:20px}
+.gloss .g-title{font:800 28px/1 var(--sans);color:var(--ink-soft);display:flex;align-items:center;gap:10px}
+.gloss .g-title svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2}
+.term{background:#fffdf8;border-radius:24px;padding:22px 28px;box-shadow:var(--shadow);border-right:10px solid var(--side)}
+.term dt{font:900 44px/1.1 var(--serif);color:var(--side-deep)}
+.term dd{margin:6px 0 0;font:400 28px/1.4 var(--sans)}
+
+/* ---------- Context cards ---------- */
+.ctx-intro{font:500 36px/1.45 var(--sans);margin:0;background:#fffdf8;border-radius:24px;padding:26px 34px;box-shadow:var(--shadow);display:flex;align-items:center;gap:22px}
+.ctx-intro .ico{width:64px;height:64px}
+.ctx{display:grid;gap:28px}
+.ctx.c3{grid-template-columns:repeat(3,1fr)} .ctx.c4{grid-template-columns:repeat(4,1fr)}
+.ctx .card{display:flex;flex-direction:column;gap:22px;align-items:flex-start;padding:40px 36px}
+.ctx .card h3{margin:0;font:800 40px/1.2 var(--sans)}
+.ctx .card p{margin:0;font:400 28px/1.45 var(--sans);color:var(--ink-soft)}
+.ctx .card .ico{width:96px;height:96px;border-radius:28px}
+.ctx .card .ico svg{width:54px;height:54px}
+.ctx.no .card .ico{position:relative}
+.ctx.no .card .ico::after{content:"";position:absolute;inset:12px;border:5px solid var(--coral);border-radius:50%;
+  background:linear-gradient(45deg, transparent calc(50% - 3px), var(--coral) calc(50% - 3px) calc(50% + 3px), transparent calc(50% + 3px))}
+
+/* ---------- Source slides ---------- */
+.crumbs{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.crumb{display:flex;flex-direction:column;gap:6px;background:#fffdf8;border-radius:24px;padding:22px 30px;box-shadow:var(--shadow);min-width:180px}
+.crumb small{font:700 22px/1 var(--sans);color:var(--ink-soft)}
+.crumb b{font:900 50px/1.1 var(--serif);color:var(--side-deep)}
+.crumb-sep{font:700 40px/1 var(--sans);color:var(--side)}
+.scroll{position:relative;background:linear-gradient(#fbf3e2,#f3e6cc);border-radius:20px;padding:44px 64px;box-shadow:var(--shadow);border:2px solid rgba(168,111,18,.25)}
+.scroll::before,.scroll::after{content:"";position:absolute;top:-14px;bottom:-14px;width:26px;border-radius:14px;background:linear-gradient(90deg,#7a4e12,#c48a33,#7a4e12)}
+.scroll::before{right:-12px} .scroll::after{left:-12px}
+.scroll .who{display:flex;align-items:center;gap:18px;font:700 30px/1.2 var(--sans);color:var(--ink-soft)}
+.scroll .who .avatar{width:70px;height:70px;border-radius:50%;background:var(--side);display:grid;place-items:center;color:#fff;font:900 34px/1 var(--serif)}
+.scroll blockquote{margin:16px 0 0;font:900 76px/1.2 var(--serif);color:var(--ink)}
+.src-line{font:400 26px/1.5 var(--sans);color:var(--ink-soft);margin:0}
+.src-line b{color:var(--ink)}
+.explain{display:flex;gap:20px;align-items:center;font:500 30px/1.45 var(--sans);margin:0}
+.aramaic{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:14px 18px;margin-top:22px}
+.aramaic div{background:#fffdf8;border-radius:18px;padding:14px 22px;text-align:center;box-shadow:0 8px 18px -12px rgba(0,0,0,.4)}
+.aramaic .ar{font:900 44px/1.1 var(--serif);color:var(--teal-deep)}
+.aramaic .he{font:500 24px/1.2 var(--sans);color:var(--ink-soft);margin-top:6px}
+
+/* ---------- Example sentences ---------- */
+.examples{display:flex;flex-direction:column;gap:28px}
+.ex{display:flex;gap:30px;align-items:center;background:#fffdf8;border-radius:28px;padding:30px 38px;box-shadow:var(--shadow)}
+.ex .n{flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font:900 44px/1 var(--serif);color:#fff;background:var(--side)}
+.ex p{margin:0;font:500 38px/1.45 var(--sans)}
+
+/* ---------- Comic ---------- */
+.comic{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;height:100%}
+.panel{background:#fffdf8;border:4px solid var(--ink);border-radius:22px;position:relative;display:flex;flex-direction:column;overflow:visible;box-shadow:8px 8px 0 var(--ink)}
+.panel .pn{position:absolute;top:-22px;right:18px;width:50px;height:50px;border-radius:50%;background:var(--teal);color:#fff;font:900 28px/50px var(--serif);text-align:center;border:3px solid var(--ink)}
+.panel svg.scene{width:100%;height:330px;display:block;margin-top:auto;background:linear-gradient(transparent 55%, rgba(31,111,120,.08) 55%);border-radius:0 0 18px 18px}
+.panel .cap{font:500 27px/1.4 var(--sans);padding:24px 24px 0;margin:0}
+.panel .cap b{font-weight:800}
+.bubble{position:relative;margin:18px 18px 0;background:#fff;border:3px solid var(--ink);border-radius:26px;padding:16px 20px;font:700 25px/1.4 var(--serif)}
+.bubble::after{content:"";position:absolute;bottom:-20px;left:46%;width:30px;height:30px;background:#fff;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg) skew(10deg,10deg)}
+.bubble.gold{background:var(--gold-tint)} .bubble.gold::after{background:var(--gold-tint)}
+.bubble.small{font:700 25px/1.35 var(--sans)}
+
+/* ---------- Comparison table ---------- */
+table.cmp{width:100%;border-collapse:separate;border-spacing:0 12px;font-size:30px}
+table.cmp th,table.cmp td{padding:16px 28px;text-align:right;vertical-align:middle}
+table.cmp thead th{font:900 44px/1.15 var(--serif);border-radius:20px 20px 0 0}
+table.cmp thead th.a{background:var(--gold);color:var(--ink)} table.cmp thead th.b{background:var(--teal);color:#fff}
+table.cmp tbody th{font:800 28px/1.3 var(--sans);color:var(--ink-soft);width:240px;background:transparent}
+table.cmp tbody td{background:#fffdf8;font-weight:500}
+table.cmp tbody td.a{border-right:8px solid var(--gold)} table.cmp tbody td.b{border-right:8px solid var(--teal)}
+table.cmp tbody tr.common td{background:var(--ink);color:var(--paper);text-align:center;font:700 32px/1.3 var(--sans);border-radius:20px}
+
+/* ---------- Cubes ---------- */
+.cubes-grid{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;gap:26px}
+.cubes-grid video,.cubes-grid img{width:100%;height:640px;object-fit:contain}
+.list-side{display:flex;flex-direction:column;gap:18px}
+.list-side h3{margin:0 0 6px;font:900 50px/1 var(--serif)}
+.list-side.a h3{color:var(--gold-deep)} .list-side.b h3{color:var(--teal)}
+.pill{display:flex;align-items:center;gap:16px;background:#fffdf8;border-radius:20px;padding:18px 24px;box-shadow:var(--shadow);font:700 34px/1.2 var(--sans)}
+.pill i{font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:28px;flex:none}
+.list-side.a .pill i{background:var(--gold-deep)} .list-side.b .pill i{background:var(--coral)}
+
+/* ---------- Quiz ---------- */
+.quiz{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.qcard{background:#fffdf8;border-radius:30px;box-shadow:var(--shadow);padding:36px 34px;display:flex;flex-direction:column;gap:22px;min-height:520px}
+.qcard .qn{font:800 24px/1 var(--sans);color:var(--ink-soft)}
+.qcard .sit{font:500 33px/1.45 var(--sans);margin:0}
+.qcard .ans{margin-top:auto;border-radius:22px;padding:22px 24px;font:700 28px/1.4 var(--sans)}
+.qcard .ans.a{background:var(--gold-tint);color:var(--gold-deep)}
+.qcard .ans.b{background:var(--teal-tint);color:var(--teal-deep)}
+.qcard .ans.ab{background:linear-gradient(110deg,var(--gold-tint) 0 50%,var(--teal-tint) 50% 100%);color:var(--ink)}
+.qcard .ans .q{font-size:32px;display:block;margin-bottom:4px}
+.qcard:has(.ans.visible) .hint{display:none}
+.qcard .hint{margin-top:auto;font:500 24px/1 var(--sans);color:var(--ink-soft);display:flex;align-items:center;gap:10px}
+.qmark{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--coral);color:#fff;font:900 42px/1 var(--serif);margin-left:14px;vertical-align:middle}
+
+/* ---------- Summary ---------- */
+.summary{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:40px;padding:0 160px}
+.halves{display:flex;align-items:center;gap:0}
+.half{width:230px;height:460px;display:flex;align-items:center;justify-content:center;font:900 40px/1.1 var(--serif);padding:0 30px;box-sizing:border-box}
+.half.a{border-radius:0 230px 230px 0;background:radial-gradient(circle at 0% 50%, #fff6dc, var(--gold) 55%, var(--gold-deep));color:var(--ink);order:1}
+.half.b{border-radius:230px 0 0 230px;background:radial-gradient(circle at 100% 50%, #e6fbfb, #3a99a3 55%, var(--teal-deep));color:#fff;order:2}
+.reveal .slides section.present .half.a{animation:joinA 1.1s cubic-bezier(.2,.8,.2,1) both .2s}
+.reveal .slides section.present .half.b{animation:joinB 1.1s cubic-bezier(.2,.8,.2,1) both .2s}
+@keyframes joinA{from{transform:translateX(220px);opacity:0}} @keyframes joinB{from{transform:translateX(-220px);opacity:0}}
+.summary-wrap .rule-k{font:800 36px/1 var(--sans);color:var(--coral);letter-spacing:.03em}
+.summary-wrap .rule{font:900 82px/1.2 var(--serif);margin:0}
+.summary-wrap{display:grid;grid-template-columns:auto 1fr;gap:90px;align-items:center;text-align:right}
+.summary-wrap .rule-k{margin-bottom:18px}
+
+/* ---------- CSS fallback when 3D renders are missing ---------- */
+.css-coin{position:relative;width:560px;height:560px;perspective:1600px;z-index:1}
+.css-coin .spin{position:absolute;inset:0;transform-style:preserve-3d;animation:coinspin 6s cubic-bezier(.6,0,.4,1) infinite}
+.css-coin.static .spin{animation:none}
+.css-coin.static.b .spin{transform:rotateY(180deg)}
+.css-coin .f{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(circle at 32% 28%, #fff3cf 0, #f2be58 22%, #E0A23B 48%, #a86f12 100%);
+  box-shadow:inset 0 0 0 14px #c68a2a, inset 0 0 0 20px #f6d58a, 0 40px 60px -30px rgba(0,0,0,.5)}
+.css-coin .f span{width:68%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:900 64px/1.15 var(--serif);color:#f6d58a;
+  box-shadow:0 0 0 6px #f6d58a}
+.css-coin .fa span{background:radial-gradient(circle at 40% 30%, #3a3552, #1E1B2E)}
+.css-coin .fb{transform:rotateY(180deg)} .css-coin .fb span{background:radial-gradient(circle at 40% 30%, #2c8b95, #124A51);font-size:50px}
+@keyframes coinspin{0%,30%{transform:rotateY(0)}50%,80%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+.css-cubes{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;padding:40px;perspective:1200px}
+.css-cubes div{aspect-ratio:1;border-radius:34px;display:grid;place-items:center;text-align:center;font:800 40px/1.15 var(--sans);
+  box-shadow:inset 0 -14px 0 rgba(0,0,0,.18), 0 26px 40px -22px rgba(0,0,0,.6);animation:wob 5s ease-in-out infinite}
+.css-cubes .a{background:linear-gradient(150deg,#f6cd78,#E0A23B 60%,#b9801f);color:var(--ink)}
+.css-cubes .b{background:linear-gradient(150deg,#3a99a3,#1F6F78 60%,#124A51);color:var(--paper)}
+.css-cubes div:nth-child(2n){animation-delay:-1.3s} .css-cubes div:nth-child(3n){animation-delay:-2.6s}
+@keyframes wob{50%{transform:rotateX(14deg) rotateY(-22deg) translateY(-10px)}}
+
+/* ---------- Thanks ---------- */
+.thanks{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center}
+.thanks h2{font:900 190px/1 var(--serif);margin:0}
+.thanks h2 .g{color:var(--gold-deep)} .thanks h2 .t{color:var(--teal)}
+.thanks p{margin:0;font:500 40px/1.4 var(--sans)}
+.thanks img{width:300px;height:300px;object-fit:contain}
+</style>
+</head>
+<body>
+
+<!-- Icon sprite (lucide-style strokes) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14"/><path d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 13 6 6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9 8l6 6M15 8l-6 6"/></symbol>
+  <symbol id="i-laugh" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M18 13a6 6 0 0 1-12 0Z"/><path d="M9 9h.01M15 9h.01"/></symbol>
+  <symbol id="i-push" viewBox="0 0 24 24"><path d="M18 15h-6v4l-7-7 7-7v4h6v6z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 10V8a2 2 0 0 1 4 0v4a8 8 0 0 1-8 8h-1a6 6 0 0 1-5-3l-2-4a1.5 1.5 0 0 1 2.6-1.5L5 14V7a2 2 0 0 1 4 0"/></symbol>
+</svg>
+
+<div class="reveal">
+<div class="slides">
+
+<!-- ============ 1. שער ============ -->
+<section data-side="a" data-transition="fade">
+  <div class="cover">
+    <div class="cover-text">
+      <div class="eyebrow rise" style="--d:0">עבודה בלשון · כיתה ט׳ · צמד פתגמים</div>
+      <h1 class="rise" style="--d:1"><span class="g">שני צדדים,</span><br><span class="t">מטבע אחד</span></h1>
+      <div class="pair">
+        <span class="chip a rise" style="--d:2">״ואהבת לרעך כמוך״</span>
+        <span class="chip b rise" style="--d:3">״מה ששנוא עליך אל תעשה לחברך״</span>
+      </div>
+      <div class="presenters rise" style="--d:4">
+        <span class="dot"><svg><use href="#i-users"/></svg></span>
+        <span>מגישים: <b>יואב אורון</b> ו<b>שקד אלפסי</b></span>
+      </div>
+    </div>
+    <div class="coin-stage pop" style="--d:2">
+      <video class="three" data-autoplay autoplay loop muted playsinline poster="assets/3d/coin.png">
+        <source src="assets/3d/coin.webm" type="video/webm">
+      </video>
+    </div>
+  </div>
+  <aside class="notes">
+    <b>יואב:</b> שלום לכולם! אני יואב, וזאת שקד. היום נציג לכם צמד של שני פתגמים מפורסמים:
+    ״ואהבת לרעך כמוך״ ו״מה ששנוא עליך אל תעשה לחברך״.
+    קראנו למצגת ״שני צדדים, מטבע אחד״ – כי כמו מטבע, יש לו שני צדדים שונים, אבל זה אותו מטבע.
+    (להצביע על המטבע המסתובב.) בצד אחד – מה כן לעשות, ובצד השני – מה לא לעשות.
+  </aside>
+</section>
+
+<!-- ============ 2. סדר המצגת ============ -->
+<section data-side="a">
+  <div class="head"><span class="kicker rise">לפני שמתחילים</span><h2 class="title rise" style="--d:1">סדר <em>המצגת</em></h2></div>
+  <div class="body">
+    <div class="agenda">
+      <div class="step mix rise" style="--d:2"><div class="num">1</div><div class="lbl">הצמד</div><div class="sub">מה הקשר בין הפתגמים?</div></div>
+      <div class="step rise" style="--d:3"><div class="num">2</div><div class="lbl">ואהבת לרעך כמוך</div><div class="sub">משמעות, הקשר, מקור, משפטים</div></div>
+      <div class="step b rise" style="--d:4"><div class="num">3</div><div class="lbl">מה ששנוא עליך…</div><div class="sub">משמעות, הקשר, מקור, משפטים</div></div>
+      <div class="step b rise" style="--d:5"><div class="num">4</div><div class="lbl">הסיפור של הלל</div><div class="sub">קומיקס בארבעה שלבים</div></div>
+      <div class="step mix rise" style="--d:6"><div class="num">5</div><div class="lbl">השוואה</div><div class="sub">טבלה: במה דומים ובמה שונים</div></div>
+      <div class="step mix rise" style="--d:7"><div class="num">6</div><div class="lbl">שאלה וסיכום</div><div class="sub">אתם עונים!</div></div>
+    </div>
+  </div>
+  <div class="footer-mark">שני צדדים, מטבע אחד</div>
+  <aside class="notes">
+    <b>שקד:</b> ככה תיראה המצגת: קודם נסביר מה הקשר בין שני הפתגמים.
+    אחר כך נעבור על כל פתגם – מה הוא אומר, מתי משתמשים בו, מאיפה הוא בא, ומשפטים לדוגמה.
+    נספר לכם סיפור קצר על הלל בצורת קומיקס, נשווה בין הפתגמים בטבלה, ובסוף – יש לנו שאלה בשבילכם, אז תהיו ערניים!
+  </aside>
+</section>
+
+<!-- ============ 3. הצמד ============ -->
+<section data-side="a">
+  <div class="head"><span class="kicker rise">הצמד</span><h2 class="title rise" style="--d:1">מה <em>הקשר</em> ביניהם?</h2></div>
+  <div class="body" style="gap:40px">
+    <div class="pair-grid">
+      <div class="pcard a rise" style="--d:2">
+        <span class="tag"><svg><use href="#i-check"/></svg>מה כן לעשות</span>
+        <p class="q">״ואהבת לרעך כמוך״</p>
+        <p class="note">אומר לנו <b>מה כן לעשות</b> בשביל אחרים.</p>
+      </div>
+      <div class="link pop" style="--d:4"><div class="eq">+</div><small>אותו נושא:<br>איך להתנהג<br>לאחרים</small></div>
+      <div class="pcard b rise" style="--d:3">
+        <span class="tag"><svg><use href="#i-x"/></svg>מה לא לעשות</span>
+        <p class="q">״מה ששנוא עליך אל תעשה לחברך״</p>
+        <p class="note">אומר לנו <b>מה לא לעשות</b> לאחרים.</p>
+      </div>
+    </div>
+    <div class="words-eq rise" style="--d:5">
+      <span class="w a">״רעך״</span><span class="op">=</span><span class="w b">״חברך״</span><span class="op">=</span><span class="w">החבר שלך</span>
+    </div>
+  </div>
+  <div class="footer-mark">שני צדדים, מטבע אחד</div>
+  <aside class="notes">
+    <b>יואב:</b> למה בחרנו דווקא בשני הפתגמים האלה? כי שניהם מדברים על אותו דבר: איך להתנהג לאחרים.
+    ההבדל הוא שהראשון אומר לנו מה <u>כן</u> לעשות – לאהוב ולדאוג לחבר,
+    והשני אומר מה <u>לא</u> לעשות – לא לעשות לאחרים מה שלא נעים לנו.
+    ועוד דבר מעניין (להצביע למטה): ״רעך״ ו״חברך״ – אלה שתי מילים לאותו דבר: החבר שלך.
+  </aside>
+</section>
+
+<!-- ============ 4. פתגם 1 – פתיח ============ -->
+<section data-side="a" data-transition="convex">
+  <div class="divider">
+    <div class="txt">
+      <p class="huge-num rise">1</p>
+      <div class="label rise" style="--d:1">פתגם ראשון · הצד של ״מה כן״</div>
+      <p class="big-quote rise" style="--d:2">״ואהבת<br>לרעך כמוך״</p>
+    </div>
+    <div class="face pop" style="--d:2"><img src="assets/3d/coin_a.png" alt="צד הזהב של המטבע: ואהבת לרעך כמוך"></div>
+  </div>
+  <aside class="notes">
+    <b>יואב:</b> נתחיל עם הפתגם הראשון – ״ואהבת לרעך כמוך״. זה הצד הזהוב של המטבע: הצד של מה כן לעשות.
+  </aside>
+</section>
+
+<!-- ============ 5. פתגם 1 – משמעות ============ -->
+<section data-side="a">
+  <div class="head"><span class="kicker rise">פתגם 1 · משמעות</span><h2 class="title rise" style="--d:1">מה זה <em>אומר</em>?</h2></div>
+  <div class="body">
+    <div class="meaning">
+      <div class="statement rise" style="--d:2">
+        <span class="s-lbl">במילים פשוטות</span>
+        <p>לדאוג לאחרים כמו שאתה דואג לעצמך.</p>
+        <span class="full">״רעך״ זה החבר שלך, או כל אדם אחר. לדאוג לאחרים כמו שאתה דואג לעצמך.</span>
+      </div>
+      <dl class="gloss">
+        <div class="g-title rise" style="--d:2"><svg><use href="#i-bulb"/></svg>מילים קשות</div>
+        <div class="term rise" style="--d:3"><dt>ואהבת</dt><dd>= תאהב. בלשון התורה זו בקשה (ציווי), לא סיפור על העבר.</dd></div>
+        <div class="term rise" style="--d:4"><dt>רעך</dt><dd>= החבר שלך, או כל אדם אחר.</dd></div>
+        <div class="term rise" style="--d:5"><dt>כמוך</dt><dd>= כמו את עצמך.</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="footer-mark">ואהבת לרעך כמוך</div>
+  <aside class="notes">
+    <b>יואב:</b> מה הפתגם אומר? ״רעך״ זה החבר שלך, או בעצם כל אדם אחר.
+    הפתגם אומר: לדאוג לאחרים כמו שאתה דואג לעצמך.
+    כמה מילים קשות: ״ואהבת״ – נשמע כמו עבר, אבל בתורה זה בעצם בקשה: ״תאהב״. ״רעך״ – החבר שלך. ״כמוך״ – כמו את עצמך.
+  </aside>
+</section>
+
+<!-- ============ 6. פתגם 1 – הקשר ============ -->
+<section data-side="a">
+  <div class="head"><span class="kicker rise">פתגם 1 · הקשר</span><h2 class="title rise" style="--d:1">מתי <em>אומרים</em> את זה?</h2></div>
+  <div class="body">
+    <p class="ctx-intro rise" style="--d:2"><span class="ico"><svg><use href="#i-pointer"/></svg></span>כשמזכירים שצריך לעזור לחבר, לשתף אותו ולהיות נחמדים לאחרים.</p>
+    <div class="ctx c3">
+      <div class="card rise" style="--d:3"><span class="ico"><svg><use href="#i-help"/></svg></span><h3>לעזור לחבר</h3><p>כשמישהו צריך יד – נפל, מתקשה, או לבד.</p></div>
+      <div class="card rise" style="--d:4"><span class="ico"><svg><use href="#i-share"/></svg></span><h3>לשתף אותו</h3><p>לחלק אוכל, ציוד או משחק עם מי שאין לו.</p></div>
+      <div class="card rise" style="--d:5"><span class="ico"><svg><use href="#i-smile"/></svg></span><h3>להיות נחמדים</h3><p>מילה טובה, חיוך, להזמין להצטרף.</p></div>
+    </div>
+  </div>
+  <div class="footer-mark">ואהבת לרעך כמוך</div>
+  <aside class="notes">
+    <b>יואב:</b> מתי משתמשים בפתגם? כשרוצים להזכיר שצריך לעזור לחבר, לשתף אותו ולהיות נחמדים לאחרים.
+    למשל, כשמישהו צריך עזרה, כשיש לנו משהו ואפשר לחלק, או סתם כשאפשר להגיד מילה טובה.
+  </aside>
+</section>
+
+<!-- ============ 7. פתגם 1 – מקור ============ -->
+<section data-side="a">
+  <div class="head"><span class="kicker rise">פתגם 1 · מקור</span><h2 class="title rise" style="--d:1">מאיפה זה <em>בא</em>?</h2></div>
+  <div class="body" style="gap:40px">
+    <div class="crumbs">
+      <div class="crumb rise" style="--d:2"><small>ספר</small><b>התורה</b></div><span class="crumb-sep rise" style="--d:2">‹</span>
+      <div class="crumb rise" style="--d:3"><small>ספר</small><b>ויקרא</b></div><span class="crumb-sep rise" style="--d:3">‹</span>
+      <div class="crumb rise" style="--d:4"><small>פרק</small><b>יט</b></div><span class="crumb-sep rise" style="--d:4">‹</span>
+      <div class="crumb rise" style="--d:5"><small>פסוק</small><b>יח</b></div>
+    </div>
+    <div class="scroll rise" style="--d:6">
+      <div class="who"><span class="avatar">ע</span>רבי עקיבא אמר עליו:</div>
+      <blockquote>״זה כלל גדול בתורה״</blockquote>
+    </div>
+    <p class="src-line rise" style="--d:7"><b>המקור:</b> התורה, ספר ויקרא, פרק יט, פסוק יח. רבי עקיבא אמר עליו: ״זה כלל גדול בתורה״. &nbsp;·&nbsp; <b>כלל גדול</b> = עיקרון חשוב מאוד, שהרבה דברים אחרים נובעים ממנו.</p>
+  </div>
+  <div class="footer-mark">ואהבת לרעך כמוך</div>
+  <aside class="notes">
+    <b>יואב:</b> מאיפה הפתגם? הוא מהתורה – ספר ויקרא, פרק יט, פסוק יח. כלומר, הוא ממש פסוק מהתורה.
+    רבי עקיבא, אחד החכמים הכי גדולים, אמר עליו: ״זה כלל גדול בתורה״ – כלומר, זה אחד הדברים הכי חשובים בתורה כולה.
+  </aside>
+</section>
+
+<!-- ============ 8. פתגם 1 – משפטים ============ -->
+<section data-side="a">
+  <div class="head"><span class="kicker rise">פתגם 1 · דוגמאות</span><h2 class="title rise" style="--d:1">משפטים <em>מהחיים</em></h2></div>
+  <div class="body">
+    <div class="examples">
+      <div class="ex fragment lift"><span class="n">1</span><p>כשדנה נפלה בהפסקה, עזרתי לה לקום ולקחתי אותה לאחות. <mark>ואהבת לרעך כמוך.</mark></p></div>
+      <div class="ex fragment lift"><span class="n">2</span><p>חילקתי את הכריך שלי עם חבר ששכח אוכל, כי <mark>ואהבת לרעך כמוך.</mark></p></div>
+      <div class="ex fragment lift"><span class="n">3</span><p>בכיתה שלנו יש כלל: <mark>ואהבת לרעך כמוך</mark>, ואף אחד לא נשאר לבד בהפסקה.</p></div>
+    </div>
+  </div>
+  <div class="footer-mark">ואהבת לרעך כמוך</div>
+  <aside class="notes">
+    <b>יואב:</b> (כל לחיצה מוסיפה משפט.) הנה שלושה משפטים שהפתגם משולב בהם:
+    1) כשדנה נפלה בהפסקה, עזרתי לה לקום ולקחתי אותה לאחות. ואהבת לרעך כמוך.
+    2) חילקתי את הכריך שלי עם חבר ששכח אוכל, כי ואהבת לרעך כמוך.
+    3) בכיתה שלנו יש כלל: ואהבת לרעך כמוך, ואף אחד לא נשאר לבד בהפסקה.
+    עכשיו שקד תעבור לצד השני של המטבע.
+  </aside>
+</section>
+
+<!-- ============ 9. פתגם 2 – פתיח ============ -->
+<section data-side="b" data-transition="convex">
+  <div class="divider">
+    <div class="txt">
+      <p class="huge-num rise">2</p>
+      <div class="label rise" style="--d:1">פתגם שני · הצד של ״מה לא״</div>
+      <p class="big-quote rise" style="--d:2;font-size:104px">״מה ששנוא עליך<br>אל תעשה לחברך״</p>
+    </div>
+    <div class="face pop" style="--d:2"><img src="assets/3d/coin_b.png" alt="הצד השני של המטבע: מה ששנוא עליך אל תעשה לחברך"></div>
+  </div>
+  <aside class="notes">
+    <b>שקד:</b> ועכשיו – הפכנו את המטבע! הפתגם השני: ״מה ששנוא עליך אל תעשה לחברך״. זה הצד של מה לא לעשות.
+  </aside>
+</section>
+
+<!-- ============ 10. פתגם 2 – משמעות ============ -->
+<section data-side="b">
+  <div class="head"><span class="kicker rise">פתגם 2 · משמעות</span><h2 class="title rise" style="--d:1">מה זה <em>אומר</em>?</h2></div>
+  <div class="body">
+    <div class="meaning">
+      <div class="statement rise" style="--d:2">
+        <span class="s-lbl">במילים פשוטות</span>
+        <p>מה שלא נעים לך שיעשו לך, אל תעשה לאחרים.</p>
+      </div>
+      <dl class="gloss">
+        <div class="g-title rise" style="--d:2"><svg><use href="#i-bulb"/></svg>מילים קשות</div>
+        <div class="term rise" style="--d:3"><dt>שנוא</dt><dd>= משהו ששונאים, שלא אוהבים בכלל.</dd></div>
+        <div class="term rise" style="--d:4"><dt>שנוא עליך</dt><dd>= שאתה שונא, שלא נעים לך.</dd></div>
+        <div class="term rise" style="--d:5"><dt>חברך</dt><dd>= החבר שלך (כמו ״רעך״ בפתגם הראשון).</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="footer-mark">מה ששנוא עליך אל תעשה לחברך</div>
+  <aside class="notes">
+    <b>שקד:</b> מה הפתגם אומר? מה שלא נעים לך שיעשו לך, אל תעשה לאחרים. פשוט מאוד.
+    מילים קשות: ״שנוא״ – משהו שלא אוהבים בכלל. ״שנוא עליך״ – משהו שאתה שונא. ו״חברך״ – החבר שלך, בדיוק כמו ״רעך״ בפתגם הקודם.
+  </aside>
+</section>
+
+<!-- ============ 11. פתגם 2 – הקשר ============ -->
+<section data-side="b">
+  <div class="head"><span class="kicker rise">פתגם 2 · הקשר</span><h2 class="title rise" style="--d:1">מתי <em>אומרים</em> את זה?</h2></div>
+  <div class="body">
+    <p class="ctx-intro rise" style="--d:2"><span class="ico"><svg><use href="#i-pointer"/></svg></span>כשמישהו מעליב, צוחק על אחרים, דוחף או לוקח דברים בלי לשאול.</p>
+    <div class="ctx c4 no">
+      <div class="card rise" style="--d:3"><span class="ico"><svg><use href="#i-msg"/></svg></span><h3>מעליב</h3><p>מילים שפוגעות, בכיתה או בהודעה.</p></div>
+      <div class="card rise" style="--d:4"><span class="ico"><svg><use href="#i-laugh"/></svg></span><h3>צוחק על אחרים</h3><p>ללעוג למישהו מול כולם.</p></div>
+      <div class="card rise" style="--d:5"><span class="ico"><svg><use href="#i-push"/></svg></span><h3>דוחף</h3><p>בתור, במסדרון או במשחק.</p></div>
+      <div class="card rise" style="--d:6"><span class="ico"><svg><use href="#i-box"/></svg></span><h3>לוקח בלי לשאול</h3><p>להשתמש בדברים של מישהו בלי רשות.</p></div>
+    </div>
+  </div>
+  <div class="footer-mark">מה ששנוא עליך אל תעשה לחברך</div>
+  <aside class="notes">
+    <b>שקד:</b> מתי אומרים את הפתגם? כשמישהו מעליב, צוחק על אחרים, דוחף או לוקח דברים בלי לשאול.
+    בעצם, בכל פעם שמישהו עושה לאחר משהו שהוא עצמו לא היה רוצה שיעשו לו.
+  </aside>
+</section>
+
+<!-- ============ 12. פתגם 2 – מקור ============ -->
+<section data-side="b">
+  <div class="head"><span class="kicker rise">פתגם 2 · מקור</span><h2 class="title rise" style="--d:1">מאיפה זה <em>בא</em>?</h2></div>
+  <div class="body" style="gap:34px">
+    <div class="crumbs">
+      <div class="crumb rise" style="--d:2"><small>ספר</small><b>התלמוד הבבלי</b></div><span class="crumb-sep rise" style="--d:2">‹</span>
+      <div class="crumb rise" style="--d:3"><small>מסכת</small><b>שבת</b></div><span class="crumb-sep rise" style="--d:3">‹</span>
+      <div class="crumb rise" style="--d:4"><small>דף</small><b>לא</b></div><span class="crumb-sep rise" style="--d:4">‹</span>
+      <div class="crumb rise" style="--d:5"><small>עמוד</small><b>א</b></div>
+    </div>
+    <div class="scroll rise" style="--d:6">
+      <div class="who"><span class="avatar">ה</span>הלל הזקן אמר את זה בארמית:</div>
+      <blockquote style="font-size:68px">״דעלך סני לחברך לא תעביד״</blockquote>
+      <div class="aramaic">
+        <div><div class="ar">דעלך</div><div class="he">מה שעליך</div></div>
+        <div><div class="ar">סני</div><div class="he">שנוא</div></div>
+        <div><div class="ar">לחברך</div><div class="he">לחברך</div></div>
+        <div><div class="ar">לא תעביד</div><div class="he">אל תעשה</div></div>
+      </div>
+    </div>
+    <p class="src-line rise" style="--d:7"><b>המקור:</b> התלמוד הבבלי, מסכת שבת, דף לא, עמוד א. הלל הזקן אמר את זה בארמית: ״דעלך סני לחברך לא תעביד״.</p>
+  </div>
+  <div class="footer-mark">מה ששנוא עליך אל תעשה לחברך</div>
+  <aside class="notes">
+    <b>שקד:</b> הפתגם הזה בא מהתלמוד הבבלי – מסכת שבת, דף לא, עמוד א.
+    מי שאמר אותו הוא הלל הזקן, והוא אמר אותו בארמית – השפה שדיברו אז: ״דעלך סני לחברך לא תעביד״.
+    (להצביע על המילים) דעלך – מה שעליך, סני – שנוא, לחברך – לחברך, לא תעביד – אל תעשה.
+    ויש מאחורי זה סיפור ממש מגניב…
+  </aside>
+</section>
+
+<!-- ============ 13. הסיפור – קומיקס ============ -->
+<section data-side="b">
+  <div class="head"><span class="kicker rise">פתגם 2 · הסיפור</span><h2 class="title rise" style="--d:1">הלל ו<em>הרגל האחת</em></h2></div>
+  <div class="body" style="justify-content:flex-start;top:262px;bottom:96px">
+    <div class="comic">
+      <div class="panel rise" style="--d:2"><span class="pn">1</span>
+        <p class="cap"><b>גוי בא לשמאי</b> וביקש שילמד אותו את כל התורה בזמן שהוא עומד על רגל אחת.</p>
+        <div class="bubble small">תלמד אותי את כל התורה – על רגל אחת!</div>
+        <svg class="scene" viewBox="0 0 400 330" data-scene="1"></svg>
+      </div>
+      <div class="panel fragment lift"><span class="pn">2</span>
+        <p class="cap"><b>שמאי דחף אותו החוצה.</b></p>
+        <div class="bubble small">החוצה!</div>
+        <svg class="scene" viewBox="0 0 400 330" data-scene="2"></svg>
+      </div>
+      <div class="panel fragment lift"><span class="pn">3</span>
+        <p class="cap">הגוי הלך <b>להלל</b> וביקש ממנו את אותה בקשה.</p>
+        <div class="bubble small">ואתה? תלמד אותי על רגל אחת?</div>
+        <svg class="scene" viewBox="0 0 400 330" data-scene="3"></svg>
+      </div>
+      <div class="panel fragment lift"><span class="pn">4</span>
+        <p class="cap"><b>הלל ענה לו:</b></p>
+        <div class="bubble gold">״מה ששנוא עליך אל תעשה לחברך – זו היא כל התורה כולה, והשאר הוא פירוש. לך ולמד.״</div>
+        <svg class="scene" viewBox="0 0 400 330" data-scene="4" style="height:250px"></svg>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <b>שקד:</b> (כל לחיצה פותחת תמונה בקומיקס.)
+    1) פעם אחת בא גוי לשמאי, אחד החכמים, וביקש שילמד אותו את כל התורה בזמן שהוא עומד על רגל אחת. כלומר – ממש מהר!
+    2) שמאי כעס ודחף אותו החוצה.
+    3) אז הגוי הלך להלל, וביקש את אותו הדבר.
+    4) והלל ענה לו: ״מה ששנוא עליך אל תעשה לחברך – זו היא כל התורה כולה, והשאר הוא פירוש. לך ולמד.״
+    כלומר – לפי הלל, הכלל הזה הוא הבסיס של כל התורה.
+  </aside>
+</section>
+
+<!-- ============ 14. פתגם 2 – משפטים ============ -->
+<section data-side="b">
+  <div class="head"><span class="kicker rise">פתגם 2 · דוגמאות</span><h2 class="title rise" style="--d:1">משפטים <em>מהחיים</em></h2></div>
+  <div class="body">
+    <div class="examples">
+      <div class="ex fragment lift"><span class="n">1</span><p>אני לא אוהב שצוחקים עליי, אז גם אני לא צוחק על אחרים. <mark>מה ששנוא עליך אל תעשה לחברך.</mark></p></div>
+      <div class="ex fragment lift"><span class="n">2</span><p>אמא ביקשה מאחי לא לקחת את הדברים שלי בלי לשאול, כי <mark>מה ששנוא עליך אל תעשה לחברך.</mark></p></div>
+      <div class="ex fragment lift"><span class="n">3</span><p>לפני ששולחים הודעה מעליבה בקבוצה, כדאי לזכור: <mark>מה ששנוא עליך אל תעשה לחברך.</mark></p></div>
+    </div>
+  </div>
+  <div class="footer-mark">מה ששנוא עליך אל תעשה לחברך</div>
+  <aside class="notes">
+    <b>שקד:</b> (כל לחיצה מוסיפה משפט.)
+    1) אני לא אוהב שצוחקים עליי, אז גם אני לא צוחק על אחרים. מה ששנוא עליך אל תעשה לחברך.
+    2) אמא ביקשה מאחי לא לקחת את הדברים שלי בלי לשאול, כי מה ששנוא עליך אל תעשה לחברך.
+    3) לפני ששולחים הודעה מעליבה בקבוצה, כדאי לזכור: מה ששנוא עליך אל תעשה לחברך.
+  </aside>
+</section>
+
+<!-- ============ 15. טבלת השוואה ============ -->
+<section data-side="a" data-transition="zoom">
+  <div class="head"><span class="kicker rise">השוואה</span><h2 class="title rise" style="--d:1">במה הם <em>דומים</em>, ובמה <em>שונים</em>?</h2></div>
+  <div class="body" style="top:250px">
+    <table class="cmp rise" style="--d:2">
+      <thead><tr><th style="background:transparent"></th><th class="a">ואהבת לרעך כמוך</th><th class="b">מה ששנוא עליך אל תעשה לחברך</th></tr></thead>
+      <tbody>
+        <tr><th>מה הוא אומר?</th><td class="a">מה <b>כן</b> לעשות</td><td class="b">מה <b>לא</b> לעשות</td></tr>
+        <tr><th>מקור</th><td class="a">התורה, ויקרא יט, יח</td><td class="b">התלמוד הבבלי, שבת לא ע״א</td></tr>
+        <tr><th>מי קשור אליו?</th><td class="a">רבי עקיבא: ״זה כלל גדול בתורה״</td><td class="b">הלל הזקן</td></tr>
+        <tr><th>שפת המקור</th><td class="a">עברית</td><td class="b">ארמית</td></tr>
+        <tr><th>המילה לחבר</th><td class="a">״רעך״</td><td class="b">״חברך״</td></tr>
+        <tr class="common"><td colspan="3">המשותף: שניהם מדברים על איך להתנהג לאחרים</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="notes">
+    <b>יואב:</b> אז בואו נשווה. הראשון אומר מה כן לעשות, השני מה לא לעשות.
+    הראשון מהתורה – ספר ויקרא, והשני מהתלמוד הבבלי – מסכת שבת.
+    את הראשון רבי עקיבא קרא ״כלל גדול בתורה״, ואת השני אמר הלל הזקן.
+    הראשון בעברית, השני במקור בארמית. ובשניהם יש מילה לחבר: ״רעך״ ו״חברך״.
+    והכי חשוב – המשותף: שניהם מדברים על איך להתנהג לאחרים.
+  </aside>
+</section>
+
+<!-- ============ 16. קוביות תלת-ממד ============ -->
+<section data-side="b">
+  <div class="head"><span class="kicker rise">בפועל</span><h2 class="title rise" style="--d:1">מה <em>כן</em>, ומה <em>לא</em>?</h2></div>
+  <div class="body">
+    <div class="cubes-grid">
+      <div class="list-side a">
+        <h3 class="rise" style="--d:2">מה כן ✓</h3>
+        <div class="pill rise" style="--d:3"><i>✓</i>לעזור</div>
+        <div class="pill rise" style="--d:4"><i>✓</i>לשתף</div>
+        <div class="pill rise" style="--d:5"><i>✓</i>לכבד</div>
+      </div>
+      <div class="pop" style="--d:2">
+        <video class="three" data-autoplay autoplay loop muted playsinline poster="assets/3d/cubes.png">
+          <source src="assets/3d/cubes.webm" type="video/webm">
+        </video>
+      </div>
+      <div class="list-side b">
+        <h3 class="rise" style="--d:2">מה לא ✗</h3>
+        <div class="pill rise" style="--d:3"><i>✗</i>לא להעליב</div>
+        <div class="pill rise" style="--d:4"><i>✗</i>לא לדחוף</div>
+        <div class="pill rise" style="--d:5"><i>✗</i>לא לקחת בלי לשאול</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-mark">שני צדדים, מטבע אחד</div>
+  <aside class="notes">
+    <b>שקד:</b> אז מה זה אומר בפועל? הצד של ״ואהבת לרעך כמוך״: לעזור, לשתף ולכבד.
+    והצד של ״מה ששנוא עליך אל תעשה לחברך״: לא להעליב, לא לדחוף ולא לקחת בלי לשאול.
+    שני הצדדים ביחד – זה בדיוק איך שהיינו רוצים שיתנהגו אלינו.
+  </aside>
+</section>
+
+<!-- ============ 17. שאלה לכיתה ============ -->
+<section data-side="a">
+  <div class="head"><span class="kicker rise">תורכם!</span><h2 class="title rise" style="--d:1"><span class="qmark">?</span>איזה פתגם <em>מתאים</em>?</h2></div>
+  <div class="body">
+    <div class="quiz">
+      <div class="qcard rise" style="--d:2">
+        <span class="qn">מצב 1</span>
+        <p class="sit">חבר חדש בכיתה יושב לבד בהפסקה, ואף אחד לא מדבר איתו.</p>
+        <div class="hint">חשבו… ולחצו לתשובה</div>
+        <div class="ans a fragment lift"><span class="q">״ואהבת לרעך כמוך״</span>הולכים אליו ומזמינים אותו להצטרף.</div>
+      </div>
+      <div class="qcard rise" style="--d:3">
+        <span class="qn">מצב 2</span>
+        <p class="sit">מישהו רוצה לקחת לחבר את הטלפון כדי לצלם אותו בלי שהוא יודע.</p>
+        <div class="hint">חשבו… ולחצו לתשובה</div>
+        <div class="ans b fragment lift"><span class="q">״מה ששנוא עליך אל תעשה לחברך״</span>גם אתה לא היית רוצה שיעשו לך את זה.</div>
+      </div>
+      <div class="qcard rise" style="--d:4">
+        <span class="qn">מצב 3 (קשה!)</span>
+        <p class="sit">בקבוצת הכיתה מתחילים לצחוק על תלמידה בגלל תמונה שלה.</p>
+        <div class="hint">חשבו… ולחצו לתשובה</div>
+        <div class="ans ab fragment lift"><span class="q">שניהם!</span>לא מצטרפים לצחוק (מה לא), ושולחים לה הודעה תומכת (מה כן).</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-mark">שני צדדים, מטבע אחד</div>
+  <aside class="notes">
+    <b>יואב:</b> עכשיו תורכם! נקרא כל מצב, ואתם תגידו איזה פתגם מתאים. (לחכות לתשובות מהכיתה, ורק אז ללחוץ.)
+    מצב 1 – חבר חדש יושב לבד: ״ואהבת לרעך כמוך״ – הולכים אליו ומזמינים אותו.
+    מצב 2 – לקחת טלפון של חבר בלי שהוא יודע: ״מה ששנוא עליך אל תעשה לחברך״.
+    מצב 3 – צוחקים על תלמידה בקבוצה: זה הטריק – שניהם! לא מצטרפים לצחוק, וגם שולחים לה הודעה טובה. שני צדדים של אותו מטבע.
+  </aside>
+</section>
+
+<!-- ============ 18. סיכום ============ -->
+<section data-side="b" data-transition="fade">
+  <div class="head"><span class="kicker rise">סיכום</span><h2 class="title rise" style="--d:1">מה <em>לוקחים</em> מזה?</h2></div>
+  <div class="body">
+    <div class="summary-wrap">
+      <div class="halves">
+        <div class="half a">מה<br>כן</div>
+        <div class="half b">מה<br>לא</div>
+      </div>
+      <div>
+        <div class="rule-k rise" style="--d:3">כלל פשוט:</div>
+        <p class="rule rise" style="--d:4">להתנהג לאחרים כמו שאני רוצה שיתנהגו אליי.</p>
+        <p class="lead muted rise" style="--d:5;margin-top:20px">״ואהבת לרעך כמוך״ + ״מה ששנוא עליך אל תעשה לחברך״ = מטבע אחד שלם.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-mark">שני צדדים, מטבע אחד</div>
+  <aside class="notes">
+    <b>שקד:</b> לסיכום – שני חצאי המטבע מתחברים (להצביע על המטבע).
+    הצד של מה כן – ״ואהבת לרעך כמוך״, והצד של מה לא – ״מה ששנוא עליך אל תעשה לחברך״.
+    ביחד הם יוצרים כלל פשוט: להתנהג לאחרים כמו שאני רוצה שיתנהגו אליי.
+  </aside>
+</section>
+
+<!-- ============ 19. תודה ============ -->
+<section data-side="a" data-transition="zoom">
+  <div class="thanks">
+    <img class="pop" style="--d:0" src="assets/3d/coin_a.png" alt="">
+    <h2 class="rise" style="--d:1"><span class="g">תודה</span> <span class="t">רבה!</span></h2>
+    <p class="rise" style="--d:2">יש שאלות?</p>
+    <p class="rise muted" style="--d:3;font-size:32px">יואב אורון ושקד אלפסי · עבודה בלשון · כיתה ט׳</p>
+  </div>
+  <aside class="notes">
+    <b>יואב ושקד (ביחד):</b> תודה רבה שהקשבתם! אם יש שאלות – נשמח לענות.
+  </aside>
+</section>
+
+</div>
+</div>
+
+<script src="assets/reveal/reveal.js"></script>
+<script src="assets/reveal/plugin/notes.js"></script>
+<script>
+/* ---------- Comic scenes: simple vector characters ---------- */
+(function(){
+  const INK = '#1E1B2E';
+  function person(o){
+    const {x, robe, beard, onLeg, mood='calm', arm='down', flip=false, cap} = o;
+    const s = flip ? -1 : 1;
+    const y = 120;
+    let g = `<g transform="translate(${x} 0) scale(${s} 1)" stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">`;
+    // legs
+    if (onLeg) {
+      g += `<path d="M-12 ${y+130} L-12 ${y+178}" fill="none"/>`;
+      g += `<path d="M14 ${y+130} L40 ${y+146} L24 ${y+160}" fill="none"/>`;
+    } else {
+      g += `<path d="M-14 ${y+130} L-16 ${y+178} M14 ${y+130} L16 ${y+178}" fill="none"/>`;
+    }
+    // robe
+    g += `<path d="M-30 ${y+18} Q0 ${y+4} 30 ${y+18} L44 ${y+136} Q0 ${y+146} -44 ${y+136} Z" fill="${robe}"/>`;
+    // arms
+    if (arm === 'push')   g += `<path d="M22 ${y+34} L78 ${y+46}" fill="none"/><circle cx="84" cy="${y+46}" r="9" fill="#f2c9a0"/>`;
+    if (arm === 'up')     g += `<path d="M22 ${y+34} L56 ${y+4}" fill="none"/><circle cx="60" cy="${y-2}" r="9" fill="#f2c9a0"/>`;
+    if (arm === 'open')   g += `<path d="M22 ${y+34} L66 ${y+64}" fill="none"/><circle cx="70" cy="${y+68}" r="9" fill="#f2c9a0"/>`;
+    if (arm === 'wave')   g += `<path d="M22 ${y+34} L50 ${y-10}" fill="none"/><circle cx="52" cy="${y-16}" r="9" fill="#f2c9a0"/><path d="M-22 ${y+34} L-50 ${y-6}" fill="none"/><circle cx="-52" cy="${y-12}" r="9" fill="#f2c9a0"/>`;
+    if (arm === 'down')   g += `<path d="M24 ${y+34} L34 ${y+90}" fill="none"/>`;
+    // head
+    g += `<circle cx="0" cy="${y-22}" r="30" fill="#f2c9a0"/>`;
+    if (beard) g += `<path d="M-24 ${y-14} Q0 ${y+34} 24 ${y-14} Q0 ${y+2} -24 ${y-14} Z" fill="${beard}"/>`;
+    if (cap) g += `<path d="M-30 ${y-30} Q0 ${y-70} 30 ${y-30} Z" fill="${cap}"/>`;
+    // face
+    const ey = y-28;
+    g += `<circle cx="10" cy="${ey}" r="3.5" fill="${INK}" stroke="none"/><circle cx="-8" cy="${ey}" r="3.5" fill="${INK}" stroke="none"/>`;
+    if (mood==='angry') g += `<path d="M2 ${ey-12} L18 ${ey-6} M-16 ${ey-6} L-2 ${ey-12}" fill="none" stroke-width="4"/>`;
+    if (mood==='happy' && !beard) g += `<path d="M-8 ${y-14} Q2 ${y-4} 12 ${y-14}" fill="none" stroke-width="4"/>`;
+    if (mood==='happy' && beard) g += `<path d="M-6 ${y-12} Q2 ${y-6} 10 ${y-12}" fill="none" stroke="#fff" stroke-width="3"/>`;
+    if (mood==='surprised') g += `<circle cx="2" cy="${y-12}" r="5" fill="${INK}" stroke="none"/>`;
+    g += `</g>`;
+    return g;
+  }
+  const ground = `<path d="M10 300 H390" stroke="${INK}" stroke-width="4" stroke-linecap="round" opacity=".25"/>`;
+  const GUEST = {robe:'#E2574C', cap:'#7a2b26'};
+  const SHAMMAI = {robe:'#124A51', beard:'#5b5b66'};
+  const HILLEL = {robe:'#E0A23B', beard:'#e9e4da'};
+  const scenes = {
+    1: ground + person({x:290, ...SHAMMAI, mood:'calm', flip:true}) + person({x:110, ...GUEST, onLeg:true, arm:'wave', mood:'happy'}),
+    2: ground + person({x:280, ...SHAMMAI, mood:'angry', arm:'push', flip:true}) +
+       `<g transform="rotate(-14 110 220)">${person({x:110, ...GUEST, mood:'surprised'})}</g>` +
+       `<path d="M40 150 h-26 M44 180 h-34 M40 210 h-26" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`,
+    3: ground + person({x:290, ...HILLEL, mood:'happy', flip:true}) + person({x:110, ...GUEST, onLeg:true, arm:'up', mood:'calm'}),
+    4: ground + person({x:290, ...HILLEL, mood:'happy', arm:'open', flip:true}) + person({x:110, ...GUEST, mood:'happy', arm:'down'}) +
+       `<g fill="#E0A23B"><path d="M200 40 l6 14 15 1 -12 9 4 15 -13-8 -13 8 4-15 -12-9 15-1z"/></g>`
+  };
+  document.querySelectorAll('svg.scene').forEach(svg => {
+    const n = svg.dataset.scene;
+    if (n === '4') svg.setAttribute('viewBox', '0 20 400 300');
+    svg.innerHTML = scenes[n] || '';
+  });
+})();
+
+/* ---------- 3D media: WebM-alpha → PNG still → CSS drawing ---------- */
+const COIN_FACES = '<div class="spin"><div class="f fa"><span>ואהבת<br>לרעך כמוך</span></div><div class="f fb"><span>מה ששנוא עליך<br>אל תעשה<br>לחברך</span></div></div>';
+function cssFallback(el){
+  const src = el.getAttribute('poster') || el.getAttribute('src') || '';
+  const d = document.createElement('div');
+  if (src.includes('cubes')) {
+    d.className = 'css-cubes';
+    d.innerHTML = '<div class="a">לעזור</div><div class="a">לשתף</div><div class="a">לכבד</div>' +
+                  '<div class="b">לא<br>להעליב</div><div class="b">לא<br>לדחוף</div><div class="b">לא<br>לקחת</div>';
+  } else {
+    d.className = 'css-coin' + (src.includes('coin_a') ? ' static' : src.includes('coin_b') ? ' static b' : '');
+    if (el.closest('.thanks')) d.style.cssText = 'width:300px;height:300px';
+    d.innerHTML = COIN_FACES;
+    if (el.closest('.thanks')) d.querySelectorAll('span').forEach(s => s.style.fontSize = '34px');
+  }
+  el.replaceWith(d);
+}
+function toImg(v){
+  const img = new Image();
+  img.alt = ''; img.className = v.className;
+  img.onerror = () => cssFallback(img);
+  img.src = v.getAttribute('poster');
+  img.setAttribute('poster', v.getAttribute('poster'));
+  v.replaceWith(img);
+}
+document.querySelectorAll('video.three').forEach(v => {
+  const src = v.querySelector('source');
+  if (!v.canPlayType('video/webm; codecs="vp9"')) toImg(v);
+  else src.addEventListener('error', () => toImg(v));
+});
+document.querySelectorAll('.face img, .thanks img').forEach(img => {
+  const check = () => { if (img.complete && img.naturalWidth === 0) cssFallback(img); };
+  img.addEventListener('error', () => cssFallback(img));
+  check();
+});
+
+Reveal.initialize({
+  width: 1920, height: 1080, margin: 0, minScale: 0.1, maxScale: 3,
+  rtl: true, center: false, hash: true, controls: true, progress: true,
+  slideNumber: 'c', showSlideNumber: 'all', transition: 'slide', transitionSpeed: 'default',
+  backgroundTransition: 'fade', autoPlayMedia: true,
+  plugins: [ RevealNotes ]
+});
+function setSide(e){
+  const side = (e.currentSlide && e.currentSlide.dataset.side) || 'a';
+  const r = document.querySelector('.reveal');
+  r.classList.toggle('side-a', side === 'a');
+  r.classList.toggle('side-b', side === 'b');
+}
+Reveal.on('ready', setSide);
+Reveal.on('slidechanged', setSide);
+</script>
+</body>
+</html>
