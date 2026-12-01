@@ -148,6 +148,10 @@ def fit_text(ob, max_w, max_h):
 def render_still(path, frame=1):
     sc = bpy.context.scene
     sc.frame_set(frame)
+    try:
+        sc.render.image_settings.media_type = "IMAGE"  # Blender 5.x: undo VIDEO from render_webm
+    except (AttributeError, TypeError):
+        pass
     sc.render.image_settings.file_format = "PNG"
     sc.render.image_settings.color_mode = "RGBA"
     sc.render.filepath = path
