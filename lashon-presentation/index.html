@@ -295,9 +295,7 @@ mark{background:linear-gradient(transparent 55%, var(--side-tint) 55%);color:var
       </div>
     </div>
     <div class="coin-stage pop" style="--d:2">
-      <video class="three" data-autoplay autoplay loop muted playsinline poster="assets/3d/coin.png">
-        <source src="assets/3d/coin.webm" type="video/webm">
-      </video>
+      <img class="three" src="assets/3d/coin.webp" data-fallback="assets/3d/coin.png" alt="מטבע זהב מסתובב: ואהבת לרעך כמוך / מה ששנוא עליך אל תעשה לחברך">
     </div>
   </div>
   <aside class="notes">
@@ -524,9 +522,7 @@ mark{background:linear-gradient(transparent 55%, var(--side-tint) 55%);color:var
         <p class="thanks-line rise" style="--d:5">תודה רבה! יש שאלות?</p>
       </div>
       <div class="pop" style="--d:2">
-        <video class="three" data-autoplay autoplay loop muted playsinline poster="assets/3d/cubes.png">
-          <source src="assets/3d/cubes.webm" type="video/webm">
-        </video>
+        <img class="three" src="assets/3d/cubes.webp" data-fallback="assets/3d/cubes.png" alt="קוביות: לעזור, לשתף, לכבד / לא להעליב, לא לדחוף, לא לקחת">
       </div>
     </div>
   </div>
@@ -603,7 +599,7 @@ mark{background:linear-gradient(transparent 55%, var(--side-tint) 55%);color:var
   });
 })();
 
-/* ---------- 3D media: WebM-alpha → PNG still → CSS drawing ---------- */
+/* ---------- 3D media: animated WebP → PNG still → CSS drawing ---------- */
 const COIN_FACES = '<div class="spin"><div class="f fa"><span>ואהבת<br>לרעך כמוך</span></div><div class="f fb"><span>מה ששנוא עליך<br>אל תעשה<br>לחברך</span></div></div>';
 function cssFallback(el){
   const src = el.getAttribute('poster') || el.getAttribute('src') || '';
@@ -620,18 +616,15 @@ function cssFallback(el){
   }
   el.replaceWith(d);
 }
-function toImg(v){
-  const img = new Image();
-  img.alt = ''; img.className = v.className;
-  img.onerror = () => cssFallback(img);
-  img.src = v.getAttribute('poster');
-  img.setAttribute('poster', v.getAttribute('poster'));
-  v.replaceWith(img);
-}
-document.querySelectorAll('video.three').forEach(v => {
-  const src = v.querySelector('source');
-  if (!v.canPlayType('video/webm; codecs="vp9"')) toImg(v);
-  else src.addEventListener('error', () => toImg(v));
+/* Animated WebP keeps its transparent background in every browser (WebM alpha shows black in Safari). */
+document.querySelectorAll('img.three').forEach(img => {
+  const fail = () => {
+    const png = img.dataset.fallback;
+    if (png && !img.src.endsWith(png)) { delete img.dataset.fallback; img.src = png; }
+    else cssFallback(img);
+  };
+  img.addEventListener('error', fail);
+  if (img.complete && img.naturalWidth === 0) fail();
 });
 document.querySelectorAll('.face img, .thanks img').forEach(img => {
   const check = () => { if (img.complete && img.naturalWidth === 0) cssFallback(img); };
