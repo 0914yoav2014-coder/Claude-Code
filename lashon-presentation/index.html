@@ -99,6 +99,20 @@ mark{background:linear-gradient(transparent 55%, var(--side-tint) 55%);color:var
 /* ---------- 1. Cover ---------- */
 .cover{position:absolute;inset:0;display:grid;grid-template-columns:1fr 820px;align-items:center}
 .cover-text{padding-right:130px}
+/* Guess slide (product photo) */
+.guess{position:absolute;inset:0;display:grid;grid-template-columns:1fr 780px;align-items:center;gap:60px;padding:0 130px}
+.guess h1{font:900 130px/1.0 var(--serif);margin:22px 0 30px;color:var(--ink)}
+.guess h1 .g{color:var(--gold-deep)}
+.guess-q,.class-q{display:flex;align-items:center;gap:16px;font:700 40px/1.3 var(--sans);margin:0;color:var(--ink)}
+.guess-q svg,.class-q svg{width:52px;height:52px;flex:none;stroke:var(--coral);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.class-q{justify-content:center;font-size:38px}
+.guess-ans{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-top:34px}
+.guess-ans .chip{font:700 36px/1 var(--serif);padding:18px 30px}
+.product-frame{height:760px;border-radius:var(--radius);background:#fffdf8;box-shadow:var(--shadow);padding:22px;transform:rotate(-2deg)}
+.product-frame img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.product-ph{height:100%;border:4px dashed var(--gold);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--gold-deep);text-align:center}
+.product-ph svg{width:120px;height:120px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.product-ph b{font:700 44px/1.2 var(--serif)} .product-ph small{font:500 28px/1 var(--sans);color:var(--ink-soft)}
 .eyebrow{font:700 28px/1 var(--sans);color:var(--ink-soft);letter-spacing:.04em}
 .cover h1{font:900 150px/1.0 var(--serif);margin:24px 0 30px;color:var(--ink)}
 .cover h1 .g{color:var(--gold-deep)} .cover h1 .t{color:var(--teal)}
@@ -279,6 +293,28 @@ mark{background:linear-gradient(transparent 55%, var(--side-tint) 55%);color:var
 <div class="reveal">
 <div class="slides">
 
+<!-- ============ 0. נחשו את הפתגמים (תמונת התוצר) ============ -->
+<section data-side="a" data-transition="fade">
+  <div class="guess">
+    <div class="guess-text">
+      <div class="eyebrow rise" style="--d:0">לפני שמתחילים · שאלה לכיתה</div>
+      <h1 class="rise" style="--d:1">נחשו את<br><span class="g">הפתגמים!</span></h1>
+      <p class="guess-q rise" style="--d:2"><svg><use href="#i-help"/></svg>איזה שני פתגמים מסתתרים בתוצר שלנו?</p>
+      <div class="guess-ans fragment lift">
+        <span class="chip a">״ואהבת לרעך כמוך״</span>
+        <span class="chip b">״מה ששנוא עליך אל תעשה לחברך״</span>
+      </div>
+    </div>
+    <div class="product-frame pop" style="--d:2">
+      <div class="product-ph"><svg><use href="#i-box"/></svg><b>כאן תמונת התוצר שלנו</b><small>(הכרזה / הקומיקס לתערוכה)</small></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <b>יואב:</b> לפני שנתחיל – תסתכלו על התוצר שהכנו. איזה פתגמים הוא מסתיר? מי רוצה לנחש?
+    (מחכים לכמה ניחושים, ואז לוחצים כדי לחשוף את התשובה.)
+  </aside>
+</section>
+
 <!-- ============ 1. שער ============ -->
 <section data-side="a" data-transition="fade">
   <div class="cover">
@@ -309,7 +345,8 @@ mark{background:linear-gradient(transparent 55%, var(--side-tint) 55%);color:var
 <section data-side="a">
   <div class="head"><span class="kicker rise">הצמד</span><h2 class="title rise" style="--d:1">מה <em>הקשר</em> ביניהם?</h2></div>
   <div class="body" style="gap:40px">
-    <div class="pair-grid">
+    <p class="class-q rise" style="--d:2"><svg><use href="#i-help"/></svg>שאלה לכיתה: מה <b>ההבדל</b> בין שני הפתגמים?</p>
+    <div class="pair-grid fragment lift">
       <div class="pcard a rise" style="--d:2">
         <span class="tag"><svg><use href="#i-check"/></svg>מה כן לעשות</span>
         <p class="q">״ואהבת לרעך כמוך״</p>
@@ -328,7 +365,8 @@ mark{background:linear-gradient(transparent 55%, var(--side-tint) 55%);color:var
   </div>
   <div class="footer-mark">שני צדדים, מטבע אחד</div>
   <aside class="notes">
-    <b>יואב:</b> שני הפתגמים מדברים על אותו דבר: איך להתנהג לאחרים.
+    <b>יואב:</b> שאלה אליכם: מה ההבדל בין שני הפתגמים? (שומעים תשובה אחת-שתיים, ואז לוחצים.)
+    שני הפתגמים מדברים על אותו דבר: איך להתנהג לאחרים.
     הראשון אומר מה <u>כן</u> לעשות, והשני מה <u>לא</u> לעשות.
     ו״רעך״ ו״חברך״ – אלה שתי מילים לאותו דבר: החבר שלך.
   </aside>
