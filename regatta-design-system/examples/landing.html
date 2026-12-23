@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Regatta design system</title>
+<meta name="claude:search" content="The landing page of Regatta, a navy, cream and coral design system for school presentations, family events and official websites in English and Hebrew. Browse fourteen slide types with an English and Hebrew switch, see ten subject flags and the colours, and copy the full design prompt. Illustrated with a flat sailing scene, like a printed race programme.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Regatta — generated from tokens.json */
+:root, [data-theme="cream"] {
+  --cream: #F6F0E4;
+  --cream-raised: #FBF7EF;
+  --cream-deep: #EADFCB;
+  --line: #DCCDB4;
+  --line-strong: #857660;
+  --ink: #141C33;
+  --ink-muted: #4A5068;
+  --ink-subtle: #585D71;
+  --navy: #1B2A4E;
+  --navy-hover: #12203F;
+  --navy-soft: #DFE4EF;
+  --on-navy: #FFFFFF;
+  --tide: #1B2A4E;
+  --on-tide: #F6F0E4;
+  --on-tide-muted: #C5CBDB;
+  --navy-bright: #AFC0EA;
+  --on-navy-bright: #0E1424;
+  --coral: #F26B5B;
+  --coral-ink: #A63A2A;
+  --coral-soft: #FCDCD7;
+  --highlight: #F26B5B;
+  --highlight-on-tide: #C8483A;
+  --success: #2F6B4A;
+  --success-soft: #DCEDE2;
+  --warning: #855600;
+  --warning-soft: #F6E7C8;
+  --danger: #B3261E;
+  --danger-soft: #F8DCD8;
+  --dusk-1: #24365F;
+  --dusk-2: #304674;
+  --sea: #2C6E8F;
+  --sea-deep: #23587A;
+  --sea-abyss: #1F4166;
+  --sail: #F6F0E4;
+  --sail-shade: #DCCDB4;
+  --hull: #101A33;
+  --chart-1: #34549C;
+  --chart-2: #E5604F;
+  --chart-3: #0E86AE;
+  --chart-4: #AD780E;
+  --chart-rest: #A79C88;
+  --shadow-sm: 0 1px 2px rgba(20, 28, 51, 0.08);
+  --shadow-md: 0 1px 2px rgba(20, 28, 51, 0.06), 0 12px 24px -12px rgba(20, 28, 51, 0.24);
+  --shadow-lg: 0 2px 4px rgba(20, 28, 51, 0.06), 0 30px 60px -20px rgba(20, 28, 51, 0.34);
+}
+:root[data-theme="dark"], [data-theme="night"] {
+  --cream: #0E1424;
+  --cream-raised: #161D31;
+  --cream-deep: #1F2740;
+  --line: #2E3753;
+  --line-strong: #717B98;
+  --ink: #F6F0E4;
+  --ink-muted: #C9CEDD;
+  --ink-subtle: #A3AAC0;
+  --navy: #9DB2EC;
+  --navy-hover: #BFCDF3;
+  --navy-soft: #24335A;
+  --on-navy: #0E1424;
+  --tide: #1B2A4E;
+  --on-tide: #F6F0E4;
+  --on-tide-muted: #C5CBDB;
+  --navy-bright: #AFC0EA;
+  --on-navy-bright: #0E1424;
+  --coral: #FF8A7A;
+  --coral-ink: #FF9D8F;
+  --coral-soft: #3A1F25;
+  --highlight: #C8483A;
+  --highlight-on-tide: #C8483A;
+  --success: #7FD3A0;
+  --success-soft: #14291F;
+  --warning: #E9B54A;
+  --warning-soft: #2E2209;
+  --danger: #FF8A80;
+  --danger-soft: #3A1618;
+  --dusk-1: #24365F;
+  --dusk-2: #304674;
+  --sea: #2C6E8F;
+  --sea-deep: #23587A;
+  --sea-abyss: #1F4166;
+  --sail: #F6F0E4;
+  --sail-shade: #DCCDB4;
+  --hull: #101A33;
+  --chart-1: #7E9BE8;
+  --chart-2: #F0705F;
+  --chart-3: #2C9FC6;
+  --chart-4: #C98F2A;
+  --chart-rest: #5D6886;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.5), 0 12px 24px -12px rgba(0, 0, 0, 0.8);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.5), 0 30px 60px -20px rgba(0, 0, 0, 0.9);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --container: 1120px;
+  --gutter-min: 16px;
+  --gutter-max: 48px;
+  --nav-h: 72px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+  --font-display: "DM Serif Display", "Frank Ruhl Libre", Georgia, serif;
+  --font-sans: Assistant, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+.display-xl { font-family: var(--font-display); font-size: 80px; line-height: 84px; font-weight: 400; letter-spacing: -0.015em; }
+.display-l { font-family: var(--font-display); font-size: 58px; line-height: 64px; font-weight: 400; letter-spacing: -0.01em; }
+.heading-1 { font-family: var(--font-display); font-size: 42px; line-height: 48px; font-weight: 400; letter-spacing: -0.005em; }
+.heading-2 { font-family: var(--font-display); font-size: 30px; line-height: 36px; font-weight: 400; }
+.heading-3 { font-family: var(--font-sans); font-size: 21px; line-height: 28px; font-weight: 700; }
+.body-l { font-family: var(--font-sans); font-size: 20px; line-height: 31px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 17px; line-height: 27px; font-weight: 400; }
+.body-s { font-family: var(--font-sans); font-size: 15px; line-height: 23px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 16px; line-height: 20px; font-weight: 600; }
+.eyebrow { font-family: var(--font-mono); font-size: 14px; line-height: 20px; font-weight: 500; }
+.data { font-family: var(--font-mono); font-size: 14px; line-height: 20px; font-weight: 400; }
+.slide-title { font-family: var(--font-display); font-size: 72px; line-height: 78px; font-weight: 400; letter-spacing: -0.015em; }
+.slide-heading { font-family: var(--font-display); font-size: 48px; line-height: 56px; font-weight: 400; letter-spacing: -0.005em; }
+.slide-body { font-family: var(--font-sans); font-size: 26px; line-height: 38px; font-weight: 400; }
+.slide-caption { font-family: var(--font-sans); font-size: 18px; line-height: 26px; font-weight: 600; }
+
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --cream: #0E1424;
+  --cream-raised: #161D31;
+  --cream-deep: #1F2740;
+  --line: #2E3753;
+  --line-strong: #717B98;
+  --ink: #F6F0E4;
+  --ink-muted: #C9CEDD;
+  --ink-subtle: #A3AAC0;
+  --navy: #9DB2EC;
+  --navy-hover: #BFCDF3;
+  --navy-soft: #24335A;
+  --on-navy: #0E1424;
+  --tide: #1B2A4E;
+  --on-tide: #F6F0E4;
+  --on-tide-muted: #C5CBDB;
+  --navy-bright: #AFC0EA;
+  --on-navy-bright: #0E1424;
+  --coral: #FF8A7A;
+  --coral-ink: #FF9D8F;
+  --coral-soft: #3A1F25;
+  --highlight: #C8483A;
+  --highlight-on-tide: #C8483A;
+  --success: #7FD3A0;
+  --success-soft: #14291F;
+  --warning: #E9B54A;
+  --warning-soft: #2E2209;
+  --danger: #FF8A80;
+  --danger-soft: #3A1618;
+  --dusk-1: #24365F;
+  --dusk-2: #304674;
+  --sea: #2C6E8F;
+  --sea-deep: #23587A;
+  --sea-abyss: #1F4166;
+  --sail: #F6F0E4;
+  --sail-shade: #DCCDB4;
+  --hull: #101A33;
+  --chart-1: #7E9BE8;
+  --chart-2: #F0705F;
+  --chart-3: #2C9FC6;
+  --chart-4: #C98F2A;
+  --chart-rest: #5D6886;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.5), 0 12px 24px -12px rgba(0, 0, 0, 0.8);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.5), 0 30px 60px -20px rgba(0, 0, 0, 0.9);
+} }
+[data-theme="cream"] {
+  --cream: #F6F0E4;
+  --cream-raised: #FBF7EF;
+  --cream-deep: #EADFCB;
+  --line: #DCCDB4;
+  --line-strong: #857660;
+  --ink: #141C33;
+  --ink-muted: #4A5068;
+  --ink-subtle: #585D71;
+  --navy: #1B2A4E;
+  --navy-hover: #12203F;
+  --navy-soft: #DFE4EF;
+  --on-navy: #FFFFFF;
+  --tide: #1B2A4E;
+  --on-tide: #F6F0E4;
+  --on-tide-muted: #C5CBDB;
+  --navy-bright: #AFC0EA;
+  --on-navy-bright: #0E1424;
+  --coral: #F26B5B;
+  --coral-ink: #A63A2A;
+  --coral-soft: #FCDCD7;
+  --highlight: #F26B5B;
+  --highlight-on-tide: #C8483A;
+  --success: #2F6B4A;
+  --success-soft: #DCEDE2;
+  --warning: #855600;
+  --warning-soft: #F6E7C8;
+  --danger: #B3261E;
+  --danger-soft: #F8DCD8;
+  --dusk-1: #24365F;
+  --dusk-2: #304674;
+  --sea: #2C6E8F;
+  --sea-deep: #23587A;
+  --sea-abyss: #1F4166;
+  --sail: #F6F0E4;
+  --sail-shade: #DCCDB4;
+  --hull: #101A33;
+  --chart-1: #34549C;
+  --chart-2: #E5604F;
+  --chart-3: #0E86AE;
+  --chart-4: #AD780E;
+  --chart-rest: #A79C88;
+  --shadow-sm: 0 1px 2px rgba(20, 28, 51, 0.08);
+  --shadow-md: 0 1px 2px rgba(20, 28, 51, 0.06), 0 12px 24px -12px rgba(20, 28, 51, 0.24);
+  --shadow-lg: 0 2px 4px rgba(20, 28, 51, 0.06), 0 30px 60px -20px rgba(20, 28, 51, 0.34);
+}
+
+
+/* Regatta components. Every colour comes from tokens.css. Prefix: rg-.
+   Logical properties only, so everything mirrors under dir="rtl".
+   Frank Ruhl Libre is loaded at 500/700, so Hebrew in a 400 headline picks
+   the 500 cut and matches the weight of DM Serif Display. */
+
+/* ==================== Base ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/27px var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { text-wrap: balance; }
+img, svg { max-width: 100%; }
+a { color: var(--navy); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--navy-hover); text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; border-radius: var(--radius-xs); }
+::selection { background: var(--coral-soft); color: var(--ink); }
+
+.rg-container { inline-size: 100%; max-inline-size: calc(var(--container) + 2 * var(--gutter-max)); margin-inline: auto; padding-inline: clamp(var(--gutter-min), 4vw, var(--gutter-max)); }
+.rg-section { padding-block: var(--space-8); }
+@media (min-width: 900px) { .rg-section { padding-block: var(--space-9); } }
+.rg-stack { display: grid; gap: var(--space-4); min-inline-size: 0; }
+.rg-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.rg-grid { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.rg-scroll { overflow-x: auto; }
+.rg-head { display: grid; gap: var(--space-3); justify-items: start; max-inline-size: 760px; margin-block-end: var(--space-7); }
+.rg-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(32px, 4.2vw, 42px); line-height: 1.14; letter-spacing: -0.005em; }
+.rg-lead { margin: 0; max-inline-size: 60ch; font-size: 20px; line-height: 31px; color: var(--ink-muted); }
+.rg-title:lang(he), .rg-hero__title:lang(he), .rg-slide__title:lang(he), .rg-slide__heading:lang(he) { letter-spacing: 0; }
+
+/* Dark band: the whole subtree switches to on-tide text */
+.rg-on-tide { background: var(--tide); color: var(--on-tide); }
+.rg-on-tide .rg-lead { color: var(--on-tide-muted); }
+.rg-on-tide a:not(.rg-btn) { color: var(--navy-bright); }
+.rg-on-tide :focus-visible { outline-color: var(--navy-bright); }
+
+/* ==================== Signature 1: sun on the sea ==================== */
+.rg-scene { display: block; }
+.rg-c-sky1 { fill: var(--tide); } .rg-c-sky2 { fill: var(--dusk-1); } .rg-c-sky3 { fill: var(--dusk-2); }
+.rg-c-coral { fill: var(--coral); } .rg-c-sea1 { fill: var(--sea); } .rg-c-sea2 { fill: var(--sea-deep); } .rg-c-sea3 { fill: var(--sea-abyss); } .rg-c-deep { fill: var(--tide); }
+.rg-c-sail { fill: var(--sail); } .rg-c-sailshade { fill: var(--sail-shade); } .rg-c-band { fill: var(--sea); } .rg-c-hull { fill: var(--hull); }
+/* Daytime version: warm sky, navy sail */
+.rg-scene--day .rg-c-sky1 { fill: var(--sail-shade); } .rg-scene--day .rg-c-sky2 { fill: var(--sail); opacity: .4; } .rg-scene--day .rg-c-sky3 { fill: var(--sail); opacity: .6; }
+.rg-scene--day .rg-boat .rg-c-sail { fill: var(--tide); } .rg-scene--day .rg-boat .rg-c-sailshade { fill: var(--dusk-2); } .rg-scene--day .rg-boat .rg-c-band { fill: var(--sail); }
+[dir="rtl"] .rg-scene { transform: scaleX(-1); }
+
+/* ==================== Signature 2: the highlighter stripe ==================== */
+.rg-hl { background: linear-gradient(var(--highlight), var(--highlight)) no-repeat 0 88% / 100% 0.36em; padding-inline: 0.08em; margin-inline: -0.08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.rg-on-tide .rg-hl, .rg-slide--tide .rg-hl { background-image: linear-gradient(var(--highlight-on-tide), var(--highlight-on-tide)); }
+
+/* ==================== Pennant ==================== */
+.rg-pennant { --p1: var(--tide); --p2: var(--sail); --p3: var(--coral); display: inline-block; flex: none; vertical-align: middle; inline-size: var(--pennant, 36px); aspect-ratio: 3 / 2; border-radius: var(--radius-xs); background: var(--p1); box-shadow: 0 0 0 1px var(--line-strong); }
+.rg-pennant--history { background: conic-gradient(var(--p2) 25%, var(--p1) 0 50%, var(--p2) 0 75%, var(--p1) 0); }
+.rg-pennant--bible { background: linear-gradient(var(--p3), var(--p3)) center / 28% 34% no-repeat, linear-gradient(var(--p2), var(--p2)) center / 64% 64% no-repeat, var(--p1); }
+.rg-pennant--literature { background: linear-gradient(to top right, var(--p3) 49.6%, var(--p2) 50.4%); }
+.rg-pennant--maths { background: conic-gradient(var(--p1) 25%, var(--p2) 0 50%, var(--p1) 0 75%, var(--p2) 0) 0 0 / 33.334% 50%; }
+.rg-pennant--science { background: radial-gradient(circle closest-side, var(--p2) 62%, transparent 65%), var(--sea); }
+.rg-pennant--english { background: repeating-linear-gradient(135deg, var(--p1) 0 14.5%, var(--p2) 14.5% 29%); }
+.rg-pennant--geography { background: linear-gradient(var(--sea), var(--sea)) bottom / 100% 42% no-repeat, radial-gradient(circle at 50% 58%, var(--p3) 0 34%, transparent 36%) no-repeat, var(--p2); }
+.rg-pennant--civics { background: linear-gradient(90deg, var(--p3) 20%, var(--p2) 0 40%, var(--p3) 0 60%, var(--p2) 0 80%, var(--p3) 0); }
+.rg-pennant--family { background: radial-gradient(circle at 38% 50%, var(--p2) 0 26%, transparent 28%), var(--p3); }
+.rg-pennant--event { background: linear-gradient(var(--p3) 50%, var(--sea) 0); }
+.rg-pennant--family, .rg-pennant--event { box-shadow: none; border-radius: 0; }
+.rg-pennant--family { clip-path: polygon(0 0, 100% 0, 78% 50%, 100% 100%, 0 100%); }
+.rg-pennant--event { clip-path: polygon(0 0, 100% 50%, 0 100%); }
+[dir="rtl"] .rg-pennant { transform: scaleX(-1); }
+.rg-pennant--lg { --pennant: 72px; } .rg-pennant--sm { --pennant: 24px; }
+.rg-bunting { display: flex; gap: 10px; padding: 0; margin: 0; list-style: none; position: relative; }
+.rg-bunting::before { content: ""; position: absolute; inset-inline: 0; inset-block-start: -3px; block-size: 2px; background: currentColor; opacity: .5; }
+
+/* Kicker: pennant + small label above a headline */
+.rg-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0; font: 500 14px/20px var(--font-mono); color: var(--ink-muted); }
+.rg-eyebrow:lang(he), .rg-slide__kicker:lang(he) { font-family: var(--font-sans); font-weight: 700; }
+.rg-eyebrow:lang(he) { font-size: 15px; }
+.rg-eyebrow .rg-pennant { --pennant: 30px; }
+.rg-on-tide .rg-eyebrow { color: var(--on-tide-muted); }
+
+/* ==================== Button ==================== */
+.rg-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-block-size: 48px; padding-inline: 22px; border: 1.5px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--cream-raised); color: var(--ink); font: 600 16px/20px var(--font-sans); text-align: center; text-decoration: none; cursor: pointer; transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out; }
+.rg-btn:hover { border-color: var(--ink); color: var(--ink); }
+.rg-btn:active { transform: translateY(1px); }
+.rg-btn:focus-visible { border-radius: var(--radius-sm); }
+.rg-btn--primary { background: var(--navy); border-color: var(--navy); color: var(--on-navy); }
+.rg-btn--primary:hover { background: var(--navy-hover); border-color: var(--navy-hover); color: var(--on-navy); }
+.rg-btn--ghost { background: transparent; border-color: transparent; }
+.rg-btn--ghost:hover { background: var(--cream-deep); border-color: transparent; }
+.rg-btn--danger { background: transparent; border-color: var(--danger); color: var(--danger); }
+.rg-btn--danger:hover { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+.rg-btn--lg { min-block-size: 56px; padding-inline: 28px; font-size: 18px; line-height: 24px; }
+.rg-btn--sm { min-block-size: 36px; padding-inline: 14px; font-size: 15px; }
+.rg-btn[disabled], .rg-btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.rg-btn__arrow { display: inline-block; transition: transform .15s ease-out; }
+.rg-btn:hover .rg-btn__arrow { transform: translateX(3px); }
+[dir="rtl"] .rg-btn__arrow { transform: scaleX(-1); }
+[dir="rtl"] .rg-btn:hover .rg-btn__arrow { transform: translateX(-3px) scaleX(-1); }
+.rg-on-tide .rg-btn { background: transparent; border-color: var(--on-tide-muted); color: var(--on-tide); }
+.rg-on-tide .rg-btn:hover { border-color: var(--on-tide); background: var(--dusk-2); }
+.rg-on-tide .rg-btn--primary, .rg-on-tide .rg-btn--primary:hover { background: var(--on-tide); border-color: var(--on-tide); color: var(--tide); }
+.rg-on-tide .rg-btn--primary:hover { background: var(--navy-bright); border-color: var(--navy-bright); }
+
+/* ==================== Badge ==================== */
+.rg-badge { display: inline-flex; align-items: center; gap: 6px; min-block-size: 26px; padding-inline: 9px; border-radius: var(--radius-sm); background: var(--cream-deep); color: var(--ink); font: 600 14px/20px var(--font-sans); white-space: nowrap; }
+.rg-badge--navy { background: var(--navy-soft); color: var(--navy); }
+.rg-badge--coral { background: var(--coral); color: var(--tide); }
+.rg-badge--success { background: var(--success-soft); color: var(--success); }
+.rg-badge--warning { background: var(--warning-soft); color: var(--warning); }
+.rg-badge--danger { background: var(--danger-soft); color: var(--danger); }
+.rg-badge__dot { inline-size: 7px; block-size: 7px; border-radius: var(--radius-pill); background: currentColor; }
+.rg-badge .rg-pennant { --pennant: 20px; margin-inline-start: -3px; }
+
+/* ==================== Card ==================== */
+.rg-card { display: flex; flex-direction: column; gap: var(--space-3); min-inline-size: 0; padding: var(--space-5); overflow: hidden; background: var(--cream-raised); border: 1px solid var(--line); border-radius: var(--radius-md); color: var(--ink); text-decoration: none; transition: border-color .15s ease-out, box-shadow .2s ease-out, transform .2s ease-out; }
+a.rg-card:hover { border-color: var(--line-strong); box-shadow: var(--shadow-md); transform: translateY(-2px); color: var(--ink); }
+.rg-card__media { margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) var(--space-2); aspect-ratio: 16 / 9; overflow: hidden; background: var(--tide); }
+.rg-card__media > :is(svg, img) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.rg-card__title { margin: 0; font: 700 21px/28px var(--font-sans); }
+.rg-card__text { margin: 0; color: var(--ink-muted); }
+.rg-card__meta { display: flex; justify-content: space-between; gap: var(--space-2); margin-block-start: auto; padding-block-start: var(--space-3); border-block-start: 1px solid var(--line); font-size: 15px; line-height: 23px; color: var(--ink-subtle); }
+.rg-card--tide { background: var(--tide); border-color: var(--dusk-2); color: var(--on-tide); }
+.rg-card--tide .rg-card__text, .rg-card--tide .rg-card__meta { color: var(--on-tide-muted); }
+.rg-card--tide .rg-card__meta { border-color: var(--dusk-2); }
+a.rg-card--tide:hover { border-color: var(--navy-bright); color: var(--on-tide); }
+
+/* ==================== Nav ==================== */
+.rg-nav { background: var(--cream-raised); border-block-end: 1px solid var(--line); }
+.rg-nav__in { display: flex; align-items: center; gap: var(--space-5); min-block-size: var(--nav-h); }
+.rg-nav__brand { display: inline-flex; align-items: center; gap: 12px; margin-inline-end: auto; font: 400 28px/1 var(--font-display); color: var(--ink); text-decoration: none; }
+.rg-nav__brand:hover { color: var(--ink); }
+.rg-mark { position: relative; display: inline-block; flex: none; inline-size: 34px; block-size: 26px; border-radius: var(--radius-xs); overflow: hidden; background: var(--tide); box-shadow: 0 0 0 1px var(--dusk-2); }
+.rg-mark::before { content: ""; position: absolute; inset-inline-start: 7px; inset-block-start: 6px; inline-size: 20px; block-size: 20px; border-radius: var(--radius-pill); background: var(--coral); }
+.rg-mark::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 9px; background: linear-gradient(var(--sail) 2px, var(--sea) 2px); }
+.rg-nav__links { display: flex; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.rg-nav__links a { display: block; padding: 10px 14px; border-radius: var(--radius-sm); font: 600 16px/20px var(--font-sans); color: var(--ink-muted); text-decoration: none; }
+.rg-nav__links a:hover { color: var(--ink); background: var(--cream-deep); }
+.rg-nav__links a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -3px var(--coral); border-end-start-radius: 0; border-end-end-radius: 0; }
+.rg-nav__menu { display: none; }
+@media (max-width: 760px) { .rg-nav__links { display: none; } .rg-nav__menu { display: inline-flex; } .rg-nav__in { gap: var(--space-3); } }
+
+/* ==================== Hero ==================== */
+.rg-hero { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: start; min-block-size: 680px; }
+.rg-hero > .rg-scene { position: absolute; inset: 0; z-index: -1; inline-size: 100%; block-size: 100%; }
+.rg-hero__copy { display: grid; gap: var(--space-5); justify-items: start; max-inline-size: 600px; padding-block: 72px 200px; }
+.rg-hero__title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 6.2vw, 80px); line-height: 1.04; letter-spacing: -0.015em; }
+.rg-hero__lead { margin: 0; max-inline-size: 46ch; font-size: 20px; line-height: 31px; color: var(--on-tide); }
+@media (max-width: 860px) {
+  .rg-hero { align-items: start; }
+  .rg-hero__copy { padding-block: var(--space-7) 400px; }
+  .rg-hero > .rg-scene { inset-block-start: auto; block-size: 380px; }
+}
+
+/* ==================== Slide ====================
+   A 1280 x 720 drawing board that scales to any width. Every size below is
+   u(px on 1280 x 720); --u is resolved against the slide, never the page.
+   Put nothing sized in u() on .rg-slide itself: it is the container. */
+.rg-slide { --u: calc(100cqi / 1280); container-type: inline-size; position: relative; display: block; inline-size: 100%; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; background: var(--cream); color: var(--ink); box-shadow: 0 0 0 1px var(--line); font-family: var(--font-sans); text-align: start; }
+.rg-slide--tide { background: var(--tide); color: var(--on-tide); box-shadow: 0 0 0 1px var(--dusk-2); }
+.rg-slide > .rg-scene { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.rg-slide__in { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: calc(32 * var(--u)); padding: calc(56 * var(--u)) calc(72 * var(--u)) calc(84 * var(--u)); }
+.rg-slide__top { display: grid; gap: calc(14 * var(--u)); justify-items: start; }
+.rg-slide__kicker { display: flex; align-items: center; gap: calc(14 * var(--u)); margin: 0; font: 500 calc(18 * var(--u))/1.3 var(--font-mono); color: var(--ink-muted); }
+.rg-slide__kicker .rg-pennant { --pennant: calc(42 * var(--u)); box-shadow: 0 0 0 calc(1.5 * var(--u)) var(--line-strong); }
+.rg-slide__kicker .rg-pennant--family, .rg-slide__kicker .rg-pennant--event { box-shadow: none; }
+.rg-slide--tide .rg-slide__kicker { color: var(--on-tide-muted); }
+.rg-slide__title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: calc(72 * var(--u)); line-height: 1.08; letter-spacing: -0.015em; }
+.rg-slide__heading { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: calc(48 * var(--u)); line-height: 1.16; letter-spacing: -0.005em; max-inline-size: calc(1080 * var(--u)); }
+.rg-slide__body { margin: 0; font-size: calc(26 * var(--u)); line-height: 1.46; color: var(--ink-muted); }
+.rg-slide--tide .rg-slide__body { color: var(--on-tide-muted); }
+.rg-slide__foot { position: absolute; inset-inline: calc(72 * var(--u)); inset-block-end: calc(30 * var(--u)); display: flex; justify-content: space-between; gap: calc(24 * var(--u)); margin: 0; font-size: calc(18 * var(--u)); line-height: 1.4; font-weight: 600; color: var(--ink-subtle); }
+.rg-slide__foot span:last-child { font-family: var(--font-mono); font-weight: 400; font-variant-numeric: tabular-nums; }
+.rg-slide--tide .rg-slide__foot { color: var(--on-tide-muted); }
+.rg-slide b, .rg-slide strong { font-weight: 700; color: var(--ink); }
+.rg-slide--tide b, .rg-slide--tide strong { color: var(--on-tide); }
+
+/* title and closing */
+.rg-slide--title .rg-slide__in, .rg-slide--closing .rg-slide__in { grid-template-rows: auto auto; align-content: start; gap: calc(56 * var(--u)); inline-size: 56%; padding-inline-end: 0; }
+.rg-slide--title .rg-slide__body, .rg-slide--closing .rg-slide__body { margin-block-start: calc(20 * var(--u)); max-inline-size: calc(470 * var(--u)); }
+/* section opener */
+.rg-slide--section .rg-slide__num { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 38%; display: grid; place-items: center; overflow: hidden; background: var(--tide); color: var(--coral); font-family: var(--font-display); font-size: calc(420 * var(--u)); line-height: 1; }
+.rg-slide--section .rg-slide__in { inset-inline-start: 38%; grid-template-rows: auto auto; align-content: center; gap: calc(24 * var(--u)); padding-inline-start: calc(80 * var(--u)); }
+/* agenda */
+.rg-slide__split { display: grid; grid-template-columns: calc(390 * var(--u)) minmax(0, 1fr); gap: calc(56 * var(--u)); min-block-size: 0; }
+.rg-slide--agenda .rg-slide__in { grid-template-rows: minmax(0, 1fr); }
+.rg-slide__agenda { align-self: center; margin: 0; padding: 0; list-style: none; display: grid; }
+.rg-slide__agenda li { display: grid; grid-template-columns: calc(56 * var(--u)) minmax(0, 1fr) auto; align-items: baseline; gap: calc(18 * var(--u)); padding: calc(30 * var(--u)) calc(28 * var(--u)); border-block-start: calc(1.5 * var(--u)) solid var(--line); font-size: calc(32 * var(--u)); line-height: 1.3; font-weight: 600; }
+.rg-slide__agenda li:last-child { border-block-end: calc(1.5 * var(--u)) solid var(--line); }
+.rg-slide__agenda li > :first-child { font-family: var(--font-display); font-weight: 400; color: var(--coral-ink); }
+.rg-slide__agenda li > :last-child { font: 400 calc(18 * var(--u))/1.3 var(--font-mono); color: var(--ink-subtle); }
+.rg-slide__agenda li > :last-child:lang(he) { font-family: var(--font-sans); }
+.rg-slide__agenda li[aria-current] { background: var(--tide); color: var(--on-tide); border-color: transparent; }
+.rg-slide__agenda li[aria-current] > :first-child { color: var(--coral); }
+.rg-slide__agenda li[aria-current] > :last-child { color: var(--on-tide-muted); }
+/* text + picture */
+.rg-slide--picture .rg-slide__in { inline-size: 50%; padding-inline-end: calc(56 * var(--u)); }
+.rg-slide__pic { position: absolute; inset-block: 0; inset-inline-end: 0; inline-size: 50%; margin: 0; overflow: hidden; background: var(--sea); }
+.rg-slide__pic > :is(svg, img) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.rg-slide--picture .rg-slide__foot { inset-inline-end: calc(50% + calc(56 * var(--u))); }
+.rg-slide__list { margin: 0; padding: 0; list-style: none; display: grid; gap: calc(20 * var(--u)); align-content: start; font-size: calc(26 * var(--u)); line-height: 1.42; color: var(--ink-muted); }
+.rg-slide__list li { position: relative; padding-inline-start: calc(34 * var(--u)); }
+.rg-slide__list li::before { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: calc(13 * var(--u)); inline-size: calc(20 * var(--u)); block-size: calc(10 * var(--u)); border-radius: calc(20 * var(--u)) calc(20 * var(--u)) 0 0; background: var(--coral); }
+/* statement */
+.rg-slide--statement .rg-slide__in { align-content: center; grid-template-rows: auto auto; gap: calc(28 * var(--u)); padding-block-end: calc(190 * var(--u)); }
+.rg-slide--statement .rg-slide__title { max-inline-size: calc(1060 * var(--u)); }
+.rg-slide__sea { position: absolute; inset-inline: 0; inset-block-end: 0; inline-size: 100%; block-size: 22%; }
+/* number */
+.rg-slide--number .rg-slide__in { inline-size: 62%; }
+.rg-slide__big { margin: 0; font-family: var(--font-display); font-size: calc(250 * var(--u)); line-height: .95; letter-spacing: -0.02em; color: var(--navy); }
+.rg-slide--number .rg-slide__body { margin-block-start: calc(18 * var(--u)); max-inline-size: calc(600 * var(--u)); }
+.rg-slide--number .rg-waffle { position: absolute; inset-inline-end: calc(72 * var(--u)); inset-block-start: calc(150 * var(--u)); inline-size: calc(420 * var(--u)); }
+.rg-waffle { --rows: 7; --cells: 1; position: relative; display: block; aspect-ratio: 1; background: var(--chart-rest); }
+.rg-waffle::before { content: ""; position: absolute; inset: 0; background: var(--chart-3); clip-path: polygon(0 100%, 100% 100%, 100% calc(100% - var(--rows) * 10%), calc(var(--cells) * 10%) calc(100% - var(--rows) * 10%), calc(var(--cells) * 10%) calc(90% - var(--rows) * 10%), 0 calc(90% - var(--rows) * 10%)); }
+.rg-waffle::after { content: ""; position: absolute; inset: -1px; background: linear-gradient(var(--cream) 0 0) 0 0 / 100% 1px; background-image: repeating-linear-gradient(var(--cream) 0 6%, transparent 6% 94%, var(--cream) 94% 100%), repeating-linear-gradient(90deg, var(--cream) 0 6%, transparent 6% 94%, var(--cream) 94% 100%); background-size: 100% 10%, 10% 100%; }
+/* quote */
+.rg-slide--quote .rg-slide__mark { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: calc(300 * var(--u)); display: grid; place-items: center; overflow: hidden; background: var(--coral); color: var(--tide); font: 400 calc(420 * var(--u))/1 "DM Serif Display", Georgia, serif; }
+.rg-slide--quote .rg-slide__mark span { transform: translateY(24%); }
+.rg-slide--quote .rg-slide__in { inset-inline-start: calc(300 * var(--u)); align-content: center; grid-template-rows: auto auto; padding-inline-start: calc(80 * var(--u)); }
+.rg-slide--quote blockquote { margin: 0; font-family: var(--font-display); font-size: calc(64 * var(--u)); line-height: 1.24; }
+.rg-slide--quote .rg-slide__foot { inset-inline-start: calc(380 * var(--u)); }
+/* comparison */
+.rg-slide__pair { display: grid; grid-template-columns: 1fr 1fr; gap: calc(24 * var(--u)); min-block-size: 0; }
+.rg-slide__side { display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: calc(10 * var(--u)); align-content: start; padding: calc(30 * var(--u)) calc(34 * var(--u)); background: var(--cream-raised); box-shadow: inset 0 0 0 calc(1.5 * var(--u)) var(--line); border-radius: calc(8 * var(--u)); }
+.rg-slide__side--tide { background: var(--tide); color: var(--on-tide); box-shadow: inset 0 0 0 calc(1.5 * var(--u)) var(--dusk-2); }
+.rg-slide__side h3 { margin: 0; font: 700 calc(28 * var(--u))/1.3 var(--font-sans); }
+.rg-slide__side .rg-slide__fig { margin: 0; font-family: var(--font-display); font-size: calc(136 * var(--u)); line-height: 1; letter-spacing: -0.015em; color: var(--navy); }
+.rg-slide__side--tide .rg-slide__fig { color: var(--coral); }
+.rg-slide__side .rg-slide__list { margin-block-start: calc(14 * var(--u)); gap: calc(12 * var(--u)); font-size: calc(26 * var(--u)); }
+.rg-slide__side--tide .rg-slide__list { color: var(--on-tide-muted); }
+/* timeline */
+.rg-slide__time { align-self: center; margin: 0; padding: 0; list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: calc(28 * var(--u)); }
+.rg-slide__time li { position: relative; display: grid; align-content: start; gap: calc(8 * var(--u)); padding-block-start: calc(70 * var(--u)); font-size: calc(24 * var(--u)); line-height: 1.4; color: var(--ink-muted); }
+.rg-slide__time li::before { content: ""; position: absolute; inset-block-start: calc(14 * var(--u)); inset-inline: 0 calc(-28 * var(--u)); block-size: calc(4 * var(--u)); background: var(--navy); }
+.rg-slide__time li:last-child::before { inset-inline-end: 0; }
+.rg-slide__time li::after { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: 0; inline-size: calc(32 * var(--u)); block-size: calc(32 * var(--u)); border: calc(4 * var(--u)) solid var(--navy); border-radius: var(--radius-pill); background: var(--cream); }
+.rg-slide__time li[aria-current]::after { background: var(--coral); }
+.rg-slide__time b { font: 400 calc(68 * var(--u))/1 var(--font-display); color: var(--ink); }
+.rg-slide__time strong { font-size: calc(27 * var(--u)); line-height: 1.3; }
+/* steps */
+.rg-slide__steps { margin: 0; padding: 0; list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: calc(20 * var(--u)); min-block-size: 0; }
+.rg-slide__steps li { display: grid; grid-template-rows: calc(212 * var(--u)) auto auto minmax(0, 1fr); gap: calc(8 * var(--u)); overflow: hidden; padding: 0 calc(22 * var(--u)) calc(18 * var(--u)); background: var(--cream-raised); box-shadow: inset 0 0 0 calc(1.5 * var(--u)) var(--line); border-radius: calc(8 * var(--u)); font-size: calc(24 * var(--u)); line-height: 1.35; color: var(--ink-muted); }
+.rg-slide__steps li > svg { inline-size: calc(100% + calc(44 * var(--u))); max-inline-size: none; block-size: 100%; margin-inline: calc(-22 * var(--u)); background: var(--tide); }
+.rg-slide__steps b { margin-block-start: calc(10 * var(--u)); font: 400 calc(40 * var(--u))/1 var(--font-display); color: var(--coral-ink); }
+.rg-slide__steps strong { font-size: calc(28 * var(--u)); line-height: 1.25; }
+/* chart and table inside a slide */
+.rg-slide .rg-chart { align-self: center; gap: calc(40 * var(--u)); font-size: calc(28 * var(--u)); }
+.rg-slide .rg-chart__row { grid-template-columns: calc(300 * var(--u)) minmax(0, 1fr); gap: calc(24 * var(--u)); line-height: 1.25; }
+.rg-slide .rg-chart__bar { block-size: calc(88 * var(--u)); border-start-end-radius: calc(4 * var(--u)); border-end-end-radius: calc(4 * var(--u)); }
+.rg-slide .rg-chart__val { font-size: calc(44 * var(--u)); }
+.rg-slide .rg-chart__plot { gap: calc(16 * var(--u)); border-inline-start: calc(2 * var(--u)) solid var(--line-strong); }
+.rg-slide .rg-table { align-self: center; font-size: calc(28 * var(--u)); line-height: 1.3; border-radius: calc(8 * var(--u)); }
+.rg-slide .rg-table :is(th, td) { padding: calc(21 * var(--u)) calc(28 * var(--u)); border-block-end-width: calc(1.5 * var(--u)); }
+.rg-slide .rg-table thead th { padding-block: calc(14 * var(--u)); font-size: calc(22 * var(--u)); line-height: 1.3; }
+.rg-slide .rg-table td { font-size: calc(28 * var(--u)); }
+/* quiz */
+.rg-slide__opts { align-content: center; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: calc(20 * var(--u)); }
+.rg-slide__opts li { display: grid; grid-template-columns: calc(64 * var(--u)) minmax(0, 1fr) auto; align-items: center; gap: calc(22 * var(--u)); min-block-size: calc(168 * var(--u)); padding: calc(18 * var(--u)) calc(30 * var(--u)); background: var(--cream-raised); box-shadow: inset 0 0 0 calc(2 * var(--u)) var(--line-strong); border-radius: calc(8 * var(--u)); font-size: calc(34 * var(--u)); line-height: 1.25; font-weight: 600; }
+.rg-slide__opts li > :first-child { display: grid; place-items: center; inline-size: calc(64 * var(--u)); block-size: calc(64 * var(--u)); border-radius: var(--radius-pill); background: var(--navy-soft); color: var(--navy); font: 400 calc(30 * var(--u))/1 var(--font-display); }
+.rg-slide__opts li[data-right] { background: var(--tide); color: var(--on-tide); box-shadow: none; }
+.rg-slide__opts li[data-right] > :first-child { background: var(--coral); color: var(--tide); }
+.rg-slide__opts li[data-right] > :last-child { font-size: calc(20 * var(--u)); color: var(--on-tide-muted); }
+
+/* ==================== Stat ==================== */
+.rg-stat { display: grid; gap: var(--space-2); align-content: start; min-inline-size: 0; }
+.rg-stat__value { font-family: var(--font-display); font-size: clamp(48px, 6vw, 72px); line-height: 1; letter-spacing: -0.015em; color: var(--navy); }
+.rg-stat__value small { font-size: .45em; letter-spacing: 0; color: var(--ink-muted); }
+.rg-stat__label { max-inline-size: 28ch; color: var(--ink-muted); }
+.rg-stat__source { font-size: 15px; line-height: 23px; color: var(--ink-subtle); }
+.rg-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); border-block: 1px solid var(--line-strong); }
+.rg-stats .rg-stat { padding: var(--space-5) var(--space-5) var(--space-5) 0; }
+[dir="rtl"] .rg-stats .rg-stat { padding: var(--space-5) 0 var(--space-5) var(--space-5); }
+.rg-on-tide .rg-stat__value { color: var(--coral); }
+.rg-on-tide :is(.rg-stat__label, .rg-stat__source, .rg-stat__value small) { color: var(--on-tide-muted); }
+
+/* ==================== Quote ==================== */
+.rg-quote { margin: 0; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.rg-quote::before { content: "\201C"; display: grid; place-items: center; block-size: 88px; overflow: hidden; padding-block-start: 46px; border-radius: var(--radius-sm); background: var(--coral); color: var(--tide); font: 400 120px/0.8 "DM Serif Display", Georgia, serif; }
+.rg-quote p { margin: 0; font-family: var(--font-display); font-size: clamp(26px, 3vw, 34px); line-height: 1.28; }
+.rg-quote footer { margin-block-start: var(--space-4); color: var(--ink-muted); }
+.rg-quote footer b { color: var(--ink); }
+.rg-on-tide .rg-quote footer { color: var(--on-tide-muted); } .rg-on-tide .rg-quote footer b { color: var(--on-tide); }
+@media (max-width: 560px) { .rg-quote { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); } .rg-quote::before { inline-size: 64px; block-size: 64px; padding-block-start: 34px; font-size: 88px; } }
+
+/* ==================== Timeline ==================== */
+.rg-timeline { margin: 0; padding: 0; list-style: none; }
+.rg-timeline__item { position: relative; display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 56px; row-gap: var(--space-1); padding-block-end: var(--space-6); }
+.rg-timeline__item::before { content: ""; position: absolute; inset-inline-start: 123px; inset-block: 14px -14px; inline-size: 2px; background: var(--line-strong); }
+.rg-timeline__item:last-child { padding-block-end: 0; } .rg-timeline__item:last-child::before { display: none; }
+.rg-timeline__item::after { content: ""; position: absolute; inset-inline-start: 115px; inset-block-start: 6px; inline-size: 18px; block-size: 18px; border: 3px solid var(--navy); border-radius: var(--radius-pill); background: var(--cream); }
+.rg-timeline__item[aria-current]::after { background: var(--coral); }
+.rg-timeline__when { grid-row: span 2; font: 400 28px/32px var(--font-display); color: var(--navy); text-align: end; }
+.rg-timeline__title { margin: 0; font: 700 21px/30px var(--font-sans); }
+.rg-timeline__text { margin: 0; max-inline-size: 60ch; color: var(--ink-muted); }
+@media (max-width: 560px) { .rg-timeline__item { grid-template-columns: minmax(0, 1fr); padding-inline-start: 36px; } .rg-timeline__item::before { inset-inline-start: 8px; } .rg-timeline__item::after { inset-inline-start: 0; } .rg-timeline__when { grid-row: auto; text-align: start; } }
+
+/* ==================== Steps ==================== */
+.rg-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); counter-reset: rg-step; }
+.rg-steps__item { counter-increment: rg-step; display: grid; gap: var(--space-2); align-content: start; padding-block-start: var(--space-4); border-block-start: 3px solid var(--navy); }
+.rg-steps__item::before { content: counter(rg-step); font: 400 58px/1 var(--font-display); color: var(--coral-ink); }
+.rg-steps__title { margin: 0; font: 700 21px/28px var(--font-sans); }
+.rg-steps__text { margin: 0; color: var(--ink-muted); }
+.rg-on-tide .rg-steps__item { border-color: var(--on-tide-muted); } .rg-on-tide .rg-steps__item::before { color: var(--coral); } .rg-on-tide .rg-steps__text { color: var(--on-tide-muted); }
+
+/* ==================== Definition ==================== */
+.rg-def { display: grid; gap: var(--space-2); margin: 0; padding: var(--space-5); background: var(--cream-raised); border: 1px solid var(--line); border-radius: var(--radius-md); }
+.rg-def__term { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); margin: 0; font: 400 30px/36px var(--font-display); }
+.rg-def__alt { font: 600 17px/24px var(--font-sans); color: var(--ink-subtle); }
+.rg-def__text { margin: 0; max-inline-size: 60ch; }
+.rg-def__eg { margin: 0; padding-block-start: var(--space-3); border-block-start: 1px solid var(--line); color: var(--ink-muted); }
+.rg-def__eg b { color: var(--coral-ink); }
+
+/* ==================== Quiz ==================== */
+.rg-quiz { min-inline-size: 0; margin: 0; padding: 0; border: 0; display: grid; gap: var(--space-3); }
+.rg-quiz__q { padding: 0; margin-block-end: var(--space-4); font: 400 30px/36px var(--font-display); }
+.rg-quiz__opt { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); min-block-size: 56px; padding: 10px 16px 10px 10px; border: 1.5px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--cream-raised); font-weight: 600; cursor: pointer; transition: border-color .15s ease-out; }
+[dir="rtl"] .rg-quiz__opt { padding: 10px 10px 10px 16px; }
+.rg-quiz__opt:hover { border-color: var(--ink); }
+.rg-quiz__opt input { position: absolute; opacity: 0; inset: 0; margin: 0; inline-size: 100%; block-size: 100%; cursor: pointer; }
+.rg-quiz__opt:has(input:focus-visible) { outline: 2px solid var(--navy); outline-offset: 2px; }
+.rg-quiz__key { display: grid; place-items: center; inline-size: 36px; block-size: 36px; border-radius: var(--radius-pill); background: var(--navy-soft); color: var(--navy); font: 400 20px/1 var(--font-display); }
+.rg-quiz__say { display: none; font-size: 15px; }
+.rg-quiz__opt:has(input:checked) .rg-quiz__say { display: inline; }
+.rg-quiz__opt:has(input:checked) { background: var(--danger-soft); border-color: var(--danger); } .rg-quiz__opt:has(input:checked) .rg-quiz__say { color: var(--danger); }
+.rg-quiz__opt[data-right]:has(input:checked) { background: var(--success-soft); border-color: var(--success); } .rg-quiz__opt[data-right]:has(input:checked) .rg-quiz__say { color: var(--success); }
+.rg-quiz__why { display: none; margin: var(--space-2) 0 0; color: var(--ink-muted); }
+.rg-quiz:has(input:checked) .rg-quiz__why { display: block; }
+
+/* ==================== Table ==================== */
+.rg-table { inline-size: 100%; border-collapse: separate; border-spacing: 0; background: var(--cream-raised); border: 1px solid var(--line-strong); border-radius: var(--radius-md); overflow: hidden; font-size: 17px; line-height: 24px; }
+.rg-table caption { padding-block-end: var(--space-3); text-align: start; font: 700 21px/28px var(--font-sans); }
+.rg-table :is(th, td) { padding: 13px 18px; text-align: start; border-block-end: 1px solid var(--line); }
+.rg-table thead th { background: var(--tide); color: var(--on-tide); font: 600 15px/20px var(--font-sans); border-block-end: 0; }
+.rg-table tbody th { font-weight: 700; }
+.rg-table td { color: var(--ink-muted); }
+.rg-table tbody tr:last-child > * { border-block-end: 0; }
+.rg-table .rg-num { text-align: end; font-family: var(--font-mono); font-size: 16px; font-variant-numeric: tabular-nums; }
+.rg-slide .rg-table .rg-num { font-size: calc(22 * var(--u)); } .rg-table .rg-num:lang(he) { font-family: var(--font-sans); }
+.rg-table tr[data-key] > * { background: var(--navy-soft); color: var(--ink); }
+
+/* ==================== Chart ==================== */
+.rg-chart { display: grid; gap: var(--space-3); margin: 0; }
+.rg-chart__title { margin: 0 0 var(--space-2); font: 400 30px/36px var(--font-display); }
+.rg-chart__row { display: grid; grid-template-columns: minmax(96px, 180px) minmax(0, 1fr); align-items: center; gap: var(--space-4); line-height: 22px; font-weight: 600; }
+.rg-chart__plot { display: flex; align-items: center; gap: 10px; border-inline-start: 1px solid var(--line-strong); }
+.rg-chart__bar { flex: none; inline-size: calc((100% - 5.5em) * var(--v) / var(--max, 100)); min-inline-size: 2px; block-size: 24px; border-start-end-radius: 4px; border-end-end-radius: 4px; background: var(--chart-1); }
+.rg-chart__val { font-size: 17px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.rg-chart--focus .rg-chart__bar { background: var(--chart-rest); } .rg-chart--focus [data-key] .rg-chart__bar { background: var(--chart-2); }
+.rg-chart__source { margin: var(--space-2) 0 0; font-size: 15px; line-height: 23px; color: var(--ink-subtle); }
+.rg-share { display: flex; gap: 2px; block-size: 28px; } .rg-share > * { flex: var(--v) 0 0; min-inline-size: 3px; border-radius: 4px; background: var(--chart-1); }
+.rg-share > :nth-child(2) { background: var(--chart-2); } .rg-share > :nth-child(3) { background: var(--chart-3); } .rg-share > :nth-child(4) { background: var(--chart-4); }
+.rg-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 23px; color: var(--ink-muted); }
+.rg-legend li { display: flex; align-items: center; gap: 8px; } .rg-legend li::before { content: ""; inline-size: 14px; block-size: 14px; border-radius: 3px; background: var(--chart-1); }
+.rg-legend li:nth-child(2)::before { background: var(--chart-2); } .rg-legend li:nth-child(3)::before { background: var(--chart-3); } .rg-legend li:nth-child(4)::before { background: var(--chart-4); }
+
+/* ==================== Photo ==================== */
+.rg-photo { margin: 0; padding: 10px 10px 0; background: var(--cream-raised); border: 1px solid var(--line); border-radius: var(--radius-xs); box-shadow: var(--shadow-md); }
+.rg-photo > :is(svg, img) { display: block; inline-size: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.rg-photo figcaption { display: flex; justify-content: space-between; gap: var(--space-3); padding: 12px 4px 14px; font-size: 17px; line-height: 23px; font-weight: 600; }
+.rg-photo time { font: 400 14px/23px var(--font-mono); color: var(--ink-subtle); white-space: nowrap; } .rg-photo time:lang(he) { font-family: var(--font-sans); }
+.rg-photos { display: grid; gap: var(--space-4); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rg-photos > :first-child { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; } .rg-photos > :first-child > :is(svg, img) { flex: 1; min-block-size: 0; }
+@media (max-width: 760px) { .rg-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rg-photos > :first-child { grid-row: auto; } }
+
+/* ==================== Event ==================== */
+.rg-event { display: grid; grid-template-columns: 200px minmax(0, 1fr); overflow: hidden; background: var(--cream-raised); border: 1px solid var(--line); border-radius: var(--radius-md); }
+.rg-event__date { display: grid; align-content: center; justify-items: center; gap: 2px; padding: var(--space-5); background: var(--tide); color: var(--on-tide); text-align: center; font-weight: 600; }
+.rg-event__date b { font: 400 96px/1 var(--font-display); color: var(--coral); }
+.rg-event__body { display: grid; gap: var(--space-3); align-content: start; justify-items: start; padding: var(--space-5) var(--space-6) var(--space-6); }
+.rg-event__title { margin: 0; font: 400 42px/48px var(--font-display); }
+.rg-event__facts { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0; padding: 0; list-style: none; font-weight: 600; }
+.rg-event__facts li { display: flex; align-items: center; gap: 8px; } .rg-event__facts svg { inline-size: 20px; block-size: 20px; color: var(--coral-ink); }
+.rg-event__text { margin: 0; max-inline-size: 56ch; color: var(--ink-muted); }
+.rg-plan { margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--line-strong); }
+.rg-plan li { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: var(--space-4); align-items: baseline; padding-block: 13px; border-block-end: 1px solid var(--line); font-weight: 600; }
+.rg-plan time { font: 500 17px/24px var(--font-mono); color: var(--coral-ink); } .rg-plan span:last-child:not(:nth-child(2)) { font-weight: 400; color: var(--ink-subtle); }
+@media (max-width: 640px) { .rg-event { grid-template-columns: minmax(0, 1fr); } .rg-event__date { grid-template-columns: auto auto; justify-content: start; align-items: center; column-gap: var(--space-4); justify-items: start; text-align: start; } .rg-event__date b { grid-row: 1 / 3; font-size: 72px; } .rg-event__body { padding: var(--space-5); } .rg-event__title { font-size: 32px; line-height: 38px; } }
+
+/* ==================== Tabs ==================== */
+.rg-tabs { display: inline-flex; max-inline-size: 100%; overflow-x: auto; gap: 2px; padding: 4px; background: var(--cream-deep); border-radius: var(--radius-md); }
+.rg-tab { flex: none; min-block-size: 40px; padding-inline: 16px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--ink-muted); font: 600 16px/20px var(--font-sans); cursor: pointer; }
+.rg-tab:hover { color: var(--ink); }
+.rg-tab[aria-selected="true"] { background: var(--navy); color: var(--on-navy); }
+.rg-tabpanel { padding-block-start: var(--space-5); }
+
+/* ==================== Banner ==================== */
+.rg-banner { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--space-3); align-items: start; padding: 14px 18px; border-radius: var(--radius-md); background: var(--navy-soft); color: var(--ink); }
+.rg-banner > svg { inline-size: 24px; block-size: 24px; margin-block-start: 1px; color: var(--navy); }
+.rg-banner p { margin: 0; }
+.rg-banner--success { background: var(--success-soft); } .rg-banner--success > svg { color: var(--success); }
+.rg-banner--warning { background: var(--warning-soft); } .rg-banner--warning > svg { color: var(--warning); }
+.rg-banner--danger { background: var(--danger-soft); } .rg-banner--danger > svg { color: var(--danger); }
+.rg-announce { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-1) var(--space-3); padding: 9px var(--space-4); background: var(--tide); color: var(--on-tide); font-size: 16px; line-height: 24px; text-align: center; }
+.rg-announce a { color: var(--on-tide); font-weight: 600; }
+
+/* ==================== Accordion ==================== */
+.rg-accordion { border-block-start: 1px solid var(--line-strong); }
+.rg-accordion details { border-block-end: 1px solid var(--line-strong); }
+.rg-accordion summary { display: grid; grid-template-columns: minmax(0, 1fr) 24px; gap: var(--space-4); align-items: center; min-block-size: 64px; padding-block: 14px; font: 700 19px/26px var(--font-sans); cursor: pointer; list-style: none; }
+.rg-accordion summary::-webkit-details-marker { display: none; }
+.rg-accordion summary::after { content: ""; justify-self: center; inline-size: 10px; block-size: 10px; border: solid var(--navy); border-width: 0 2.5px 2.5px 0; transform: translateY(-3px) rotate(45deg); transition: transform .15s ease-out; }
+.rg-accordion details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.rg-accordion summary:hover { color: var(--navy); }
+.rg-accordion details > :not(summary) { margin: 0; padding-block-end: 20px; max-inline-size: 64ch; color: var(--ink-muted); }
+
+/* ==================== Field ==================== */
+.rg-field { display: grid; gap: 6px; min-inline-size: 0; }
+.rg-field__label { font: 600 16px/22px var(--font-sans); }
+.rg-field__input { inline-size: 100%; min-block-size: 48px; padding: 11px 14px; border: 1.5px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--cream-raised); color: var(--ink); font: 400 17px/23px var(--font-sans); transition: border-color .15s ease-out; }
+.rg-field__input::placeholder { color: var(--ink-subtle); opacity: 1; }
+.rg-field__input:hover { border-color: var(--ink-muted); }
+.rg-field__input:focus-visible { outline: 2px solid var(--navy); outline-offset: 0; border-color: var(--navy); border-radius: var(--radius-sm); }
+textarea.rg-field__input { min-block-size: 112px; resize: vertical; }
+.rg-field__hint { margin: 0; font-size: 15px; line-height: 22px; color: var(--ink-subtle); }
+.rg-field--invalid .rg-field__input { border-color: var(--danger); } .rg-field--invalid .rg-field__hint { color: var(--danger); font-weight: 600; }
+.rg-field__input:disabled { opacity: .55; }
+.rg-check { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; min-block-size: 44px; align-items: center; cursor: pointer; }
+.rg-check input { appearance: none; display: grid; place-items: center; inline-size: 22px; block-size: 22px; margin: 0; border: 1.5px solid var(--line-strong); border-radius: var(--radius-xs); background: var(--cream-raised); cursor: pointer; }
+.rg-check input[type="radio"] { border-radius: var(--radius-pill); }
+.rg-check input:checked { background: var(--navy); border-color: var(--navy); }
+.rg-check input:checked::after { content: ""; inline-size: 11px; block-size: 6px; border: solid var(--on-navy); border-width: 0 0 2.5px 2.5px; transform: translateY(-1px) rotate(-45deg); }
+.rg-check input[type="radio"]:checked::after { inline-size: 8px; block-size: 8px; border: 0; border-radius: var(--radius-pill); background: var(--on-navy); transform: none; }
+
+/* ==================== Footer ==================== */
+.rg-footer { position: relative; background: var(--tide); color: var(--on-tide); }
+.rg-footer__sea { display: block; inline-size: 100%; block-size: 56px; background: var(--cream); }
+.rg-footer__in { padding-block: var(--space-7) var(--space-6); }
+.rg-footer__grid { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1.8fr) repeat(3, minmax(0, 1fr)); }
+.rg-footer__brand { margin: 0 0 var(--space-3); font: 400 42px/1 var(--font-display); }
+.rg-footer__text { margin: 0; max-inline-size: 34ch; color: var(--on-tide-muted); }
+.rg-footer__title { margin: 0 0 var(--space-3); font: 700 16px/24px var(--font-sans); color: var(--coral); }
+.rg-footer__list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
+.rg-footer a { color: var(--on-tide); text-decoration: none; } .rg-footer a:hover { text-decoration: underline; }
+.rg-footer :focus-visible { outline-color: var(--navy-bright); }
+.rg-footer__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); margin-block-start: var(--space-7); padding-block-start: var(--space-5); border-block-start: 1px solid var(--dusk-2); color: var(--on-tide-muted); font-size: 15px; line-height: 23px; }
+@media (max-width: 760px) { .rg-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rg-footer__grid > :first-child { grid-column: 1 / -1; } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+/* ==================== This page ==================== */
+html { scroll-padding-top: 88px; }
+body { overflow-x: clip; }
+.rg-nav { position: sticky; top: 0; z-index: 5; }
+.menu { display: none; border-block-end: 1px solid var(--line); background: var(--cream-raised); }
+.menu.open { display: grid; }
+.menu a { padding: 12px 20px; font-weight: 600; text-decoration: none; border-block-start: 1px solid var(--line); }
+@media (min-width: 761px) { .menu, .menu.open { display: none; } }
+@media (max-width: 370px) { .rg-nav .rg-mark { display: none; } }
+/* Gallery */
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-block-end: 32px; }
+.bar .rg-head { margin: 0; }
+.stage { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 6px; box-shadow: var(--shadow-lg); }
+.stage::-webkit-scrollbar { display: none; }
+.stage > * { flex: 0 0 100%; min-inline-size: 0; scroll-snap-align: start; border-radius: 0; }
+.ctl { display: flex; align-items: center; gap: 12px; margin-block: 20px; }
+.ctl p { margin: 0; margin-inline-end: auto; }
+.ctl b { unicode-bidi: isolate; font: 400 26px/32px var(--font-display); } .ctl p > span { display: inline-block; white-space: nowrap; color: var(--ink-subtle); margin-inline-start: 10px; }
+.ctl button { inline-size: 48px; padding: 0; font-size: 20px; }
+.strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+.strip button { display: block; inline-size: 100%; padding: 0; border: 0; border-radius: 3px; background: none; cursor: pointer; text-align: start; }
+.strip button[aria-current="true"] { outline: 3px solid var(--coral); outline-offset: 3px; }
+.strip button:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+.strip .rg-slide { border-radius: 3px; pointer-events: none; }
+@media (max-width: 760px) { .strip { display: flex; overflow-x: auto; padding: 6px; margin-inline: -6px; } .strip button { flex: 0 0 132px; } }
+/* Uses */
+.use { display: grid; gap: 32px; align-items: center; }
+.use + .use { margin-block-start: 72px; }
+.use h3 { margin: 0; font: 400 34px/40px var(--font-display); }
+.use .rg-stack > p { margin: 0; max-inline-size: 46ch; color: var(--ink-muted); }
+.use .rg-stack > ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-weight: 600; }
+.use .rg-stack > ul li { display: flex; gap: 10px; align-items: baseline; }
+.use .rg-stack > ul li::before { content: ""; flex: none; inline-size: 14px; block-size: 7px; border-radius: 14px 14px 0 0; background: var(--coral); }
+.use .rg-slide { box-shadow: var(--shadow-lg); }
+@media (min-width: 900px) { .use { grid-template-columns: 4fr 7fr; gap: 64px; } .use:nth-of-type(even) > :first-child { order: 2; } .use:nth-of-type(even) { grid-template-columns: 7fr 4fr; } }
+.site { overflow: hidden; border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow-lg); }
+.site .rg-nav { position: static; } .site .rg-nav__in { min-block-size: 56px; padding-inline: 20px; } .site .rg-nav__brand { font-size: 21px; }
+.fake { font: 600 14px/20px var(--font-sans); color: var(--ink-muted); }
+.sitehero { position: relative; isolation: isolate; aspect-ratio: 16 / 8; padding: 28px 24px; }
+.sitehero .rg-scene { position: absolute; inset: 0; z-index: -1; inline-size: 100%; block-size: 100%; }
+.sitehero div { display: grid; gap: 10px; max-inline-size: 270px; } .sitehero p { margin: 0; font-size: 16px; line-height: 24px; }
+.sitehero .sitetitle { font: 400 38px/42px var(--font-display); }
+@media (max-width: 560px) { .sitehero { aspect-ratio: auto; padding-block-end: 210px; } .sitehero .rg-scene { inset-block-start: auto; block-size: 220px; } }
+/* Flags */
+.flags { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); }
+@media (min-width: 900px) { .flags { grid-template-columns: repeat(5, 1fr); } }
+.flags li { display: grid; gap: 12px; justify-items: start; }
+.flags .rg-pennant { --pennant: 132px; } .flags .rg-pennant:not(.rg-pennant--family, .rg-pennant--event) { box-shadow: 0 0 0 1px var(--on-tide-muted); }
+.flags b { font-size: 19px; } .flags div { display: flex; flex-wrap: wrap; gap: 0 9px; } .flags span[lang] { color: var(--on-tide-muted); }
+/* Colours */
+.sw { display: grid; margin: 0 0 32px; padding: 0; list-style: none; border-radius: 6px; overflow: hidden; border: 1px solid var(--line-strong); }
+.sw li { display: grid; align-content: end; justify-items: start; gap: 4px; min-block-size: 150px; padding: 20px; }
+.sw b { font: 400 30px/34px var(--font-display); } .sw span { max-inline-size: 24ch; font-size: 16px; line-height: 23px; }
+.hex { min-block-size: 44px; margin: 4px 0 -8px -8px; padding: 0 8px; border: 0; border-radius: 4px; background: none; color: inherit; font: 500 15px/20px var(--font-mono); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.hex:focus-visible { outline-color: currentColor; }
+.s1 { background: #F6F0E4; color: #141C33; } .s2 { background: #1B2A4E; color: #F6F0E4; } .s3 { background: #F26B5B; color: #1B2A4E; } .s4 { background: #2C6E8F; color: #FFFFFF; }
+@media (min-width: 760px) { .sw { grid-template-columns: 5fr 4fr 2.6fr 2.6fr; } .sw li { min-block-size: 280px; } }
+.panels { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.panel { display: grid; gap: 16px; padding: 32px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--cream); color: var(--ink); }
+.ptitle { margin: 0; font: 400 32px/38px var(--font-display); } .ptext { margin: 0; color: var(--ink-muted); }
+/* Prompt */
+.code { margin-block-start: 48px; border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; background: var(--cream-raised); }
+.code header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px 14px 20px; background: var(--tide); color: var(--on-tide); font-weight: 600; }
+.code pre { margin: 0; max-block-size: 380px; overflow: auto; padding: 20px; font: 400 14px/22px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header class="rg-nav"><div class="rg-container rg-nav__in">
+  <a class="rg-nav__brand" href="#top"><span class="rg-mark"></span>Regatta</a>
+  <ul class="rg-nav__links"><li><a href="#slides">Slides</a></li><li><a href="#uses">Uses</a></li><li><a href="#flags">Flags</a></li><li><a href="#colours">Colours</a></li></ul>
+  <a class="rg-btn rg-btn--primary rg-btn--sm" href="#prompt">Get the prompt</a>
+  <button class="rg-btn rg-btn--sm rg-nav__menu" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+</div><nav class="menu" id="menu" aria-label="Sections"><a href="#slides">Slides</a><a href="#uses">Uses</a><a href="#flags">Flags</a><a href="#colours">Colours</a></nav></header>
+<main id="top">
+<section class="rg-hero rg-on-tide"><svg class="rg-scene " viewBox="0 0 2200 720" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><rect class="rg-c-sky1" width="2200" height="720"/><circle class="rg-c-sky2" cx="1766" cy="560" r="471.49999999999994"/><circle class="rg-c-sky3" cx="1766" cy="560" r="345"/><circle class="rg-c-coral" cx="1766" cy="560" r="230"/><rect class="rg-c-sea1" y="560" width="2200" height="160"/><rect class="rg-c-coral" x="1611.9" y="568" width="345" height="5.4" rx="2.7"/><rect class="rg-c-coral" x="1614.2" y="580.8" width="266.8" height="5.4" rx="2.7"/><rect class="rg-c-coral" x="1634.9" y="593.6" width="299" height="5.4" rx="2.7"/><rect class="rg-c-coral" x="1655.6" y="608" width="184" height="5.4" rx="2.7"/><rect class="rg-c-coral" x="1674" y="622.4" width="220.8" height="5.4" rx="2.7"/><rect class="rg-c-coral" x="1690.1" y="638.4" width="115" height="5.4" rx="2.7"/><path class="rg-c-sail" d="M1580.8 506C1594.3 525.8 1601.8 548.2 1603 565.8L1580.8 565.8Z"/><path class="rg-c-sail" d="M1579 513.4C1574.5 538.2 1566.8 551.9 1561.6 566.8C1569 563.7 1574.5 564.3 1579 564.9Z"/><path class="rg-c-hull" d="M1559.4 568L1606.2 568C1605.7 572.8 1602.5 576.1 1598.4 576.1L1570.8 576.1C1565.3 575.3 1561.6 572 1559.4 568Z"/><path class="rg-c-sail" d="M1504.6 523C1513.3 536.4 1518.3 551.6 1519 563.5L1504.6 563.5Z"/><path class="rg-c-sail" d="M1503.3 528C1500.4 544.8 1495.4 554.1 1492 564.2C1496.8 562.1 1500.4 562.5 1503.3 562.9Z"/><path class="rg-c-hull" d="M1490.6 565L1521.1 565C1520.8 568.3 1518.7 570.5 1516 570.5L1498 570.5C1494.4 569.9 1492 567.7 1490.6 565Z"/><path class="rg-c-sail" d="M1640.5 529C1648.1 540.5 1652.3 553.5 1653 563.7L1640.5 563.7Z"/><path class="rg-c-sail" d="M1639.4 533.3C1636.9 547.7 1632.5 555.6 1629.6 564.3C1633.8 562.5 1636.9 562.8 1639.4 563.2Z"/><path class="rg-c-hull" d="M1628.4 565L1654.8 565C1654.5 567.8 1652.7 569.7 1650.4 569.7L1634.8 569.7C1631.7 569.2 1629.6 567.3 1628.4 565Z"/><path class="rg-c-sea2" d="M-330 627.2q110 -7.199999999999999 220 0t220 0q110 -7.199999999999999 220 0t220 0q110 -7.199999999999999 220 0t220 0q110 -7.199999999999999 220 0t220 0q110 -7.199999999999999 220 0t220 0q110 -7.199999999999999 220 0t220 0q110 -7.199999999999999 220 0t220 0V720H-330Z"/><g class="rg-boat"><rect class="rg-c-hull" x="1933.5" y="104.4" width="11.8" height="535.6"/><path class="rg-c-sail" d="M1944.7 120C2061.5 286.4 2126.2 473.6 2136 621.8L1944.7 621.8Z"/><path class="rg-c-sailshade" d="M1944.7 120C1979.2 302 1991 484 1979.2 621.8L1944.7 621.8Z"/><path class="rg-c-band" d="M1944.7 390.4L2085.1 390.4C2093.2 413.2 2100.4 435.7 2106.7 458L1944.7 458Z"/><path class="rg-c-sail" d="M1934.1 182.4C1893 390.4 1827.1 504.8 1783.2 629.6C1845.9 603.6 1893 608.8 1934.1 614Z"/><path class="rg-c-sailshade" d="M1934.1 182.4C1921.2 390.4 1908.6 525.6 1902.4 610.6C1913.4 611.4 1923.9 612.7 1934.1 614Z"/><path class="rg-c-hull" d="M1764.4 640L2163.4 640C2159 680.6 2132.2 707.6 2096.4 707.6L1861.6 707.6C1814.6 700.8 1783.2 673.8 1764.4 640Z"/><path class="rg-c-coral" d="M1779 661.6L2158.5 661.6C2157 665.9 2155.2 670 2153 673.8L1790.3 673.8C1786.3 670 1782.5 665.9 1779 661.6Z"/></g><path class="rg-c-sea3" d="M-638 665.6q143 -9.6 286 0t286 0q143 -9.6 286 0t286 0q143 -9.6 286 0t286 0q143 -9.6 286 0t286 0q143 -9.6 286 0t286 0q143 -9.6 286 0t286 0V720H-638Z"/><path class="rg-c-deep" d="M-308 697.6q121 -8 242 0t242 0q121 -8 242 0t242 0q121 -8 242 0t242 0q121 -8 242 0t242 0q121 -8 242 0t242 0q121 -8 242 0t242 0q121 -8 242 0t242 0V720H-308Z"/></svg><div class="rg-container"><div class="rg-hero__copy">
+  <p class="rg-eyebrow"><span class="rg-pennant rg-pennant--event"></span>A design system</p>
+  <h1 class="rg-hero__title">One look for all you <span class="rg-hl">present</span></h1>
+  <p class="rg-hero__lead">School decks, family evenings and websites that look official. In English and Hebrew.</p>
+  <div class="rg-row"><a class="rg-btn rg-btn--primary rg-btn--lg" href="#prompt">Get the prompt</a><a class="rg-btn rg-btn--lg" href="#slides">See the slides</a></div>
+</div></div></section>
+
+<section class="rg-section" id="slides"><div class="rg-container">
+  <div class="bar"><div class="rg-head"><h2 class="rg-title">Fourteen slides, one for each job</h2><p class="rg-lead">The same talk in both languages. Every Hebrew slide mirrors, drawings included.</p></div>
+  <div class="rg-tabs" role="tablist" aria-label="Slide language"><button class="rg-tab" role="tab" id="tab-en" aria-controls="stage" aria-selected="true" data-l="en">English</button><button class="rg-tab" role="tab" id="tab-he" aria-controls="stage" aria-selected="false" tabindex="-1" data-l="he" lang="he">עברית</button></div></div>
+  <div class="stage" id="stage" role="tabpanel" aria-labelledby="tab-en" tabindex="0"><section class="rg-slide rg-slide--title rg-slide--tide" dir="ltr" lang="en"><svg class="rg-scene " viewBox="0 0 1280 720" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><rect class="rg-c-sky1" width="1280" height="720"/><circle class="rg-c-sky2" cx="846" cy="468" r="401.79999999999995"/><circle class="rg-c-sky3" cx="846" cy="468" r="294"/><circle class="rg-c-coral" cx="846" cy="468" r="196"/><rect class="rg-c-sea1" y="468" width="1280" height="252"/><rect class="rg-c-coral" x="714.7" y="480.6" width="294" height="8.6" rx="4.3"/><rect class="rg-c-coral" x="716.6" y="500.8" width="227.4" height="8.6" rx="4.3"/><rect class="rg-c-coral" x="734.3" y="520.9" width="254.8" height="8.6" rx="4.3"/><rect class="rg-c-coral" x="751.9" y="543.6" width="156.8" height="8.6" rx="4.3"/><rect class="rg-c-coral" x="767.6" y="566.3" width="188.2" height="8.6" rx="4.3"/><rect class="rg-c-coral" x="781.3" y="591.5" width="98" height="8.6" rx="4.3"/><path class="rg-c-sail" d="M690.8 418C703.6 436.6 710.9 457.4 712 474L690.8 474Z"/><path class="rg-c-sail" d="M689 425C684.7 448.2 677.3 460.9 672.4 474.8C679.4 471.9 684.7 472.5 689 473.1Z"/><path class="rg-c-hull" d="M670.3 476L715.1 476C714.6 480.5 711.6 483.5 707.6 483.5L681.2 483.5C675.9 482.8 672.4 479.8 670.3 476Z"/><path class="rg-c-sail" d="M618.5 433C627.3 445.8 632.3 460.2 633 471.6L618.5 471.6Z"/><path class="rg-c-sail" d="M617.3 437.8C614.4 453.8 609.4 462.6 606 472.2C610.8 470.2 614.4 470.6 617.3 471Z"/><path class="rg-c-hull" d="M604.6 473L635.1 473C634.8 476.1 632.7 478.2 630 478.2L612 478.2C608.4 477.7 606 475.6 604.6 473Z"/><path class="rg-c-sail" d="M742.5 439C750.1 449.9 754.4 462.1 755 471.8L742.5 471.8Z"/><path class="rg-c-sail" d="M741.4 443.1C738.9 456.7 734.5 464.2 731.6 472.3C735.8 470.6 738.9 471 741.4 471.3Z"/><path class="rg-c-hull" d="M730.4 473L756.8 473C756.5 475.7 754.7 477.4 752.4 477.4L736.8 477.4C733.7 477 731.6 475.2 730.4 473Z"/><path class="rg-c-sea2" d="M-192 573.84q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0V720H-192Z"/><g class="rg-boat"><rect class="rg-c-hull" x="1004.5" y="112.8" width="10" height="453.2"/><path class="rg-c-sail" d="M1014 126C1115.4 266.8 1171.5 425.2 1180 550.6L1014 550.6Z"/><path class="rg-c-sailshade" d="M1014 126C1044 280 1054.2 434 1044 550.6L1014 550.6Z"/><path class="rg-c-band" d="M1014 354.8L1135.8 354.8C1142.9 374.1 1149.1 393.2 1154.6 412L1014 412Z"/><path class="rg-c-sail" d="M1005 178.8C969.2 354.8 912.1 451.6 874 557.2C928.4 535.2 969.2 539.6 1005 544Z"/><path class="rg-c-sailshade" d="M1005 178.8C993.7 354.8 982.8 469.2 977.4 541.1C987 541.8 996.1 542.9 1005 544Z"/><path class="rg-c-hull" d="M857.7 566L1203.8 566C1199.9 600.3 1176.7 623.2 1145.7 623.2L942 623.2C901.2 617.5 874 594.6 857.7 566Z"/><path class="rg-c-coral" d="M870.4 584.3L1199.5 584.3C1198.2 588 1196.6 591.4 1194.8 594.6L880.2 594.6C876.7 591.4 873.4 587.9 870.4 584.3Z"/></g><path class="rg-c-sea3" d="M-371.2 634.32q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0V720H-371.2Z"/><path class="rg-c-deep" d="M-179.20000000000002 684.72q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0V720H-179.20000000000002Z"/></svg><div class="rg-slide__in"><p class="rg-slide__kicker"><span class="rg-pennant rg-pennant--science"></span>Science, grade 8</p><div><h2 class="rg-slide__title">Where does the <span class="rg-hl">rain</span> come from?</h2><p class="rg-slide__body">The water cycle, from the sea to the sky and back.</p></div></div><p class="rg-slide__foot"><span>Science class</span><span></span></p></section><section class="rg-slide rg-slide--agenda" dir="ltr" lang="en"><div class="rg-slide__in"><div class="rg-slide__split"><div class="rg-slide__top" style="align-content:center"><p class="rg-slide__kicker"><span class="rg-pennant rg-pennant--science"></span>Science, grade 8</p><h2 class="rg-slide__title">What we will cover</h2></div><ol class="rg-slide__agenda"><li aria-current="step"><span>1</span><span>The journey of a drop</span><span>3 min</span></li><li><span>2</span><span>Where the water is</span><span>4 min</span></li><li><span>3</span><span>How long it stays</span><span>2 min</span></li><li><span>4</span><span>A quick quiz</span><span>1 min</span></li></ol></div></div><p class="rg-slide__foot"><span>The water cycle</span><span dir="ltr">2</span></p></section><section class="rg-slide rg-slide--section" dir="ltr" lang="en"><div class="rg-slide__num" aria-hidden="true"><span>1</span></div><div class="rg-slide__in"><p class="rg-slide__kicker"><span class="rg-pennant rg-pennant--science"></span>Part one</p><div><h2 class="rg-slide__title">The journey of a drop</h2><p class="rg-slide__body" style="margin-top:calc(20 * var(--u))">Four stops, and the sun does all the lifting.</p></div></div></section><section class="rg-slide rg-slide--picture" dir="ltr" lang="en"><div class="rg-slide__in"><div class="rg-slide__top"><p class="rg-slide__kicker"><span class="rg-pennant rg-pennant--science"></span>The journey of a drop</p><h2 class="rg-slide__heading">The sun lifts water out of the sea</h2></div><ul class="rg-slide__list"><li>Heat turns the surface of the sea into vapour. The salt stays behind.</li><li>High up, the vapour cools into tiny drops. That is a cloud.</li><li>The drops join, get heavy and fall as rain or snow.</li></ul></div><figure class="rg-slide__pic"><svg viewBox="0 0 640 720" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Drawing: water rises from a sunlit sea, forms clouds, rains on mountains and flows back"><rect class="rg-c-sailshade" width="640" height="720"/><circle class="rg-c-sail" cx="150" cy="190" r="150" opacity=".5"/><circle class="rg-c-coral" cx="150" cy="190" r="92"/><path class="rg-c-sky3" d="M250 520L420 262L520 400L570 340L700 520Z"/><path class="rg-c-sail" d="M420 262L374 332L398 350L420 330L446 354L472 334Z"/><path class="rg-c-sky2" d="M420 262L520 400L560 520H440L446 354Z" opacity=".55"/><path class="rg-c-sky1" d="M330 560C420 470 520 440 640 430V720H300Z"/><path class="rg-c-sea1" d="M560 436C520 480 600 500 530 545C480 580 420 580 380 610L430 640C500 610 590 600 600 540C606 500 566 480 600 433Z"/><path class="rg-c-sail" transform="translate(380 150) scale(1.5)" d="M20 60a26 26 0 0 1 4-52A40 40 0 0 1 98-8a32 32 0 0 1 46 22 24 24 0 0 1-2 46Z"/><path class="rg-c-sail" transform="translate(250 120) scale(0.7)" d="M20 60a26 26 0 0 1 4-52A40 40 0 0 1 98-8a32 32 0 0 1 46 22 24 24 0 0 1-2 46Z"/><path class="rg-c-sea1" d="M420 256l7 0l-12 58l-7 0Z"/><path class="rg-c-sea1" d="M448 270l7 0l-12 58l-7 0Z"/><path class="rg-c-sea1" d="M476 256l7 0l-12 58l-7 0Z"/><path class="rg-c-sea1" d="M504 270l7 0l-12 58l-7 0Z"/><path class="rg-c-sea1" d="M532 256l7 0l-12 58l-7 0Z"/><path class="rg-c-sea1" d="M560 270l7 0l-12 58l-7 0Z"/><path class="rg-c-sea1" d="M588 256l7 0l-12 58l-7 0Z"/><path class="rg-c-sea1" d="M-150 566q37.5 -12 75 0t75 0q37.5 -12 75 0t75 0q37.5 -12 75 0t75 0q37.5 -12 75 0t75 0q37.5 -12 75 0t75 0q37.5 -12 75 0t75 0q37.5 -12 75 0t75 0V720H-150Z"/><path class="rg-c-sea2" d="M-150 604q47.5 -14 95 0t95 0q47.5 -14 95 0t95 0q47.5 -14 95 0t95 0q47.5 -14 95 0t95 0q47.5 -14 95 0t95 0q47.5 -14 95 0t95 0V720H-150Z"/><path class="rg-c-sea3" d="M-200 652q42.5 -14 85 0t85 0q42.5 -14 85 0t85 0q42.5 -14 85 0t85 0q42.5 -14 85 0t85 0q42.5 -14 85 0t85 0q42.5 -14 85 0t85 0V720H-200Z"/><path class="rg-c-deep" d="M-130 694q50 -10 100 0t100 0q50 -10 100 0t100 0q50 -10 100 0t100 0q50 -10 100 0t100 0q50 -10 100 0t100 0V720H-130Z"/><path class="rg-c-sail" d="M75 540V412H63L80 390L97 412H85V540Z"/><path class="rg-c-sail" d="M145 540V372H133L150 350L167 372H155V540Z"/><path class="rg-c-sail" d="M215 540V412H203L220 390L237 412H225V540Z"/></svg></figure><p class="rg-slide__foot"><span>The water cycle</span><span dir="ltr">4</span></p></section><section class="rg-slide rg-slide--steps" dir="ltr" lang="en"><div class="rg-slide__in"><div class="rg-slide__top"><p class="rg-slide__kicker"><span class="rg-pennant rg-pennant--science"></span>The journey of a drop</p><h2 class="rg-slide__heading">Four stops on the way round</h2></div><ol class="rg-slide__steps"><li><svg viewBox="0 0 270 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle class="rg-c-sky2" cx="196" cy="58" r="62"/><circle class="rg-c-coral" cx="196" cy="58" r="36"/><path class="rg-c-sail" d="M57 122V74H45L62 52L79 74H67V122Z"/><path class="rg-c-sail" d="M99 122V56H87L104 34L121 56H109V122Z"/><path class="rg-c-sail" d="M141 122V74H129L146 52L163 74H151V122Z"/><path class="rg-c-sea1" d="M-90 134q22.5 -8 45 0t45 0q22.5 -8 45 0t45 0q22.5 -8 45 0t45 0q22.5 -8 45 0t45 0q22.5 -8 45 0t45 0V180H-90Z"/><path class="rg-c-sea2" d="M-80 156q27.5 -8 55 0t55 0q27.5 -8 55 0t55 0q27.5 -8 55 0t55 0q27.5 -8 55 0t55 0q27.5 -8 55 0t55 0V180H-80Z"/></svg><b>1</b><strong>Evaporation</strong><span>The sun warms the sea and water rises.</span></li><li><svg viewBox="0 0 270 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle class="rg-c-sky2" cx="135" cy="92" r="86"/><path class="rg-c-sky3" transform="translate(120 58) scale(0.8)" d="M20 60a26 26 0 0 1 4-52A40 40 0 0 1 98-8a32 32 0 0 1 46 22 24 24 0 0 1-2 46Z"/><path class="rg-c-sail" transform="translate(44 78) scale(1.05)" d="M20 60a26 26 0 0 1 4-52A40 40 0 0 1 98-8a32 32 0 0 1 46 22 24 24 0 0 1-2 46Z"/></svg><b>2</b><strong>Condensation</strong><span>Vapour cools and becomes a cloud.</span></li><li><svg viewBox="0 0 270 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle class="rg-c-sky2" cx="135" cy="82" r="86"/><path class="rg-c-sail" transform="translate(54 50) scale(1.05)" d="M20 60a26 26 0 0 1 4-52A40 40 0 0 1 98-8a32 32 0 0 1 46 22 24 24 0 0 1-2 46Z"/><path class="rg-c-coral" d="M84 122l7 0l-12 34l-7 0Z"/><path class="rg-c-coral" d="M110 136l7 0l-12 34l-7 0Z"/><path class="rg-c-coral" d="M136 122l7 0l-12 34l-7 0Z"/><path class="rg-c-coral" d="M162 136l7 0l-12 34l-7 0Z"/><path class="rg-c-coral" d="M188 122l7 0l-12 34l-7 0Z"/></svg><b>3</b><strong>Precipitation</strong><span>Drops fall as rain, snow or hail.</span></li><li><svg viewBox="0 0 270 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="rg-c-sky3" d="M-10 150L70 40L130 116L160 84L230 150Z"/><path class="rg-c-sail" d="M70 40L46 73L62 82L74 72L90 82L97 74Z"/><path class="rg-c-sea1" d="M88 96C70 116 116 122 100 146L160 146C150 124 100 116 104 96Z"/><path class="rg-c-sea1" d="M-90 140q22.5 -8 45 0t45 0q22.5 -8 45 0t45 0q22.5 -8 45 0t45 0q22.5 -8 45 0t45 0q22.5 -8 45 0t45 0V180H-90Z"/><path class="rg-c-sea2" d="M-80 160q27.5 -8 55 0t55 0q27.5 -8 55 0t55 0q27.5 -8 55 0t55 0q27.5 -8 55 0t55 0q27.5 -8 55 0t55 0V180H-80Z"/></svg><b>4</b><strong>Collection</strong><span>Rivers carry the water back to the sea.</span></li></ol></div><p class="rg-slide__foot"><span>The water cycle</span><span dir="ltr">5</span></p></section><section class="rg-slide rg-slide--statement rg-slide--tide" dir="ltr" lang="en"><div class="rg-slide__in"><h2 class="rg-slide__title">The rain on your window was <span class="rg-hl">once</span> part of the sea.</h2><p class="rg-slide__body">Water is not used up. It moves, again and again.</p></div><svg class="rg-slide__sea" viewBox="0 0 1280 160" preserveAspectRatio="none" aria-hidden="true"><path class="rg-c-sea1" d="M-240 26q60 -14 120 0t120 0q60 -14 120 0t120 0q60 -14 120 0t120 0q60 -14 120 0t120 0q60 -14 120 0t120 0q60 -14 120 0t120 0q60 -14 120 0t120 0q60 -14 120 0t120 0V160H-240Z"/><path class="rg-c-sea2" d="M-240 62q75 -14 150 0t150 0q75 -14 150 0t150 0q75 -14 150 0t150 0q75 -14 150 0t150 0q75 -14 150 0t150 0q75 -14 150 0t150 0q75 -14 150 0t150 0V160H-240Z"/><path class="rg-c-sea3" d="M-300 98q65 -12 130 0t130 0q65 -12 130 0t130 0q65 -12 130 0t130 0q65 -12 130 0t130 0q65 -12 130 0t130 0q65 -12 130 0t130 0q65 -12 130 0t130 0q65 -12 130 0t130 0V160H-300Z"/><path class="rg-c-sky2" d="M-190 134q70 -8 140 0t140 0q70 -8 140 0t140 0q70 -8 140 0t140 0q70 -8 140 0t140 0q70 -8 140 0t140 0q70 -8 140 0t140 0q70 -8 140 0t140 0V160H-190Z"/></svg></section><section class="rg-slide rg-slide--number" dir="ltr" lang="en"><div class="rg-slide__in"><p class="rg-slide__kicker"><span class="rg-pennant rg-pennant--science"></span>Where the water is</p><div style="align-self:center"><p class="rg-slide__big" dir="ltr" style="text-align:left">71%</p><p class="rg-slide__body">of the Earth’s surface is covered by water. Each square on the grid is one percent.</p></div></div><span class="rg-waffle" style="--rows:7;--cells:1" aria-hidden="true"></span><p class="rg-slide__foot"><span>Source: U.S. Geological Survey</span><span dir="ltr">7</span></p></section><section class="rg-slide rg-slide--comparison" dir="ltr" lang="en"><div class="rg-slide__in"><div class="rg-slide__top"><p class="rg-slide__kicker"><span class="rg-pennant rg-pennant--science"></span>Where the water is</p><h2 class="rg-slide__heading">Salt water and fresh water</h2></div><div class="rg-slide__pair"><div class="rg-slide__side"><h3>Salt water</h3><p class="rg-slide__fig" dir="ltr" style="text-align:left">97.5%</p><ul class="rg-slide__list"><li>Oceans, seas and salty groundwater</li><li>Not drinkable without removing the salt</li></ul></div><div class="rg-slide__side rg-slide__side--tide"><h3>Fresh water</h3><p class="rg-slide__fig" dir="ltr" style="text-align:left">2.5%</p><ul class="rg-slide__list"><li>Mostly frozen in ice and glaciers</li><li>Everything we drink comes from here</li></ul></div></div></div><p class="rg-slide__foot"><span>Source: U.S. Geological Survey</span><span dir="ltr">8</span></p></section><section class="rg-slide rg-slide--chart" dir="ltr" lang="en"><div class="rg-slide__in"><div class="rg-slide__top"><p class="rg-slide__kicker"><span class="rg-pennant rg-pennant--science"></span>Where the water is</p><h2 class="rg-slide__heading">Most fresh water is locked in ice</h2></div><div class="rg-chart rg-chart--focus" style="--max:70"><div class="rg-chart__row" data-key><span>Ice and glaciers</span><span class="rg-chart__plot"><span class="rg-chart__bar" style="--v:68.7"></span><span class="rg-chart__val" dir="ltr">68.7%</span></span></div><div class="rg-chart__row"><span>Groundwater</span><span class="rg-chart__plot"><span class="rg-chart__bar" style="--v:30.1"></span><span class="rg-chart__val" dir="ltr">30.1%</span></span></div><div class="rg-chart__row"><span>Lakes, rivers, the rest</span><span class="rg-chart__plot"><span class="rg-chart__bar" style="--v:1.2"></span><span class="rg-chart__val" dir="ltr">1.2%</span></span></div></div></div><p class="rg-slide__foot"><span>Source: U.S. Geological Survey</span><span dir="ltr">9</span></p></section><section class="rg-slide rg-slide--table" dir="ltr" lang="en"><div class="rg-slide__in"><div class="rg-slide__top"><p class="rg-slide__kicker"><span class="rg-pennant rg-pennant--science"></span>The water cycle</p><h2 class="rg-slide__heading">How long does a drop stay?</h2></div><table class="rg-table"><thead><tr><th scope="col">Place</th><th scope="col">Average stay</th><th scope="col">In one line</th></tr></thead><tbody><tr data-key><th scope="row">The air</th><td>about 9 days</td><td>The fastest stop</td></tr><tr><th scope="row">Rivers</th><td>2 to 6 months</td><td>Always on the move</td></tr><tr><th scope="row">Lakes</th><td>50 to 100 years</td><td>Longer than most lives</td></tr><tr><th scope="row">Oceans</th><td>about 3,000 years</td><td>The longest wait</td></tr></tbody></table></div><p class="rg-slide__foot"><span>Source: Pidwirny, Fundamentals of Physical Geography</span><span dir="ltr">10</span></p></section><section class="rg-slide rg-slide--timeline" dir="ltr" lang="en"><div class="rg-slide__in"><div class="rg-slide__top"><p class="rg-slide__kicker"><span class="rg-pennant rg-pennant--science"></span>The water cycle</p><h2 class="rg-slide__heading">How people worked it out</h2></div><ol class="rg-slide__time"><li><b>1580</b><strong>Bernard Palissy</strong><span>Writes that rain alone feeds springs and rivers.</span></li><li><b>1674</b><strong>Pierre Perrault</strong><span>Measures the rain that falls near the Seine: more than enough.</span></li><li><b>1687</b><strong>Edmond Halley</strong><span>Works out how much water leaves the sea as vapour.</span></li><li aria-current="true"><b>1802</b><strong>John Dalton</strong><span>Adds it all up: rain equals rivers plus evaporation.</span></li></ol></div><p class="rg-slide__foot"><span>The water cycle</span><span dir="ltr">11</span></p></section><section class="rg-slide rg-slide--quote" dir="ltr" lang="en"><div class="rg-slide__mark" aria-hidden="true"><span>“</span></div><div class="rg-slide__in"><blockquote>All the rivers run into the sea; yet the sea is not full.</blockquote><p class="rg-slide__body"><b>Ecclesiastes 1:7</b></p></div><p class="rg-slide__foot"><span>The water cycle</span><span dir="ltr">12</span></p></section><section class="rg-slide rg-slide--quiz" dir="ltr" lang="en"><div class="rg-slide__in"><div class="rg-slide__top"><p class="rg-slide__kicker"><span class="rg-pennant rg-pennant--science"></span>Question 1</p><h2 class="rg-slide__heading">Where is most of the Earth’s fresh water?</h2></div><ol class="rg-slide__opts"><li><span>A</span><span>Rivers and lakes</span></li><li data-right><span>B</span><span>Ice and glaciers</span><span>Right answer</span></li><li><span>C</span><span>Under the ground</span></li><li><span>D</span><span>Clouds and rain</span></li></ol></div><p class="rg-slide__foot"><span>The water cycle</span><span dir="ltr">13</span></p></section><section class="rg-slide rg-slide--closing rg-slide--tide" dir="ltr" lang="en"><svg class="rg-scene " viewBox="0 0 1280 720" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><rect class="rg-c-sky1" width="1280" height="720"/><circle class="rg-c-sky2" cx="930" cy="468" r="307.5"/><circle class="rg-c-sky3" cx="930" cy="468" r="225"/><circle class="rg-c-coral" cx="930" cy="468" r="150"/><rect class="rg-c-sea1" y="468" width="1280" height="252"/><rect class="rg-c-coral" x="829.5" y="480.6" width="225" height="8.6" rx="4.3"/><rect class="rg-c-coral" x="831" y="500.8" width="174" height="8.6" rx="4.3"/><rect class="rg-c-coral" x="844.5" y="520.9" width="195" height="8.6" rx="4.3"/><rect class="rg-c-coral" x="858" y="543.6" width="120" height="8.6" rx="4.3"/><rect class="rg-c-coral" x="870" y="566.3" width="144" height="8.6" rx="4.3"/><rect class="rg-c-coral" x="880.5" y="591.5" width="75" height="8.6" rx="4.3"/><path class="rg-c-sail" d="M1120.9 412C1134.9 432.5 1142.8 455.5 1144 473.8L1120.9 473.8Z"/><path class="rg-c-sail" d="M1118.9 419.7C1114.2 445.3 1106.2 459.4 1100.8 474.7C1108.5 471.5 1114.2 472.2 1118.9 472.8Z"/><path class="rg-c-hull" d="M1098.5 476L1147.4 476C1146.8 481 1143.5 484.3 1139.2 484.3L1110.4 484.3C1104.6 483.5 1100.8 480.2 1098.5 476Z"/><path class="rg-c-sail" d="M1190.5 433C1199.3 445.8 1204.3 460.2 1205 471.6L1190.5 471.6Z"/><path class="rg-c-sail" d="M1189.3 437.8C1186.4 453.8 1181.4 462.6 1178 472.2C1182.8 470.2 1186.4 470.6 1189.3 471Z"/><path class="rg-c-hull" d="M1176.6 473L1207.1 473C1206.8 476.1 1204.7 478.2 1202 478.2L1184 478.2C1180.4 477.7 1178 475.6 1176.6 473Z"/><path class="rg-c-sea2" d="M-192 573.84q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0V720H-192Z"/><g class="rg-boat"><rect class="rg-c-hull" x="694.5" y="251" width="10" height="309"/><path class="rg-c-sail" d="M704 260C771.9 356 810.2 464 816 549.5L704 549.5Z"/><path class="rg-c-sailshade" d="M704 260C723.2 365 730.2 470 723.2 549.5L704 549.5Z"/><path class="rg-c-band" d="M704 416L786 416C790.8 429.1 795 442.2 798.7 455L704 455Z"/><path class="rg-c-sail" d="M695 296C672.2 416 633.2 482 607.2 554C644.3 539 672.2 542 695 545Z"/><path class="rg-c-sailshade" d="M695 296C688.9 416 681.4 494 677.7 543.1C683.8 543.6 689.5 544.3 695 545Z"/><path class="rg-c-hull" d="M596.1 560L832.2 560C829.6 583.4 813.7 599 792.6 599L653.6 599C625.8 595.1 607.2 579.5 596.1 560Z"/><path class="rg-c-coral" d="M604.7 572.5L829.3 572.5C828.4 575 827.3 577.3 826.1 579.5L611.4 579.5C609 577.3 606.8 574.9 604.7 572.5Z"/></g><path class="rg-c-sea3" d="M-371.2 634.32q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0V720H-371.2Z"/><path class="rg-c-deep" d="M-179.20000000000002 684.72q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0V720H-179.20000000000002Z"/></svg><div class="rg-slide__in"><p class="rg-slide__kicker"><span class="rg-pennant rg-pennant--science"></span>The water cycle</p><div><h2 class="rg-slide__title">Thank you. <span class="rg-hl">Questions?</span></h2><p class="rg-slide__body">Sources: U.S. Geological Survey, Water Science School.</p></div></div></section></div>
+  <div class="ctl"><p aria-live="polite"><b id="sname">Title</b><span id="snum">1 of 14</span></p><button class="rg-btn" type="button" id="prev" aria-label="Previous slide"><span aria-hidden="true">←</span></button><button class="rg-btn" type="button" id="next" aria-label="Next slide"><span aria-hidden="true">→</span></button></div>
+  <div class="strip" id="strip"></div>
+</div></section>
+
+<section class="rg-section" id="uses" style="padding-block-start:0"><div class="rg-container">
+  <div class="rg-head"><h2 class="rg-title">What you can make</h2></div>
+  <div class="use"><div class="rg-stack"><p class="rg-eyebrow"><span class="rg-pennant rg-pennant--maths"></span>School</p><h3>A deck the back row can read</h3><p>Big headings that state the finding, one idea on each slide, and a source under every number.</p><ul><li>Class talks</li><li>Test summaries with terms and a quiz</li><li>Group projects</li></ul></div><section class="rg-slide rg-slide--timeline" dir="rtl" lang="he"><div class="rg-slide__in"><div class="rg-slide__top"><p class="rg-slide__kicker" lang="he"><span class="rg-pennant rg-pennant--science"></span>מחזור המים</p><h2 class="rg-slide__heading" lang="he">איך גילו את זה</h2></div><ol class="rg-slide__time"><li><b>1580</b><strong>ברנאר פאליסי</strong><span>כותב שהגשם לבדו ממלא את המעיינות והנהרות.</span></li><li><b>1674</b><strong>פייר פרו</strong><span>מודד את הגשם ליד נהר הסן: יש די והותר.</span></li><li><b>1687</b><strong>אדמונד האלי</strong><span>מחשב כמה מים עוזבים את הים כאדים.</span></li><li aria-current="true"><b>1802</b><strong>ג׳ון דלטון</strong><span>מחבר הכול: הגשם שווה לנהרות ועוד האידוי.</span></li></ol></div><p class="rg-slide__foot"><span>מחזור המים</span><span dir="ltr">11</span></p></section></div>
+  <div class="use"><div class="rg-stack"><p class="rg-eyebrow"><span class="rg-pennant rg-pennant--family"></span>Family and friends</p><h3>An evening worth dressing up for</h3><p>An invitation, a plan for the night and an album deck, all in the same colours.</p><ul><li>Birthdays and holidays</li><li>Trip albums</li><li>Invitations</li></ul></div>
+  <article class="rg-event" dir="rtl" lang="he"><div class="rg-event__date"><span>יום שישי</span><b>19</b><span>ביוני</span></div><div class="rg-event__body"><p class="rg-eyebrow"><span class="rg-pennant rg-pennant--family"></span>ערב משפחתי</p><h3 class="rg-event__title">סבתא בת שמונים</h3><ul class="rg-event__facts"><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>18:30</li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>בגינה, בבית</li></ul><p class="rg-event__text">ארוחה בחוץ, תמונות ישנות וסרט קצר מהנכדים. הביאו סיפור אחד עליה.</p></div></article></div>
+  <div class="use"><div class="rg-stack"><p class="rg-eyebrow"><span class="rg-pennant rg-pennant--civics"></span>Websites</p><h3>A site people take seriously</h3><p>One promise, one button and real contact details. Forms, tables and answers are ready to use.</p><ul><li>Student council</li><li>Clubs and small organisations</li><li>Event pages</li></ul></div><div class="site" aria-label="Example website" role="img"><div class="rg-nav"><div class="rg-nav__in"><span class="rg-nav__brand"><span class="rg-mark"></span>Student council</span><span class="fake">Events</span><span class="fake">About</span></div></div><div class="sitehero rg-on-tide"><svg class="rg-scene " viewBox="0 0 1280 560" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><rect class="rg-c-sky1" width="1280" height="560"/><circle class="rg-c-sky2" cx="900" cy="430" r="348.49999999999994"/><circle class="rg-c-sky3" cx="900" cy="430" r="255"/><circle class="rg-c-coral" cx="900" cy="430" r="170"/><rect class="rg-c-sea1" y="430" width="1280" height="130"/><rect class="rg-c-coral" x="786.1" y="436.5" width="255" height="4.4" rx="2.2"/><rect class="rg-c-coral" x="787.8" y="446.9" width="197.2" height="4.4" rx="2.2"/><rect class="rg-c-coral" x="803.1" y="457.3" width="221" height="4.4" rx="2.2"/><rect class="rg-c-coral" x="818.4" y="469" width="136" height="4.4" rx="2.2"/><rect class="rg-c-coral" x="832" y="480.7" width="163.2" height="4.4" rx="2.2"/><rect class="rg-c-coral" x="843.9" y="493.7" width="85" height="4.4" rx="2.2"/><path class="rg-c-sail" d="M610.6 393C619.9 407.1 625.2 422.9 626 435.5L610.6 435.5Z"/><path class="rg-c-sail" d="M609.3 398.3C606.2 415.9 600.8 425.6 597.2 436.1C602.3 433.9 606.2 434.4 609.3 434.8Z"/><path class="rg-c-hull" d="M595.7 437L628.2 437C627.9 440.4 625.7 442.7 622.8 442.7L603.6 442.7C599.8 442.1 597.2 439.9 595.7 437Z"/><path class="rg-c-sail" d="M660.4 406C666.8 415.6 670.5 426.4 671 434.9L660.4 434.9Z"/><path class="rg-c-sail" d="M659.5 409.6C657.4 421.6 653.7 428.2 651.2 435.4C654.7 433.9 657.4 434.2 659.5 434.5Z"/><path class="rg-c-hull" d="M650.1 436L672.5 436C672.3 438.3 670.8 439.9 668.8 439.9L655.6 439.9C653 439.5 651.2 437.9 650.1 436Z"/><path class="rg-c-sea2" d="M-192 484.6q64 -5.85 128 0t128 0q64 -5.85 128 0t128 0q64 -5.85 128 0t128 0q64 -5.85 128 0t128 0q64 -5.85 128 0t128 0q64 -5.85 128 0t128 0q64 -5.85 128 0t128 0V560H-192Z"/><g class="rg-boat"><rect class="rg-c-hull" x="1014.5" y="98.3" width="10" height="401.7"/><path class="rg-c-sail" d="M1024 110C1111.8 234.8 1160.6 375.2 1168 486.4L1024 486.4Z"/><path class="rg-c-sailshade" d="M1024 110C1049.6 246.5 1058.5 383 1049.6 486.4L1024 486.4Z"/><path class="rg-c-band" d="M1024 312.8L1129.6 312.8C1135.7 329.9 1141.2 346.8 1145.9 363.5L1024 363.5Z"/><path class="rg-c-sail" d="M1015 156.8C984.5 312.8 934.8 398.6 901.6 492.2C949 472.7 984.5 476.6 1015 480.5Z"/><path class="rg-c-sailshade" d="M1015 156.8C1005.8 312.8 996.3 414.2 991.6 478C999.8 478.6 1007.5 479.5 1015 480.5Z"/><path class="rg-c-hull" d="M887.4 500L1188.7 500C1185.3 530.4 1165.1 550.7 1138.1 550.7L960.8 550.7C925.3 545.6 901.6 525.4 887.4 500Z"/><path class="rg-c-coral" d="M898.4 516.2L1185 516.2C1183.9 519.5 1182.5 522.5 1180.9 525.3L907 525.4C903.9 522.5 901.1 519.4 898.4 516.2Z"/></g><path class="rg-c-sea3" d="M-371.2 515.8q83.2 -7.8 166.4 0t166.4 0q83.2 -7.8 166.4 0t166.4 0q83.2 -7.8 166.4 0t166.4 0q83.2 -7.8 166.4 0t166.4 0q83.2 -7.8 166.4 0t166.4 0q83.2 -7.8 166.4 0t166.4 0V560H-371.2Z"/><path class="rg-c-deep" d="M-179.20000000000002 541.8q70.4 -6.5 140.8 0t140.8 0q70.4 -6.5 140.8 0t140.8 0q70.4 -6.5 140.8 0t140.8 0q70.4 -6.5 140.8 0t140.8 0q70.4 -6.5 140.8 0t140.8 0q70.4 -6.5 140.8 0t140.8 0q70.4 -6.5 140.8 0t140.8 0V560H-179.20000000000002Z"/></svg><div><p class="rg-eyebrow"><span class="rg-pennant rg-pennant--civics"></span>Civics</p><p class="sitetitle">Your school, <span class="rg-hl">your say</span></p><p>Votes, events and forms in one place.</p></div></div></div></div>
+</div></section>
+
+<section class="rg-section rg-on-tide" id="flags"><div class="rg-container">
+  <div class="rg-head"><h2 class="rg-title">A flag for every subject</h2><p class="rg-lead">Put one on a deck and everyone knows what it is about. Each has its own pattern, so they work without colour too.</p></div>
+  <ul class="flags"><li><span class="rg-pennant rg-pennant--history"></span><div><b>History</b><span lang="he" dir="rtl">היסטוריה</span></div></li><li><span class="rg-pennant rg-pennant--bible"></span><div><b>Bible</b><span lang="he" dir="rtl">תנ״ך</span></div></li><li><span class="rg-pennant rg-pennant--literature"></span><div><b>Literature</b><span lang="he" dir="rtl">ספרות</span></div></li><li><span class="rg-pennant rg-pennant--maths"></span><div><b>Maths</b><span lang="he" dir="rtl">מתמטיקה</span></div></li><li><span class="rg-pennant rg-pennant--science"></span><div><b>Science</b><span lang="he" dir="rtl">מדעים</span></div></li><li><span class="rg-pennant rg-pennant--english"></span><div><b>English</b><span lang="he" dir="rtl">אנגלית</span></div></li><li><span class="rg-pennant rg-pennant--geography"></span><div><b>Geography</b><span lang="he" dir="rtl">גאוגרפיה</span></div></li><li><span class="rg-pennant rg-pennant--civics"></span><div><b>Civics</b><span lang="he" dir="rtl">אזרחות</span></div></li><li><span class="rg-pennant rg-pennant--family"></span><div><b>Family</b><span lang="he" dir="rtl">משפחה</span></div></li><li><span class="rg-pennant rg-pennant--event"></span><div><b>Events</b><span lang="he" dir="rtl">אירועים</span></div></li></ul>
+</div></section>
+
+<section class="rg-section" id="colours"><div class="rg-container">
+  <div class="rg-head"><h2 class="rg-title">Navy, cream and one spot of coral</h2><p class="rg-lead">Text passes 4.5:1 contrast in the light and the dark theme. Press a code to copy it.</p></div>
+  <ul class="sw"><li class="s1"><b>Cream</b><span>The page and the slides</span><button class="hex" data-copy="#F6F0E4">#F6F0E4</button></li><li class="s2"><b>Navy</b><span>Title slides, buttons, links</span><button class="hex" data-copy="#1B2A4E">#1B2A4E</button></li><li class="s3"><b>Coral</b><span>The sun and one key word</span><button class="hex" data-copy="#F26B5B">#F26B5B</button></li><li class="s4"><b>Sea</b><span>Drawings only</span><button class="hex" data-copy="#2C6E8F">#2C6E8F</button></li></ul>
+  <div class="panels"><div class="panel" data-theme="cream"><p class="rg-eyebrow"><span class="rg-pennant rg-pennant--literature"></span>Literature</p><h3 class="ptitle">Cream, for daylight</h3><p class="ptext">The main theme. Use it for slides, print and most websites.</p><div class="rg-row"><button class="rg-btn rg-btn--primary" type="button">Open the deck</button><span class="rg-badge rg-badge--coral">New</span><span class="rg-badge rg-badge--success"><i class="rg-badge__dot"></i>Handed in</span></div></div><div class="panel" data-theme="night"><p class="rg-eyebrow"><span class="rg-pennant rg-pennant--literature"></span>Literature</p><h3 class="ptitle">Night, for dark rooms</h3><p class="ptext">Buttons turn light blue, and the coral gets brighter.</p><div class="rg-row"><button class="rg-btn rg-btn--primary" type="button">Open the deck</button><span class="rg-badge rg-badge--coral">New</span><span class="rg-badge rg-badge--success"><i class="rg-badge__dot"></i>Handed in</span></div></div></div>
+</div></section>
+
+<section class="rg-section" id="prompt" style="padding-block-start:0"><div class="rg-container">
+  <div class="rg-head"><h2 class="rg-title">Start with the prompt</h2><p class="rg-lead">Every colour, size, slide and rule in one text.</p></div>
+  <ol class="rg-steps"><li class="rg-steps__item"><h3 class="rg-steps__title">Copy the prompt</h3><p class="rg-steps__text">Use the button below.</p></li><li class="rg-steps__item"><h3 class="rg-steps__title">Paste it and ask</h3><p class="rg-steps__text">“Make a 10-slide Hebrew history deck for grade 8.”</p></li><li class="rg-steps__item"><h3 class="rg-steps__title">Check the facts</h3><p class="rg-steps__text">Read every name, date and number once more.</p></li></ol>
+  <div class="code"><header><span>Regatta prompt</span><button class="rg-btn rg-btn--sm rg-on-btn" type="button" id="copy-prompt">Copy the prompt</button></header><pre id="ptext" tabindex="0">Build this using the **Regatta** design system. Regatta is for school presentations, presentations for family and friends, and websites that need to look official, in English and Hebrew. It looks like a printed sailing race programme: a cream page, big flat navy fields, one coral sun on the sea, a large classic serif, and small geometric flags that mark the subject. Classic, trustworthy, warm. Follow these rules exactly.
+
+## Colours
+
+Define every colour as a CSS variable. Cream (light) goes on `:root`. Night (dark) goes under `@media (prefers-color-scheme: dark)` for `:root:not([data-theme="cream"])`, and under `[data-theme="night"]`.
+
+```css
+/* Cream */
+:root {
+  --cream: #F6F0E4; --cream-raised: #FBF7EF; --cream-deep: #EADFCB; --line: #DCCDB4; --line-strong: #857660;
+  --ink: #141C33; --ink-muted: #4A5068; --ink-subtle: #585D71; --navy: #1B2A4E; --navy-hover: #12203F;
+  --navy-soft: #DFE4EF; --on-navy: #FFFFFF; --tide: #1B2A4E; --on-tide: #F6F0E4; --on-tide-muted: #C5CBDB;
+  --navy-bright: #AFC0EA; --on-navy-bright: #0E1424; --coral: #F26B5B; --coral-ink: #A63A2A; --coral-soft: #FCDCD7;
+  --highlight: #F26B5B; --highlight-on-tide: #C8483A; --success: #2F6B4A; --success-soft: #DCEDE2;
+  --warning: #855600; --warning-soft: #F6E7C8; --danger: #B3261E; --danger-soft: #F8DCD8; --dusk-1: #24365F;
+  --dusk-2: #304674; --sea: #2C6E8F; --sea-deep: #23587A; --sea-abyss: #1F4166; --sail: #F6F0E4;
+  --sail-shade: #DCCDB4; --hull: #101A33; --chart-1: #34549C; --chart-2: #E5604F; --chart-3: #0E86AE;
+  --chart-4: #AD780E; --chart-rest: #A79C88;
+}
+/* Night */
+[data-theme="night"] {
+  --cream: #0E1424; --cream-raised: #161D31; --cream-deep: #1F2740; --line: #2E3753; --line-strong: #717B98;
+  --ink: #F6F0E4; --ink-muted: #C9CEDD; --ink-subtle: #A3AAC0; --navy: #9DB2EC; --navy-hover: #BFCDF3;
+  --navy-soft: #24335A; --on-navy: #0E1424; --tide: #1B2A4E; --on-tide: #F6F0E4; --on-tide-muted: #C5CBDB;
+  --navy-bright: #AFC0EA; --on-navy-bright: #0E1424; --coral: #FF8A7A; --coral-ink: #FF9D8F; --coral-soft: #3A1F25;
+  --highlight: #C8483A; --highlight-on-tide: #C8483A; --success: #7FD3A0; --success-soft: #14291F;
+  --warning: #E9B54A; --warning-soft: #2E2209; --danger: #FF8A80; --danger-soft: #3A1618; --dusk-1: #24365F;
+  --dusk-2: #304674; --sea: #2C6E8F; --sea-deep: #23587A; --sea-abyss: #1F4166; --sail: #F6F0E4;
+  --sail-shade: #DCCDB4; --hull: #101A33; --chart-1: #7E9BE8; --chart-2: #F0705F; --chart-3: #2C9FC6;
+  --chart-4: #C98F2A; --chart-rest: #5D6886;
+}
+```
+
+| Token | Use |
+|---|---|
+| cream / cream-raised / cream-deep | Page / cards, inputs, nav / small panels only |
+| line / line-strong | Hairlines / borders of controls |
+| ink / ink-muted / ink-subtle | Text / leads / hints and sources |
+| navy, navy-hover, on-navy | Primary buttons, links, focus ring, big numbers; text on them is on-navy |
+| tide, on-tide, on-tide-muted, navy-bright | Large navy fields (title slides, hero, footer), their text, their links. The same in both themes |
+| coral | The sun, dots, flags. Decoration only |
+| coral-ink | Coral as text |
+| highlight, highlight-on-tide | The stripe behind the key word, on cream and on navy |
+| success, warning, danger + -soft | A state, always with a word |
+| sea, sea-deep, sea-abyss, dusk-1, dusk-2, sail, sail-shade, hull | Drawings and flags only. Never buttons or links |
+| chart-1 to chart-4, chart-rest | Charts only, in that order; chart-rest for the bars that are not the point |
+
+Rules: never white or cream text on coral (use tide navy). All text 4.5:1 or better, control borders and focus rings 3:1. One coral moment per screen. No full-width beige sections. No gradients. No other colours.
+
+## Typography (Google Fonts)
+
+```css
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Frank+Ruhl+Libre:wght@500;700&amp;family=Assistant:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap");
+:root {
+  --font-display: "DM Serif Display", "Frank Ruhl Libre", Georgia, serif;
+  --font-sans: "Assistant", "Segoe UI", Arial, sans-serif;
+  --font-mono: "DM Mono", Consolas, monospace;
+  --radius-xs: 2px;
+}
+```
+
+| Style | Font | Size / line height | Weight |
+|---|---|---|---|
+| Hero headline | display | 80/84, 44 on phones, -0.015em | 400 |
+| Section title | display | 42/48, 32 on phones | 400 |
+| Sub-title, term, question | display | 30/36 | 400 |
+| Card title | Assistant | 21/28 | 700 |
+| Lead | Assistant | 20/31, 60 characters a line, ink-muted | 400 |
+| Body | Assistant | 17/27, 64 characters a line | 400 |
+| Small | Assistant | 15/23 | 400 |
+| Label (buttons, nav) | Assistant | 16/20 | 600 |
+| Kicker, times, number columns | DM Mono | 14/20 | 500 |
+
+Headlines use `text-wrap: balance`, sentence case, three lines at most. Never paragraphs in the serif.
+
+**Hebrew:** set `dir="rtl" lang="he"` together. Headlines fall back to Frank Ruhl Libre (load 500 and 700 only). DM Mono has no Hebrew letters, so Hebrew kickers and dates use Assistant 700. No letter-spacing and no italics. Percentages, equations and web addresses get `dir="ltr"`. Use logical CSS properties (`margin-inline-start`, `inset-inline-end`, `text-align: start`) so everything mirrors.
+
+## Space, shape, motion
+
+- **Spacing:** 4, 8, 12, 16, 24, 32, 48, 64, 96. Card padding 24, sections 96 (64 on phones), content 1120 wide, side margins 16 to 48.
+- **Radius:** 2 flags and photos, 4 buttons, badges and inputs, 6 cards, tables and slides, 10 dialogs, round only for dots. Buttons are never pills.
+- **Depth:** 1px line border first. Shadow on hover and photos: `0 1px 2px rgba(20,28,51,.06), 0 12px 24px -12px rgba(20,28,51,.24)`.
+- **Motion:** 150ms ease-out. Cards lift 2px, arrows move 3px. Nothing hidden until scrolled. Honour `prefers-reduced-motion`.
+- **Focus:** solid 2px navy outline, 2px away (navy-bright on tide).
+
+## Signatures
+
+**1. The sun on the sea.** Once per screen: hero, title slide, closing slide. Never a lone half-circle. Words sit on the start side, above the horizon. Under `dir="rtl"` add `transform: scaleX(-1)` to the svg. Use this drawing as it is:
+
+```html
+&lt;svg class="scene" viewBox="0 0 1280 720" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"&gt;
+&lt;rect style="fill:var(--tide)" width="1280" height="720"/&gt;
+&lt;circle style="fill:var(--dusk-1)" cx="846" cy="468" r="401.79999999999995"/&gt;
+&lt;circle style="fill:var(--dusk-2)" cx="846" cy="468" r="294"/&gt;
+&lt;circle style="fill:var(--coral)" cx="846" cy="468" r="196"/&gt;
+&lt;rect style="fill:var(--sea)" y="468" width="1280" height="252"/&gt;
+&lt;rect style="fill:var(--coral)" x="714.7" y="480.6" width="294" height="8.6" rx="4.3"/&gt;
+&lt;rect style="fill:var(--coral)" x="716.6" y="500.8" width="227.4" height="8.6" rx="4.3"/&gt;
+&lt;rect style="fill:var(--coral)" x="734.3" y="520.9" width="254.8" height="8.6" rx="4.3"/&gt;
+&lt;rect style="fill:var(--coral)" x="751.9" y="543.6" width="156.8" height="8.6" rx="4.3"/&gt;
+&lt;rect style="fill:var(--coral)" x="767.6" y="566.3" width="188.2" height="8.6" rx="4.3"/&gt;
+&lt;rect style="fill:var(--coral)" x="781.3" y="591.5" width="98" height="8.6" rx="4.3"/&gt;
+&lt;path style="fill:var(--sail)" d="M690.8 418C703.6 436.6 710.9 457.4 712 474L690.8 474Z"/&gt;
+&lt;path style="fill:var(--sail)" d="M689 425C684.7 448.2 677.3 460.9 672.4 474.8C679.4 471.9 684.7 472.5 689 473.1Z"/&gt;
+&lt;path style="fill:var(--hull)" d="M670.3 476L715.1 476C714.6 480.5 711.6 483.5 707.6 483.5L681.2 483.5C675.9 482.8 672.4 479.8 670.3 476Z"/&gt;
+&lt;path style="fill:var(--sail)" d="M618.5 433C627.3 445.8 632.3 460.2 633 471.6L618.5 471.6Z"/&gt;
+&lt;path style="fill:var(--sail)" d="M617.3 437.8C614.4 453.8 609.4 462.6 606 472.2C610.8 470.2 614.4 470.6 617.3 471Z"/&gt;
+&lt;path style="fill:var(--hull)" d="M604.6 473L635.1 473C634.8 476.1 632.7 478.2 630 478.2L612 478.2C608.4 477.7 606 475.6 604.6 473Z"/&gt;
+&lt;path style="fill:var(--sail)" d="M742.5 439C750.1 449.9 754.4 462.1 755 471.8L742.5 471.8Z"/&gt;
+&lt;path style="fill:var(--sail)" d="M741.4 443.1C738.9 456.7 734.5 464.2 731.6 472.3C735.8 470.6 738.9 471 741.4 471.3Z"/&gt;
+&lt;path style="fill:var(--hull)" d="M730.4 473L756.8 473C756.5 475.7 754.7 477.4 752.4 477.4L736.8 477.4C733.7 477 731.6 475.2 730.4 473Z"/&gt;
+&lt;path style="fill:var(--sea-deep)" d="M-192 573.84q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0V720H-192Z"/&gt;
+&lt;g&gt;
+&lt;rect style="fill:var(--hull)" x="1004.5" y="112.8" width="10" height="453.2"/&gt;
+&lt;path style="fill:var(--sail)" d="M1014 126C1115.4 266.8 1171.5 425.2 1180 550.6L1014 550.6Z"/&gt;
+&lt;path style="fill:var(--sail-shade)" d="M1014 126C1044 280 1054.2 434 1044 550.6L1014 550.6Z"/&gt;
+&lt;path style="fill:var(--sea)" d="M1014 354.8L1135.8 354.8C1142.9 374.1 1149.1 393.2 1154.6 412L1014 412Z"/&gt;
+&lt;path style="fill:var(--sail)" d="M1005 178.8C969.2 354.8 912.1 451.6 874 557.2C928.4 535.2 969.2 539.6 1005 544Z"/&gt;
+&lt;path style="fill:var(--sail-shade)" d="M1005 178.8C993.7 354.8 982.8 469.2 977.4 541.1C987 541.8 996.1 542.9 1005 544Z"/&gt;
+&lt;path style="fill:var(--hull)" d="M857.7 566L1203.8 566C1199.9 600.3 1176.7 623.2 1145.7 623.2L942 623.2C901.2 617.5 874 594.6 857.7 566Z"/&gt;
+&lt;path style="fill:var(--coral)" d="M870.4 584.3L1199.5 584.3C1198.2 588 1196.6 591.4 1194.8 594.6L880.2 594.6C876.7 591.4 873.4 587.9 870.4 584.3Z"/&gt;
+&lt;/g&gt;
+&lt;path style="fill:var(--sea-abyss)" d="M-371.2 634.32q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0V720H-371.2Z"/&gt;
+&lt;path style="fill:var(--tide)" d="M-179.20000000000002 684.72q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0V720H-179.20000000000002Z"/&gt;
+&lt;/svg&gt;
+```
+
+**2. The stripe.** Behind the one word that carries the meaning, in a headline only, once per screen:
+
+```css
+.rg-hl { background: linear-gradient(var(--highlight), var(--highlight)) no-repeat 0 88% / 100% 0.36em; padding-inline: 0.08em; margin-inline: -0.08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.rg-on-tide .rg-hl, .rg-slide--tide .rg-hl { background-image: linear-gradient(var(--highlight-on-tide), var(--highlight-on-tide)); }
+```
+
+**3. Pennants.** A 3:2 flag before the kicker, one per deck or section: history, bible, literature, maths, science, english, geography, civics, family, event.
+
+```css
+.rg-pennant { --p1: var(--tide); --p2: var(--sail); --p3: var(--coral); display: inline-block; flex: none; vertical-align: middle; inline-size: var(--pennant, 36px); aspect-ratio: 3 / 2; border-radius: var(--radius-xs); background: var(--p1); box-shadow: 0 0 0 1px var(--line-strong); }
+.rg-pennant--history { background: conic-gradient(var(--p2) 25%, var(--p1) 0 50%, var(--p2) 0 75%, var(--p1) 0); }
+.rg-pennant--bible { background: linear-gradient(var(--p3), var(--p3)) center / 28% 34% no-repeat, linear-gradient(var(--p2), var(--p2)) center / 64% 64% no-repeat, var(--p1); }
+.rg-pennant--literature { background: linear-gradient(to top right, var(--p3) 49.6%, var(--p2) 50.4%); }
+.rg-pennant--maths { background: conic-gradient(var(--p1) 25%, var(--p2) 0 50%, var(--p1) 0 75%, var(--p2) 0) 0 0 / 33.334% 50%; }
+.rg-pennant--science { background: radial-gradient(circle closest-side, var(--p2) 62%, transparent 65%), var(--sea); }
+.rg-pennant--english { background: repeating-linear-gradient(135deg, var(--p1) 0 14.5%, var(--p2) 14.5% 29%); }
+.rg-pennant--geography { background: linear-gradient(var(--sea), var(--sea)) bottom / 100% 42% no-repeat, radial-gradient(circle at 50% 58%, var(--p3) 0 34%, transparent 36%) no-repeat, var(--p2); }
+.rg-pennant--civics { background: linear-gradient(90deg, var(--p3) 20%, var(--p2) 0 40%, var(--p3) 0 60%, var(--p2) 0 80%, var(--p3) 0); }
+.rg-pennant--family { background: radial-gradient(circle at 38% 50%, var(--p2) 0 26%, transparent 28%), var(--p3); }
+.rg-pennant--event { background: linear-gradient(var(--p3) 50%, var(--sea) 0); }
+.rg-pennant--family, .rg-pennant--event { box-shadow: none; border-radius: 0; }
+.rg-pennant--family { clip-path: polygon(0 0, 100% 0, 78% 50%, 100% 100%, 0 100%); }
+.rg-pennant--event { clip-path: polygon(0 0, 100% 50%, 0 100%); }
+[dir="rtl"] .rg-pennant { transform: scaleX(-1); }
+```
+
+## Slides (1280 x 720; multiply by 1.5 for 1920 x 1080)
+
+Margins: 72 at the sides, 56 top, 84 bottom. Kicker (flag 42 x 28 + 18px label) at the top, heading 48/56 under it, footer at the bottom: deck name or source at the start, page number at the end, 18px. These never move. Sizes: title 72/78, heading 48/56, body 26/38, nothing under 18. To scale a slide, size everything inside as `calc(N * 100cqi / 1280)` with `container-type: inline-size` on the slide, and never on the slide element itself.
+
+| Slide | Build it like this | Limit |
+|---|---|---|
+| Title | Navy with the scene. Kicker, 72 title, 1 line. Text 600 wide at the start side | 8 words |
+| Agenda | Title at the start, list at the end: serif numeral, name, minutes. Current row is a navy bar | 3 to 5 rows |
+| Section opener | Navy panel 38% wide with a huge coral numeral; title 72 beside it | 5 words |
+| Text and picture | Text 50%, picture 50% running to three edges. Bullets are small coral half-suns | 3 points |
+| Steps | 3 or 4 equal panels: drawing on navy, coral-ink serif number, bold name, one line | 4 |
+| Statement | Navy, one 72 sentence with the stripe, wave bands along the bottom | 12 words, once a deck |
+| Big number | A 230 serif number in navy, one sentence; a 10 x 10 grid showing the share | 1 number + source |
+| Comparison | Two panels, cream-raised and navy, each a name, a 136 figure and 2 points | 2 sides |
+| Chart | Bars 88 thick from a baseline, values at the tips, no axis. The bar in the heading is chart-2, the rest chart-rest | 6 bars + source |
+| Table | Navy header row, 5 rows, bold first column, key row in navy-soft | 5 x 3 |
+| Timeline | A line with dots, serif dates 68, name, one sentence. Key dot coral. Runs right to left in Hebrew | 3 to 5 |
+| Quote | Coral panel 23% wide with a navy quote mark; 64 serif words, bold source | 25 words |
+| Quiz | 2 x 2 options, 168 tall, round letter keys (A B C D / א ב ג ד). Next slide: the right one turns navy | 4 options |
+| Closing | Navy with the scene again. "Thank you. Questions?" and sources | 5 words |
+
+A deck of 10: title, agenda, picture, steps, statement, number or chart, comparison or table, timeline, quiz, closing. Never more than four cream slides in a row. The heading states the finding ("Most fresh water is locked in ice"), not the topic.
+
+## Components
+
+- **Button:** 48 tall (56 large, 36 small), padding 22, radius 4, label style. Primary: navy with on-navy text, one per section. Default: cream-raised with a line-strong border. Ghost: no box. Danger: outlined, never filled red. On navy the primary is cream with navy text. Arrows flip in Hebrew.
+- **Badge:** 26 tall, radius 4, 14/600. Neutral cream-deep; navy-soft for a category; coral with navy text for one "New"; soft tones with a dot for states.
+- **Card:** cream-raised, 1px line, radius 6, padding 24. 16:9 picture to the edges, kicker with flag, title, one or two sentences, meta row at the bottom above a hairline. One card in a group may be navy. Grid `repeat(auto-fit, minmax(260px, 1fr))`, gap 24.
+- **Nav:** 72 tall, cream-raised, line under it. Name in the serif at 28 after a 34 x 26 mark (sun on sea), 3 to 5 links, one small primary button. Current page: 3px coral underline. Under 760 a Menu button.
+- **Hero:** navy, 680 tall, the scene behind, words 600 wide at the start side, above the horizon. Kicker, headline with one striped word, lead, one or two large buttons. On phones the scene sits under the words, 380 tall.
+- **Stat:** serif number 48 to 72 in navy, one sentence, a source. In a row between two hairlines.
+- **Quote:** 88 coral square with a navy quote mark, serif words 26 to 34, bold source.
+- **Timeline:** serif dates, 2px rail, 18 dots, title and one sentence. Key dot coral.
+- **Steps:** 3px navy rule, 58 coral-ink serif number, verb-first title, one sentence. 3 or 4.
+- **Definition (מושג):** card with a 30 serif term, its translation beside it, one sentence, a hairline, one example.
+- **Quiz:** 56 tall options with round keys. Right turns success-soft with "Right / נכון", wrong turns danger-soft with "Not quite / לא בדיוק", then one sentence why.
+- **Table:** navy header, 50 tall rows, hairlines, bold first column, numbers at the end side. No zebra.
+- **Chart:** horizontal bars 24 thick, 4px round far end, values at the tips, finding as the title, source under it. Never a pie, 3D, or two scales.
+- **Photo:** 10px cream-raised frame, shadow, 4:3, caption 17/600. Straight, never tilted.
+- **Event:** navy date panel 200 wide (weekday, day at 96 in coral, month), then title 42, time and place, one sentence, one button. Plan rows: time in mono, what, where.
+- **Tabs:** cream-deep track, open tab filled navy. **Banner:** soft tone, 24 icon, bold two-word state first. **Accordion:** `&lt;details&gt;` rows between hairlines, 19/700 questions.
+- **Field:** label above, 48 tall box, line-strong border, radius 4, hint below. Errors turn the border and hint danger and name the fix.
+- **Footer:** three wave bands leading into navy, name at 42, link columns with coral titles, a base line.
+
+## Icons and pictures
+
+Lucide outline icons, 2px stroke, 20 or 24, currentColor, beside a word. Drawings are flat shapes in the palette: half discs, long curves, bars; no outlines. Photos are real. No emoji, no stock people.
+
+## Voice
+
+Clear, warm, short sentences, sentence case. Lead with the point. Buttons start with a verb and name the result ("Send the invitation", never "Submit"). Errors say what happened and what to do. In Hebrew speak in the plural ("כתבו"), use nouns on buttons ("שליחה"), and write "כ־9 ימים", "תנ״ך". Every number, date and quote is real and has a source; if you are not sure, leave it out and say so.
+
+## Avoid
+
+White on coral, beige bands, a lone half-circle, more than one stripe or sun on a screen, gradients, glass, pill buttons, coloured side stripes on cards, tracked capitals, centred layouts, emoji, invented numbers or quotes, tiny text on an empty slide, Hebrew without `dir="rtl"`.</pre></div>
+</div></section>
+</main>
+<footer class="rg-footer"><svg class="rg-footer__sea" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path class="rg-c-sea1" d="M-360 14q90 -10 180 0t180 0q90 -10 180 0t180 0q90 -10 180 0t180 0q90 -10 180 0t180 0q90 -10 180 0t180 0q90 -10 180 0t180 0V56H-360Z"/><path class="rg-c-sea2" d="M-220 28q75 -9 150 0t150 0q75 -9 150 0t150 0q75 -9 150 0t150 0q75 -9 150 0t150 0q75 -9 150 0t150 0q75 -9 150 0t150 0q75 -9 150 0t150 0V56H-220Z"/><path class="rg-c-deep" d="M-400 42q85 -8 170 0t170 0q85 -8 170 0t170 0q85 -8 170 0t170 0q85 -8 170 0t170 0q85 -8 170 0t170 0q85 -8 170 0t170 0q85 -8 170 0t170 0V56H-400Z"/></svg><div class="rg-container rg-footer__in"><div class="rg-footer__grid"><div><p class="rg-footer__brand">Regatta</p><p class="rg-footer__text">One look for school, family and official websites.</p></div><div><h3 class="rg-footer__title">On this page</h3><ul class="rg-footer__list"><li><a href="#slides">Slides</a></li><li><a href="#uses">Uses</a></li><li><a href="#flags">Flags</a></li><li><a href="#colours">Colours</a></li></ul></div><div><h3 class="rg-footer__title">The full system</h3><ul class="rg-footer__list"><li><a href="https://claude.ai/artifact/FSwUhmVL2sXRfgUF2UUm4r">Brand book and components</a></li><li><a href="#prompt">Prompt</a></li></ul></div></div><div class="rg-footer__base"><span>DM Serif Display, Frank Ruhl Libre, Assistant, DM Mono</span><span>Water facts: U.S. Geological Survey</span></div></div></footer>
+<template id="he-slides"><section class="rg-slide rg-slide--title rg-slide--tide" dir="rtl" lang="he"><svg class="rg-scene " viewBox="0 0 1280 720" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><rect class="rg-c-sky1" width="1280" height="720"/><circle class="rg-c-sky2" cx="846" cy="468" r="401.79999999999995"/><circle class="rg-c-sky3" cx="846" cy="468" r="294"/><circle class="rg-c-coral" cx="846" cy="468" r="196"/><rect class="rg-c-sea1" y="468" width="1280" height="252"/><rect class="rg-c-coral" x="714.7" y="480.6" width="294" height="8.6" rx="4.3"/><rect class="rg-c-coral" x="716.6" y="500.8" width="227.4" height="8.6" rx="4.3"/><rect class="rg-c-coral" x="734.3" y="520.9" width="254.8" height="8.6" rx="4.3"/><rect class="rg-c-coral" x="751.9" y="543.6" width="156.8" height="8.6" rx="4.3"/><rect class="rg-c-coral" x="767.6" y="566.3" width="188.2" height="8.6" rx="4.3"/><rect class="rg-c-coral" x="781.3" y="591.5" width="98" height="8.6" rx="4.3"/><path class="rg-c-sail" d="M690.8 418C703.6 436.6 710.9 457.4 712 474L690.8 474Z"/><path class="rg-c-sail" d="M689 425C684.7 448.2 677.3 460.9 672.4 474.8C679.4 471.9 684.7 472.5 689 473.1Z"/><path class="rg-c-hull" d="M670.3 476L715.1 476C714.6 480.5 711.6 483.5 707.6 483.5L681.2 483.5C675.9 482.8 672.4 479.8 670.3 476Z"/><path class="rg-c-sail" d="M618.5 433C627.3 445.8 632.3 460.2 633 471.6L618.5 471.6Z"/><path class="rg-c-sail" d="M617.3 437.8C614.4 453.8 609.4 462.6 606 472.2C610.8 470.2 614.4 470.6 617.3 471Z"/><path class="rg-c-hull" d="M604.6 473L635.1 473C634.8 476.1 632.7 478.2 630 478.2L612 478.2C608.4 477.7 606 475.6 604.6 473Z"/><path class="rg-c-sail" d="M742.5 439C750.1 449.9 754.4 462.1 755 471.8L742.5 471.8Z"/><path class="rg-c-sail" d="M741.4 443.1C738.9 456.7 734.5 464.2 731.6 472.3C735.8 470.6 738.9 471 741.4 471.3Z"/><path class="rg-c-hull" d="M730.4 473L756.8 473C756.5 475.7 754.7 477.4 752.4 477.4L736.8 477.4C733.7 477 731.6 475.2 730.4 473Z"/><path class="rg-c-sea2" d="M-192 573.84q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0V720H-192Z"/><g class="rg-boat"><rect class="rg-c-hull" x="1004.5" y="112.8" width="10" height="453.2"/><path class="rg-c-sail" d="M1014 126C1115.4 266.8 1171.5 425.2 1180 550.6L1014 550.6Z"/><path class="rg-c-sailshade" d="M1014 126C1044 280 1054.2 434 1044 550.6L1014 550.6Z"/><path class="rg-c-band" d="M1014 354.8L1135.8 354.8C1142.9 374.1 1149.1 393.2 1154.6 412L1014 412Z"/><path class="rg-c-sail" d="M1005 178.8C969.2 354.8 912.1 451.6 874 557.2C928.4 535.2 969.2 539.6 1005 544Z"/><path class="rg-c-sailshade" d="M1005 178.8C993.7 354.8 982.8 469.2 977.4 541.1C987 541.8 996.1 542.9 1005 544Z"/><path class="rg-c-hull" d="M857.7 566L1203.8 566C1199.9 600.3 1176.7 623.2 1145.7 623.2L942 623.2C901.2 617.5 874 594.6 857.7 566Z"/><path class="rg-c-coral" d="M870.4 584.3L1199.5 584.3C1198.2 588 1196.6 591.4 1194.8 594.6L880.2 594.6C876.7 591.4 873.4 587.9 870.4 584.3Z"/></g><path class="rg-c-sea3" d="M-371.2 634.32q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0V720H-371.2Z"/><path class="rg-c-deep" d="M-179.20000000000002 684.72q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0V720H-179.20000000000002Z"/></svg><div class="rg-slide__in"><p class="rg-slide__kicker" lang="he"><span class="rg-pennant rg-pennant--science"></span>מדעים, כיתה ח׳</p><div><h2 class="rg-slide__title" lang="he">מאיפה מגיע <span class="rg-hl">הגשם?</span></h2><p class="rg-slide__body">מחזור המים: מהים לשמיים ובחזרה.</p></div></div><p class="rg-slide__foot"><span>שיעור מדעים</span><span></span></p></section><section class="rg-slide rg-slide--agenda" dir="rtl" lang="he"><div class="rg-slide__in"><div class="rg-slide__split"><div class="rg-slide__top" style="align-content:center"><p class="rg-slide__kicker" lang="he"><span class="rg-pennant rg-pennant--science"></span>מדעים, כיתה ח׳</p><h2 class="rg-slide__title" lang="he">מה נלמד היום</h2></div><ol class="rg-slide__agenda"><li aria-current="step"><span>1</span><span>המסע של טיפה</span><span lang="he">3 דק׳</span></li><li><span>2</span><span>איפה נמצאים המים</span><span lang="he">4 דק׳</span></li><li><span>3</span><span>כמה זמן הם נשארים</span><span lang="he">2 דק׳</span></li><li><span>4</span><span>חידון קצר</span><span lang="he">דקה</span></li></ol></div></div><p class="rg-slide__foot"><span>מחזור המים</span><span dir="ltr">2</span></p></section><section class="rg-slide rg-slide--section" dir="rtl" lang="he"><div class="rg-slide__num" aria-hidden="true"><span>1</span></div><div class="rg-slide__in"><p class="rg-slide__kicker" lang="he"><span class="rg-pennant rg-pennant--science"></span>חלק ראשון</p><div><h2 class="rg-slide__title" lang="he">המסע של טיפה</h2><p class="rg-slide__body" style="margin-top:calc(20 * var(--u))">ארבע תחנות, והשמש עושה את כל העבודה.</p></div></div></section><section class="rg-slide rg-slide--picture" dir="rtl" lang="he"><div class="rg-slide__in"><div class="rg-slide__top"><p class="rg-slide__kicker" lang="he"><span class="rg-pennant rg-pennant--science"></span>המסע של טיפה</p><h2 class="rg-slide__heading" lang="he">השמש מרימה מים מהים</h2></div><ul class="rg-slide__list"><li>החום הופך את פני הים לאדים. המלח נשאר מאחור.</li><li>למעלה האדים מתקררים לטיפות זעירות. זה ענן.</li><li>הטיפות מתחברות, נעשות כבדות ויורדות כגשם או כשלג.</li></ul></div><figure class="rg-slide__pic"><svg viewBox="0 0 640 720" preserveAspectRatio="xMidYMax slice" role="img" aria-label="ציור: מים עולים מהים, הופכים לעננים, יורדים כגשם על ההרים וזורמים בחזרה"><rect class="rg-c-sailshade" width="640" height="720"/><circle class="rg-c-sail" cx="150" cy="190" r="150" opacity=".5"/><circle class="rg-c-coral" cx="150" cy="190" r="92"/><path class="rg-c-sky3" d="M250 520L420 262L520 400L570 340L700 520Z"/><path class="rg-c-sail" d="M420 262L374 332L398 350L420 330L446 354L472 334Z"/><path class="rg-c-sky2" d="M420 262L520 400L560 520H440L446 354Z" opacity=".55"/><path class="rg-c-sky1" d="M330 560C420 470 520 440 640 430V720H300Z"/><path class="rg-c-sea1" d="M560 436C520 480 600 500 530 545C480 580 420 580 380 610L430 640C500 610 590 600 600 540C606 500 566 480 600 433Z"/><path class="rg-c-sail" transform="translate(380 150) scale(1.5)" d="M20 60a26 26 0 0 1 4-52A40 40 0 0 1 98-8a32 32 0 0 1 46 22 24 24 0 0 1-2 46Z"/><path class="rg-c-sail" transform="translate(250 120) scale(0.7)" d="M20 60a26 26 0 0 1 4-52A40 40 0 0 1 98-8a32 32 0 0 1 46 22 24 24 0 0 1-2 46Z"/><path class="rg-c-sea1" d="M420 256l7 0l-12 58l-7 0Z"/><path class="rg-c-sea1" d="M448 270l7 0l-12 58l-7 0Z"/><path class="rg-c-sea1" d="M476 256l7 0l-12 58l-7 0Z"/><path class="rg-c-sea1" d="M504 270l7 0l-12 58l-7 0Z"/><path class="rg-c-sea1" d="M532 256l7 0l-12 58l-7 0Z"/><path class="rg-c-sea1" d="M560 270l7 0l-12 58l-7 0Z"/><path class="rg-c-sea1" d="M588 256l7 0l-12 58l-7 0Z"/><path class="rg-c-sea1" d="M-150 566q37.5 -12 75 0t75 0q37.5 -12 75 0t75 0q37.5 -12 75 0t75 0q37.5 -12 75 0t75 0q37.5 -12 75 0t75 0q37.5 -12 75 0t75 0q37.5 -12 75 0t75 0V720H-150Z"/><path class="rg-c-sea2" d="M-150 604q47.5 -14 95 0t95 0q47.5 -14 95 0t95 0q47.5 -14 95 0t95 0q47.5 -14 95 0t95 0q47.5 -14 95 0t95 0q47.5 -14 95 0t95 0V720H-150Z"/><path class="rg-c-sea3" d="M-200 652q42.5 -14 85 0t85 0q42.5 -14 85 0t85 0q42.5 -14 85 0t85 0q42.5 -14 85 0t85 0q42.5 -14 85 0t85 0q42.5 -14 85 0t85 0V720H-200Z"/><path class="rg-c-deep" d="M-130 694q50 -10 100 0t100 0q50 -10 100 0t100 0q50 -10 100 0t100 0q50 -10 100 0t100 0q50 -10 100 0t100 0V720H-130Z"/><path class="rg-c-sail" d="M75 540V412H63L80 390L97 412H85V540Z"/><path class="rg-c-sail" d="M145 540V372H133L150 350L167 372H155V540Z"/><path class="rg-c-sail" d="M215 540V412H203L220 390L237 412H225V540Z"/></svg></figure><p class="rg-slide__foot"><span>מחזור המים</span><span dir="ltr">4</span></p></section><section class="rg-slide rg-slide--steps" dir="rtl" lang="he"><div class="rg-slide__in"><div class="rg-slide__top"><p class="rg-slide__kicker" lang="he"><span class="rg-pennant rg-pennant--science"></span>המסע של טיפה</p><h2 class="rg-slide__heading" lang="he">ארבע תחנות בדרך</h2></div><ol class="rg-slide__steps"><li><svg viewBox="0 0 270 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle class="rg-c-sky2" cx="196" cy="58" r="62"/><circle class="rg-c-coral" cx="196" cy="58" r="36"/><path class="rg-c-sail" d="M57 122V74H45L62 52L79 74H67V122Z"/><path class="rg-c-sail" d="M99 122V56H87L104 34L121 56H109V122Z"/><path class="rg-c-sail" d="M141 122V74H129L146 52L163 74H151V122Z"/><path class="rg-c-sea1" d="M-90 134q22.5 -8 45 0t45 0q22.5 -8 45 0t45 0q22.5 -8 45 0t45 0q22.5 -8 45 0t45 0q22.5 -8 45 0t45 0V180H-90Z"/><path class="rg-c-sea2" d="M-80 156q27.5 -8 55 0t55 0q27.5 -8 55 0t55 0q27.5 -8 55 0t55 0q27.5 -8 55 0t55 0q27.5 -8 55 0t55 0V180H-80Z"/></svg><b>1</b><strong>אידוי</strong><span>השמש מחממת את הים והמים עולים.</span></li><li><svg viewBox="0 0 270 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle class="rg-c-sky2" cx="135" cy="92" r="86"/><path class="rg-c-sky3" transform="translate(120 58) scale(0.8)" d="M20 60a26 26 0 0 1 4-52A40 40 0 0 1 98-8a32 32 0 0 1 46 22 24 24 0 0 1-2 46Z"/><path class="rg-c-sail" transform="translate(44 78) scale(1.05)" d="M20 60a26 26 0 0 1 4-52A40 40 0 0 1 98-8a32 32 0 0 1 46 22 24 24 0 0 1-2 46Z"/></svg><b>2</b><strong>עיבוי</strong><span>האדים מתקררים ונהיים ענן.</span></li><li><svg viewBox="0 0 270 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle class="rg-c-sky2" cx="135" cy="82" r="86"/><path class="rg-c-sail" transform="translate(54 50) scale(1.05)" d="M20 60a26 26 0 0 1 4-52A40 40 0 0 1 98-8a32 32 0 0 1 46 22 24 24 0 0 1-2 46Z"/><path class="rg-c-coral" d="M84 122l7 0l-12 34l-7 0Z"/><path class="rg-c-coral" d="M110 136l7 0l-12 34l-7 0Z"/><path class="rg-c-coral" d="M136 122l7 0l-12 34l-7 0Z"/><path class="rg-c-coral" d="M162 136l7 0l-12 34l-7 0Z"/><path class="rg-c-coral" d="M188 122l7 0l-12 34l-7 0Z"/></svg><b>3</b><strong>משקעים</strong><span>הטיפות יורדות כגשם, שלג או ברד.</span></li><li><svg viewBox="0 0 270 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="rg-c-sky3" d="M-10 150L70 40L130 116L160 84L230 150Z"/><path class="rg-c-sail" d="M70 40L46 73L62 82L74 72L90 82L97 74Z"/><path class="rg-c-sea1" d="M88 96C70 116 116 122 100 146L160 146C150 124 100 116 104 96Z"/><path class="rg-c-sea1" d="M-90 140q22.5 -8 45 0t45 0q22.5 -8 45 0t45 0q22.5 -8 45 0t45 0q22.5 -8 45 0t45 0q22.5 -8 45 0t45 0V180H-90Z"/><path class="rg-c-sea2" d="M-80 160q27.5 -8 55 0t55 0q27.5 -8 55 0t55 0q27.5 -8 55 0t55 0q27.5 -8 55 0t55 0q27.5 -8 55 0t55 0V180H-80Z"/></svg><b>4</b><strong>איסוף</strong><span>הנהרות מחזירים את המים לים.</span></li></ol></div><p class="rg-slide__foot"><span>מחזור המים</span><span dir="ltr">5</span></p></section><section class="rg-slide rg-slide--statement rg-slide--tide" dir="rtl" lang="he"><div class="rg-slide__in"><h2 class="rg-slide__title" lang="he">הגשם שעל החלון שלכם היה <span class="rg-hl">פעם</span> חלק מהים.</h2><p class="rg-slide__body">המים לא נגמרים. הם זזים, שוב ושוב.</p></div><svg class="rg-slide__sea" viewBox="0 0 1280 160" preserveAspectRatio="none" aria-hidden="true"><path class="rg-c-sea1" d="M-240 26q60 -14 120 0t120 0q60 -14 120 0t120 0q60 -14 120 0t120 0q60 -14 120 0t120 0q60 -14 120 0t120 0q60 -14 120 0t120 0q60 -14 120 0t120 0q60 -14 120 0t120 0V160H-240Z"/><path class="rg-c-sea2" d="M-240 62q75 -14 150 0t150 0q75 -14 150 0t150 0q75 -14 150 0t150 0q75 -14 150 0t150 0q75 -14 150 0t150 0q75 -14 150 0t150 0q75 -14 150 0t150 0V160H-240Z"/><path class="rg-c-sea3" d="M-300 98q65 -12 130 0t130 0q65 -12 130 0t130 0q65 -12 130 0t130 0q65 -12 130 0t130 0q65 -12 130 0t130 0q65 -12 130 0t130 0q65 -12 130 0t130 0q65 -12 130 0t130 0V160H-300Z"/><path class="rg-c-sky2" d="M-190 134q70 -8 140 0t140 0q70 -8 140 0t140 0q70 -8 140 0t140 0q70 -8 140 0t140 0q70 -8 140 0t140 0q70 -8 140 0t140 0q70 -8 140 0t140 0V160H-190Z"/></svg></section><section class="rg-slide rg-slide--number" dir="rtl" lang="he"><div class="rg-slide__in"><p class="rg-slide__kicker" lang="he"><span class="rg-pennant rg-pennant--science"></span>איפה נמצאים המים</p><div style="align-self:center"><p class="rg-slide__big" dir="ltr" style="text-align:right">71%</p><p class="rg-slide__body">משטח כדור הארץ מכוסה במים. כל ריבוע ברשת הוא אחוז אחד.</p></div></div><span class="rg-waffle" style="--rows:7;--cells:1" aria-hidden="true"></span><p class="rg-slide__foot"><span>מקור: המכון הגאולוגי של ארה״ב (USGS)</span><span dir="ltr">7</span></p></section><section class="rg-slide rg-slide--comparison" dir="rtl" lang="he"><div class="rg-slide__in"><div class="rg-slide__top"><p class="rg-slide__kicker" lang="he"><span class="rg-pennant rg-pennant--science"></span>איפה נמצאים המים</p><h2 class="rg-slide__heading" lang="he">מים מלוחים ומים מתוקים</h2></div><div class="rg-slide__pair"><div class="rg-slide__side"><h3>מים מלוחים</h3><p class="rg-slide__fig" dir="ltr" style="text-align:right">97.5%</p><ul class="rg-slide__list"><li>אוקיינוסים, ימים ומי תהום מלוחים</li><li>אי אפשר לשתות בלי להוציא את המלח</li></ul></div><div class="rg-slide__side rg-slide__side--tide"><h3>מים מתוקים</h3><p class="rg-slide__fig" dir="ltr" style="text-align:right">2.5%</p><ul class="rg-slide__list"><li>רובם קפואים בקרח ובקרחונים</li><li>כל מה שאנחנו שותים מגיע מכאן</li></ul></div></div></div><p class="rg-slide__foot"><span>מקור: המכון הגאולוגי של ארה״ב (USGS)</span><span dir="ltr">8</span></p></section><section class="rg-slide rg-slide--chart" dir="rtl" lang="he"><div class="rg-slide__in"><div class="rg-slide__top"><p class="rg-slide__kicker" lang="he"><span class="rg-pennant rg-pennant--science"></span>איפה נמצאים המים</p><h2 class="rg-slide__heading" lang="he">רוב המים המתוקים כלואים בקרח</h2></div><div class="rg-chart rg-chart--focus" style="--max:70"><div class="rg-chart__row" data-key><span>קרח וקרחונים</span><span class="rg-chart__plot"><span class="rg-chart__bar" style="--v:68.7"></span><span class="rg-chart__val" dir="ltr">68.7%</span></span></div><div class="rg-chart__row"><span>מי תהום</span><span class="rg-chart__plot"><span class="rg-chart__bar" style="--v:30.1"></span><span class="rg-chart__val" dir="ltr">30.1%</span></span></div><div class="rg-chart__row"><span>אגמים, נהרות וכל השאר</span><span class="rg-chart__plot"><span class="rg-chart__bar" style="--v:1.2"></span><span class="rg-chart__val" dir="ltr">1.2%</span></span></div></div></div><p class="rg-slide__foot"><span>מקור: המכון הגאולוגי של ארה״ב (USGS)</span><span dir="ltr">9</span></p></section><section class="rg-slide rg-slide--table" dir="rtl" lang="he"><div class="rg-slide__in"><div class="rg-slide__top"><p class="rg-slide__kicker" lang="he"><span class="rg-pennant rg-pennant--science"></span>מחזור המים</p><h2 class="rg-slide__heading" lang="he">כמה זמן נשארת טיפה?</h2></div><table class="rg-table"><thead><tr><th scope="col">מקום</th><th scope="col">זמן ממוצע</th><th scope="col">במשפט אחד</th></tr></thead><tbody><tr data-key><th scope="row">האוויר</th><td>כ־9 ימים</td><td>התחנה הכי מהירה</td></tr><tr><th scope="row">נהרות</th><td>2 עד 6 חודשים</td><td>תמיד בתנועה</td></tr><tr><th scope="row">אגמים</th><td>50 עד 100 שנה</td><td>יותר מרוב החיים שלנו</td></tr><tr><th scope="row">אוקיינוסים</th><td>כ־3,000 שנה</td><td>ההמתנה הכי ארוכה</td></tr></tbody></table></div><p class="rg-slide__foot"><span>מקור: Pidwirny, Fundamentals of Physical Geography</span><span dir="ltr">10</span></p></section><section class="rg-slide rg-slide--timeline" dir="rtl" lang="he"><div class="rg-slide__in"><div class="rg-slide__top"><p class="rg-slide__kicker" lang="he"><span class="rg-pennant rg-pennant--science"></span>מחזור המים</p><h2 class="rg-slide__heading" lang="he">איך גילו את זה</h2></div><ol class="rg-slide__time"><li><b>1580</b><strong>ברנאר פאליסי</strong><span>כותב שהגשם לבדו ממלא את המעיינות והנהרות.</span></li><li><b>1674</b><strong>פייר פרו</strong><span>מודד את הגשם ליד נהר הסן: יש די והותר.</span></li><li><b>1687</b><strong>אדמונד האלי</strong><span>מחשב כמה מים עוזבים את הים כאדים.</span></li><li aria-current="true"><b>1802</b><strong>ג׳ון דלטון</strong><span>מחבר הכול: הגשם שווה לנהרות ועוד האידוי.</span></li></ol></div><p class="rg-slide__foot"><span>מחזור המים</span><span dir="ltr">11</span></p></section><section class="rg-slide rg-slide--quote" dir="rtl" lang="he"><div class="rg-slide__mark" aria-hidden="true"><span>“</span></div><div class="rg-slide__in"><blockquote lang="he">כל הנחלים הולכים אל הים, והים איננו מלא.</blockquote><p class="rg-slide__body"><b>קהלת א, ז</b></p></div><p class="rg-slide__foot"><span>מחזור המים</span><span dir="ltr">12</span></p></section><section class="rg-slide rg-slide--quiz" dir="rtl" lang="he"><div class="rg-slide__in"><div class="rg-slide__top"><p class="rg-slide__kicker" lang="he"><span class="rg-pennant rg-pennant--science"></span>שאלה 1</p><h2 class="rg-slide__heading" lang="he">איפה נמצאים רוב המים המתוקים?</h2></div><ol class="rg-slide__opts"><li><span>א</span><span>בנהרות ובאגמים</span></li><li data-right><span>ב</span><span>בקרח ובקרחונים</span><span>תשובה נכונה</span></li><li><span>ג</span><span>מתחת לאדמה</span></li><li><span>ד</span><span>בעננים ובגשם</span></li></ol></div><p class="rg-slide__foot"><span>מחזור המים</span><span dir="ltr">13</span></p></section><section class="rg-slide rg-slide--closing rg-slide--tide" dir="rtl" lang="he"><svg class="rg-scene " viewBox="0 0 1280 720" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><rect class="rg-c-sky1" width="1280" height="720"/><circle class="rg-c-sky2" cx="930" cy="468" r="307.5"/><circle class="rg-c-sky3" cx="930" cy="468" r="225"/><circle class="rg-c-coral" cx="930" cy="468" r="150"/><rect class="rg-c-sea1" y="468" width="1280" height="252"/><rect class="rg-c-coral" x="829.5" y="480.6" width="225" height="8.6" rx="4.3"/><rect class="rg-c-coral" x="831" y="500.8" width="174" height="8.6" rx="4.3"/><rect class="rg-c-coral" x="844.5" y="520.9" width="195" height="8.6" rx="4.3"/><rect class="rg-c-coral" x="858" y="543.6" width="120" height="8.6" rx="4.3"/><rect class="rg-c-coral" x="870" y="566.3" width="144" height="8.6" rx="4.3"/><rect class="rg-c-coral" x="880.5" y="591.5" width="75" height="8.6" rx="4.3"/><path class="rg-c-sail" d="M1120.9 412C1134.9 432.5 1142.8 455.5 1144 473.8L1120.9 473.8Z"/><path class="rg-c-sail" d="M1118.9 419.7C1114.2 445.3 1106.2 459.4 1100.8 474.7C1108.5 471.5 1114.2 472.2 1118.9 472.8Z"/><path class="rg-c-hull" d="M1098.5 476L1147.4 476C1146.8 481 1143.5 484.3 1139.2 484.3L1110.4 484.3C1104.6 483.5 1100.8 480.2 1098.5 476Z"/><path class="rg-c-sail" d="M1190.5 433C1199.3 445.8 1204.3 460.2 1205 471.6L1190.5 471.6Z"/><path class="rg-c-sail" d="M1189.3 437.8C1186.4 453.8 1181.4 462.6 1178 472.2C1182.8 470.2 1186.4 470.6 1189.3 471Z"/><path class="rg-c-hull" d="M1176.6 473L1207.1 473C1206.8 476.1 1204.7 478.2 1202 478.2L1184 478.2C1180.4 477.7 1178 475.6 1176.6 473Z"/><path class="rg-c-sea2" d="M-192 573.84q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0q64 -11.34 128 0t128 0V720H-192Z"/><g class="rg-boat"><rect class="rg-c-hull" x="694.5" y="251" width="10" height="309"/><path class="rg-c-sail" d="M704 260C771.9 356 810.2 464 816 549.5L704 549.5Z"/><path class="rg-c-sailshade" d="M704 260C723.2 365 730.2 470 723.2 549.5L704 549.5Z"/><path class="rg-c-band" d="M704 416L786 416C790.8 429.1 795 442.2 798.7 455L704 455Z"/><path class="rg-c-sail" d="M695 296C672.2 416 633.2 482 607.2 554C644.3 539 672.2 542 695 545Z"/><path class="rg-c-sailshade" d="M695 296C688.9 416 681.4 494 677.7 543.1C683.8 543.6 689.5 544.3 695 545Z"/><path class="rg-c-hull" d="M596.1 560L832.2 560C829.6 583.4 813.7 599 792.6 599L653.6 599C625.8 595.1 607.2 579.5 596.1 560Z"/><path class="rg-c-coral" d="M604.7 572.5L829.3 572.5C828.4 575 827.3 577.3 826.1 579.5L611.4 579.5C609 577.3 606.8 574.9 604.7 572.5Z"/></g><path class="rg-c-sea3" d="M-371.2 634.32q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0q83.2 -15.12 166.4 0t166.4 0V720H-371.2Z"/><path class="rg-c-deep" d="M-179.20000000000002 684.72q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0q70.4 -12.600000000000001 140.8 0t140.8 0V720H-179.20000000000002Z"/></svg><div class="rg-slide__in"><p class="rg-slide__kicker" lang="he"><span class="rg-pennant rg-pennant--science"></span>מחזור המים</p><div><h2 class="rg-slide__title" lang="he">תודה! יש <span class="rg-hl">שאלות?</span></h2><p class="rg-slide__body">מקורות: USGS, Water Science School.</p></div></div></section></template>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const names = {"en":["Title","Agenda","Section opener","Text and picture","Steps","Statement","Big number","Comparison","Chart","Table","Timeline","Quote","Quiz","Closing"],"he":["שער","סדר יום","פתיחת חלק","טקסט ותמונה","שלבים","משפט מפתח","מספר גדול","השוואה","גרף","טבלה","ציר זמן","ציטוט","חידון","סיום"]};
+  const stage = $('stage'), strip = $('strip'), en = stage.innerHTML, he = $('he-slides').innerHTML;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let lang = 'en', at = 0;
+  const mark = i => {
+    at = i;
+    $('sname').textContent = names[lang][i];
+    $('sname').lang = lang;
+    $('snum').textContent = (i + 1) + ' of ' + names.en.length;
+    [...strip.children].forEach((b, n) => b.setAttribute('aria-current', n === i));
+    $('prev').disabled = i === 0;
+    $('next').disabled = i === names.en.length - 1;
+  };
+  const go = (i, jump) => {
+    i = Math.max(0, Math.min(names.en.length - 1, i));
+    const s = stage.children[i], a = s.getBoundingClientRect(), b = stage.getBoundingClientRect();
+    stage.scrollBy({ left: a.left - b.left, behavior: jump || calm.matches ? 'instant' : 'smooth' });
+    mark(i);
+  };
+  const draw = () => {
+    stage.innerHTML = lang === 'he' ? he : en;
+    stage.dir = strip.dir = lang === 'he' ? 'rtl' : 'ltr';
+    strip.innerHTML = '';
+    [...stage.children].forEach((s, i) => {
+      const b = document.createElement('button'), c = s.cloneNode(true);
+      b.type = 'button';
+      b.setAttribute('aria-label', names.en[i] + ' slide');
+      c.setAttribute('aria-hidden', 'true');
+      c.inert = true;
+      b.append(c);
+      b.onclick = () => go(i);
+      strip.append(b);
+    });
+    go(at, true);
+  };
+  let wait;
+  stage.addEventListener('scroll', () => {
+    clearTimeout(wait);
+    wait = setTimeout(() => {
+      const i = Math.round(Math.abs(stage.scrollLeft) / stage.clientWidth);
+      if (i !== at) mark(i);
+    }, 90);
+  });
+  $('prev').onclick = () => go(at - 1);
+  $('next').onclick = () => go(at + 1);
+  stage.onkeydown = e => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (d) { e.preventDefault(); go(at + (lang === 'he' ? -d : d)); }
+  };
+  const tabs = [...document.querySelectorAll('[data-l]')];
+  const pick = t => {
+    lang = t.dataset.l;
+    tabs.forEach(x => { x.setAttribute('aria-selected', x === t); x.tabIndex = x === t ? 0 : -1; });
+    stage.setAttribute('aria-labelledby', t.id);
+    draw();
+  };
+  tabs.forEach((t, i) => {
+    t.onclick = () => pick(t);
+    t.onkeydown = e => { if (/^Arrow(Left|Right)$/.test(e.key)) { const n = tabs[1 - i]; pick(n); n.focus(); } };
+  });
+  addEventListener('resize', () => go(at, true));
+  $('menu-btn').onclick = () => $('menu-btn').setAttribute('aria-expanded', $('menu').classList.toggle('open'));
+  $('menu').onclick = () => { $('menu').classList.remove('open'); $('menu-btn').setAttribute('aria-expanded', 'false'); };
+  const copy = async (text, b, node) => {
+    const was = b.textContent;
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+    catch { if (node) getSelection().selectAllChildren(node); b.textContent = node ? 'Selected. Press Ctrl+C' : was; }
+    b.disabled = true;
+    setTimeout(() => { b.textContent = was; b.disabled = false; }, 1600);
+  };
+  document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(b.dataset.copy, b));
+  $('copy-prompt').onclick = () => copy($('ptext').textContent, $('copy-prompt'), $('ptext'));
+  at = 3;
+  draw();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+/* Regatta — generated from tokens.json */
+:root, [data-theme="cream"] {
+  --cream: #F6F0E4;
+  --cream-raised: #FBF7EF;
+  --cream-deep: #EADFCB;
+  --line: #DCCDB4;
+  --line-strong: #857660;
+  --ink: #141C33;
+  --ink-muted: #4A5068;
+  --ink-subtle: #585D71;
+  --navy: #1B2A4E;
+  --navy-hover: #12203F;
+  --navy-soft: #DFE4EF;
+  --on-navy: #FFFFFF;
+  --tide: #1B2A4E;
+  --on-tide: #F6F0E4;
+  --on-tide-muted: #C5CBDB;
+  --navy-bright: #AFC0EA;
+  --on-navy-bright: #0E1424;
+  --coral: #F26B5B;
+  --coral-ink: #A63A2A;
+  --coral-soft: #FCDCD7;
+  --highlight: #F26B5B;
+  --highlight-on-tide: #C8483A;
+  --success: #2F6B4A;
+  --success-soft: #DCEDE2;
+  --warning: #855600;
+  --warning-soft: #F6E7C8;
+  --danger: #B3261E;
+  --danger-soft: #F8DCD8;
+  --dusk-1: #24365F;
+  --dusk-2: #304674;
+  --sea: #2C6E8F;
+  --sea-deep: #23587A;
+  --sea-abyss: #1F4166;
+  --sail: #F6F0E4;
+  --sail-shade: #DCCDB4;
+  --hull: #101A33;
+  --chart-1: #34549C;
+  --chart-2: #E5604F;
+  --chart-3: #0E86AE;
+  --chart-4: #AD780E;
+  --chart-rest: #A79C88;
+  --shadow-sm: 0 1px 2px rgba(20, 28, 51, 0.08);
+  --shadow-md: 0 1px 2px rgba(20, 28, 51, 0.06), 0 12px 24px -12px rgba(20, 28, 51, 0.24);
+  --shadow-lg: 0 2px 4px rgba(20, 28, 51, 0.06), 0 30px 60px -20px rgba(20, 28, 51, 0.34);
+}
+[data-theme="night"] {
+  --cream: #0E1424;
+  --cream-raised: #161D31;
+  --cream-deep: #1F2740;
+  --line: #2E3753;
+  --line-strong: #717B98;
+  --ink: #F6F0E4;
+  --ink-muted: #C9CEDD;
+  --ink-subtle: #A3AAC0;
+  --navy: #9DB2EC;
+  --navy-hover: #BFCDF3;
+  --navy-soft: #24335A;
+  --on-navy: #0E1424;
+  --tide: #1B2A4E;
+  --on-tide: #F6F0E4;
+  --on-tide-muted: #C5CBDB;
+  --navy-bright: #AFC0EA;
+  --on-navy-bright: #0E1424;
+  --coral: #FF8A7A;
+  --coral-ink: #FF9D8F;
+  --coral-soft: #3A1F25;
+  --highlight: #C8483A;
+  --highlight-on-tide: #C8483A;
+  --success: #7FD3A0;
+  --success-soft: #14291F;
+  --warning: #E9B54A;
+  --warning-soft: #2E2209;
+  --danger: #FF8A80;
+  --danger-soft: #3A1618;
+  --dusk-1: #24365F;
+  --dusk-2: #304674;
+  --sea: #2C6E8F;
+  --sea-deep: #23587A;
+  --sea-abyss: #1F4166;
+  --sail: #F6F0E4;
+  --sail-shade: #DCCDB4;
+  --hull: #101A33;
+  --chart-1: #7E9BE8;
+  --chart-2: #F0705F;
+  --chart-3: #2C9FC6;
+  --chart-4: #C98F2A;
+  --chart-rest: #5D6886;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.5), 0 12px 24px -12px rgba(0, 0, 0, 0.8);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.5), 0 30px 60px -20px rgba(0, 0, 0, 0.9);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --container: 1120px;
+  --gutter-min: 16px;
+  --gutter-max: 48px;
+  --nav-h: 72px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+  --font-display: "DM Serif Display", "Frank Ruhl Libre", Georgia, serif;
+  --font-sans: Assistant, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+.display-xl { font-family: var(--font-display); font-size: 80px; line-height: 84px; font-weight: 400; letter-spacing: -0.015em; }
+.display-l { font-family: var(--font-display); font-size: 58px; line-height: 64px; font-weight: 400; letter-spacing: -0.01em; }
+.heading-1 { font-family: var(--font-display); font-size: 42px; line-height: 48px; font-weight: 400; letter-spacing: -0.005em; }
+.heading-2 { font-family: var(--font-display); font-size: 30px; line-height: 36px; font-weight: 400; }
+.heading-3 { font-family: var(--font-sans); font-size: 21px; line-height: 28px; font-weight: 700; }
+.body-l { font-family: var(--font-sans); font-size: 20px; line-height: 31px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 17px; line-height: 27px; font-weight: 400; }
+.body-s { font-family: var(--font-sans); font-size: 15px; line-height: 23px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 16px; line-height: 20px; font-weight: 600; }
+.eyebrow { font-family: var(--font-mono); font-size: 14px; line-height: 20px; font-weight: 500; }
+.data { font-family: var(--font-mono); font-size: 14px; line-height: 20px; font-weight: 400; }
+.slide-title { font-family: var(--font-display); font-size: 72px; line-height: 78px; font-weight: 400; letter-spacing: -0.015em; }
+.slide-heading { font-family: var(--font-display); font-size: 48px; line-height: 56px; font-weight: 400; letter-spacing: -0.005em; }
+.slide-body { font-family: var(--font-sans); font-size: 26px; line-height: 38px; font-weight: 400; }
+.slide-caption { font-family: var(--font-sans); font-size: 18px; line-height: 26px; font-weight: 600; }
