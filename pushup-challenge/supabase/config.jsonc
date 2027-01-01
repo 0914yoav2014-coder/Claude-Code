@@ -1,0 +1,50 @@
+{
+  // Local development config. `supabase config push` can apply the auth section to a hosted project.
+  // Full reference: https://supabase.com/docs/guides/local-development/cli/config
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "pushup-challenge",
+
+  "api": { "port": 54321, "schemas": ["public"], "max_rows": 1000, "auto_expose_new_tables": false },
+  "db": { "port": 54322, "major_version": 17, "seed": { "enabled": false } },
+  "studio": { "port": 54323 },
+  // Emails sent locally are caught here: http://127.0.0.1:54324
+  "local_smtp": { "enabled": true, "port": 54324 },
+
+  "auth": {
+    "site_url": "http://localhost:5173",
+    "additional_redirect_urls": [
+      "http://localhost:5173/**", "http://127.0.0.1:5173/**",
+      "http://localhost:4173/**", "http://127.0.0.1:4173/**"
+    ],
+    "minimum_password_length": 8,
+    "rate_limit": {
+      // Raised so the automated tests can create accounts quickly. Leave the hosted defaults alone.
+      "sign_in_sign_ups": 2000,
+      "token_verifications": 2000,
+      "token_refresh": 2000
+    },
+    "email": {
+      "enable_confirmations": true,
+      "double_confirm_changes": false,
+      "max_frequency": "1s",
+      "otp_length": 6,
+      "template": {
+        "confirmation": { "subject": "Confirm your PushUp Challenge account", "content_path": "./supabase/templates/confirmation.html" },
+        "recovery": { "subject": "Reset your PushUp Challenge password", "content_path": "./supabase/templates/recovery.html" }
+      }
+    },
+    "external": {
+      "google": {
+        // Turn on after following README → "Google sign-in". The app shows the button only when this is on.
+        "enabled": false,
+        "client_id": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)",
+        "secret": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)"
+      }
+    }
+  },
+
+  "functions": {
+    // Called by pg_cron with a shared secret instead of a user token.
+    "send-reminders": { "verify_jwt": false }
+  }
+}
