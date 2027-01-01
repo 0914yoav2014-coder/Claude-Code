@@ -18,7 +18,8 @@ export function ProgressRing({ target, reps, children, stroke = 7, className, la
   const gap = target === 1 ? 0 : Math.min((1.5 / C) * target, 0.34)
   const segments = {
     cx: 50, cy: 50, r: R, fill: 'none', strokeWidth: stroke, pathLength: target,
-    strokeDasharray: `${1 - gap} ${gap}`,
+    // Day 1 is one unbroken segment. Dashes would leave a hairline where they meet.
+    strokeDasharray: target === 1 ? undefined : `${1 - gap} ${gap}`,
     transform: `rotate(${-90 + (gap / 2 / target) * 360} 50 50)`,
   }
   return (
@@ -31,7 +32,7 @@ export function ProgressRing({ target, reps, children, stroke = 7, className, la
             <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
               <circle cx="50" cy="50" r={R} fill="none" stroke="#fff" strokeWidth={stroke + 2} pathLength={target} strokeDasharray={`${filled} ${target}`} transform="rotate(-90 50 50)" />
             </mask>
-            <circle {...segments} stroke={dimmed ? 'var(--muted)' : 'var(--mark)'} mask={`url(#${maskId})`} />
+            <circle {...segments} stroke={dimmed ? 'var(--muted)' : 'var(--mark)'} mask={filled < target ? `url(#${maskId})` : undefined} />
           </>
         )}
       </svg>
