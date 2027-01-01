@@ -6,6 +6,8 @@ React 19 · TypeScript · Tailwind CSS 4 · Supabase · Recharts · Vite PWA
 
 ## Set up
 
+The live project is already set up: its database is installed and `.env` holds its address and public key, so for that project skip steps 1 and 2. To run your own copy, follow them all.
+
 You need Node 22.22 or later and a free [Supabase](https://supabase.com) project. Until the project is connected, the app shows a setup screen instead of a login.
 
 ### 1. Database
@@ -30,7 +32,7 @@ This creates every table, constraint, security policy, function and the `avatars
 
 ### 2. Connect the app
 
-Copy `.env.example` to `.env.local` and fill in the project URL and the **publishable** key (Project Settings → API keys).
+`.env` points at the live project. For your own, copy `.env.example` to `.env.local` and fill in the project URL and the **publishable** key (Project Settings → API keys).
 
 ```bash
 npm run dev
@@ -108,7 +110,7 @@ Reminders follow each person's own time zone and skip finished days and rest day
 npm run build
 ```
 
-Upload `dist/` to any static host with HTTPS. `vercel.json` and `public/_redirects` already send every path to `index.html` on Vercel, Netlify and Cloudflare Pages. Set the project root to `pushup-challenge` and add the `VITE_` variables. The app has to live at the root of its domain, not in a sub-folder.
+Upload `dist/` to any static host with HTTPS. `vercel.json` and `public/_redirects` already send every path to `index.html` on Vercel, Netlify and Cloudflare Pages. Set the project root to `pushup-challenge` and, for your own project, add the `VITE_` variables. The app has to live at the root of its domain, not in a sub-folder.
 
 ## How the challenge works
 
