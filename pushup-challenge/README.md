@@ -47,9 +47,13 @@ In the dashboard under **Authentication → URL Configuration**:
 - **Site URL**: where the app is hosted, for example `https://pushups.example.com`
 - **Redirect URLs**: add `https://pushups.example.com/**` and `http://localhost:5173/**`
 
-Under **Authentication → Email**, paste `supabase/templates/confirmation.html` into *Confirm signup* and `supabase/templates/recovery.html` into *Reset password*. Supabase's own templates work too, but ours include a 6-digit code. That matters on iPhone: links in Mail open in Safari, so someone using the Home Screen app needs the code.
+**Emails need a decision before anyone else can join.** Supabase's built-in sender only delivers to members of your own Supabase team, and only a few messages per hour. Choose one:
 
-Supabase's built-in email sender only allows a few messages per hour. Add your own SMTP server before inviting people.
+- Add your own SMTP server under **Authentication → Emails → SMTP Settings**. This works on the free plan.
+- Use Google sign-in (next step), which sends no email.
+- Turn off **Confirm email**. People can then sign up without a working address, and password reset won't reach them.
+
+With SMTP in place, also paste `supabase/templates/confirmation.html` into *Confirm signup* and `supabase/templates/recovery.html` into *Reset password* (new free projects can't change templates without it). Supabase's own templates work too, but ours include a 6-digit code. That matters on iPhone: links in Mail open in Safari, so someone using the Home Screen app needs the code.
 
 ### 4. Google sign-in (optional)
 
@@ -88,7 +92,7 @@ pg_cron (every minute) → send-reminders Edge Function → Apple / Google / Moz
 
 5. Open `supabase/snippets/schedule_reminders.sql`, fill in the two values at the top, and run it in the SQL editor.
 
-Everything above fits in Supabase's free plan. Free projects pause after a week without activity, and reminders stop while paused.
+Everything above fits in Supabase's free plan, which allows two active projects. Free projects pause after a week without activity, and reminders stop while paused.
 
 | Where | Reminders |
 | --- | --- |

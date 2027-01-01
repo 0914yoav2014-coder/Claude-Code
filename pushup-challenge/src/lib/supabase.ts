@@ -78,6 +78,7 @@ export function errorMessage(error: unknown): string {
     weak_password: 'Choose a longer password, with at least 8 characters.',
     same_password: 'That is your current password. Choose a different one.',
     otp_expired: 'That link or code has expired or was already used. Ask for a new one.',
+    email_address_not_authorized: "This site can't send email to that address yet. Try Google sign-in, or contact whoever runs the site.",
     over_email_send_rate_limit: 'Too many emails were requested. Wait a few minutes and try again.',
     over_request_rate_limit: 'Too many attempts. Wait a few minutes and try again.',
     invite_not_found: 'This invite link is no longer active. Ask your friend for a new one.',
