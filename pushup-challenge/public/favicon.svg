@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="22" fill="#000"/><g transform="translate(9 9) scale(.82)">
+  <circle cx="50" cy="50" r="38" stroke="#c8ff00" stroke-width="11" stroke-dasharray="28.609 5.5" transform="rotate(-85.854 50 50)"/>
+  <path d="M34.5 56.5 50 41l15.500 15.500" stroke="#fff" stroke-width="10.500" stroke-linejoin="miter"/>
+</g></svg>

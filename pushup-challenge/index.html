@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>PushUp Challenge</title>
+    <meta name="description" content="One push-up on day one. 365 on day 365. Track every day of 2027." />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- iOS Home Screen -->
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="PushUp" />
+    <!-- Draws the page under the status bar and Dynamic Island; the layout pads itself with safe-area insets. -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <script>
+      // Before first paint: apply the saved theme, and mark Home Screen launches.
+      ;(function () {
+        var root = document.documentElement
+        try {
+          var t = localStorage.getItem('puc:theme') || 'dark'
+          if (t === 'system') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+          root.dataset.theme = t
+          if (t === 'light') document.querySelector('meta[name=theme-color]').content = '#ffffff'
+        } catch (e) {}
+        if (navigator.standalone) root.classList.add('ios-standalone')
+      })()
+    </script>
+    <style>
+      html { background: #000; }
+      html[data-theme='light'] { background: #fff; }
+      #boot { position: fixed; inset: 0; display: grid; place-items: center; }
+      #boot svg { width: 112px; height: 112px; }
+      html[data-theme='light'] #boot path { stroke: #000; }
+      html[data-theme='light'] #boot circle { stroke: #4c8a00; }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="boot" role="status" aria-label="Loading PushUp Challenge">
+        <svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="50" r="38" stroke="#c8ff00" stroke-width="11" stroke-dasharray="28.609 5.5" transform="rotate(-85.854 50 50)" /><path d="M34.500 56.500 50 41l15.500 15.500" stroke="#fff" stroke-width="10.500" /></svg>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
