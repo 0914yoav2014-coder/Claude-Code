@@ -1,0 +1,163 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/sofia-sans/wght.css';
+@import '@fontsource-variable/sofia-sans-extra-condensed/wght.css';
+
+/*
+ * Design tokens.
+ * Dark is true black so the page disappears into an OLED screen and the Dynamic Island.
+ * Lime is a fill with black text on it, in both themes. Where lime has to be read against
+ * the page itself (ring, chart marks, text) use `mark` / `mark-text`, which darken in light mode.
+ */
+:root {
+  --bg: #000000;
+  --surface: #141513;
+  --raised: #20221f;
+  --line: #2c2f2a;
+  --ink: #ffffff;
+  --muted: #9da39a;
+  --faint: #6e736b; /* large, secondary numerals only */
+  --accent: #c8ff00;
+  --on-accent: #000000;
+  --mark: #c8ff00;
+  --mark-text: #c8ff00;
+  --friend: #7d87ff;
+  --danger: #ff6b7a;
+  --scrim: rgb(0 0 0 / 0.72);
+
+  /* Read through variables so tests can simulate a device with a Dynamic Island. */
+  --sat: env(safe-area-inset-top, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  /* Height of the on-screen keyboard; set by useKeyboardInset(). */
+  --keyboard: 0px;
+
+  /* Inputs sit one step above whatever they are on; `on-surface` marks a grey container. */
+  --field: var(--surface);
+
+  color-scheme: dark;
+}
+[data-theme='light'] {
+  --bg: #ffffff;
+  --surface: #f1f3ee;
+  --raised: #e3e6de;
+  --line: #d9dcd3;
+  --ink: #0a0b0a;
+  --muted: #5c6159;
+  --faint: #7b8076;
+  --mark: #4c8a00;
+  --mark-text: #3c6e00;
+  --friend: #4b54d6;
+  --danger: #c2182f;
+  --scrim: rgb(10 11 10 / 0.5);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-black: #000;
+  --color-white: #fff;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-mark: var(--mark);
+  --color-mark-text: var(--mark-text);
+  --color-friend: var(--friend);
+  --color-danger: var(--danger);
+  --color-scrim: var(--scrim);
+  --font-sans: 'Sofia Sans Variable', system-ui, -apple-system, sans-serif;
+  --font-display: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* A phone lying on its side: wide, but only ~400px tall. */
+@custom-variant short (@media (orientation: landscape) and (max-height: 500px));
+/* Upright but not tall: small phones, and Safari with its toolbars showing. */
+@custom-variant compact (@media (orientation: portrait) and (max-height: 760px));
+
+@layer base {
+  html {
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: calc(var(--sat) + 1rem);
+  }
+  body {
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    /* clip, not hidden: hidden would turn the body into a scroller and break position: sticky */
+    overflow-x: clip;
+    overscroll-behavior-y: none;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  /* No double-tap zoom delay, no text selection or callout when holding a button. */
+  button, a, [role='button'], label, summary {
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+  }
+  button, nav a { user-select: none; -webkit-user-select: none; cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; }
+  /* iOS zooms the page when a focused field is smaller than 16px. */
+  input, select, textarea { font-size: max(1rem, 16px); }
+  input[type='number']::-webkit-inner-spin-button { appearance: none; }
+  dialog { margin: 0; padding: 0; border: 0; color: inherit; background: none; max-width: none; max-height: none; }
+  dialog::backdrop { background: var(--scrim); }
+}
+
+/* Giant athletic numerals. The face has generous built-in leading, so it is set tight. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.84;
+  letter-spacing: -0.015em;
+}
+
+@layer components {
+  .on-surface { --field: var(--raised); }
+
+  /* iOS always draws white status icons over a translucent bar, so give them black to sit on
+     whenever the page underneath is light. */
+  .status-bar-backdrop { display: none; }
+  .ios-standalone[data-theme='light'] .status-bar-backdrop,
+  .ios-standalone .status-bar-backdrop.always {
+    display: block; position: fixed; inset: 0 0 auto 0; height: var(--sat); background: #000; z-index: 100;
+  }
+
+  .page { animation: page-in 180ms ease-out; }
+  @keyframes page-in { from { opacity: 0; } }
+
+  .sheet[open] { animation: sheet-up 320ms var(--ease-out); }
+  .sheet[open]::backdrop { animation: page-in 200ms ease-out; }
+  @keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } }
+
+  .toast { animation: toast-in 260ms var(--ease-out); }
+  @keyframes toast-in { from { transform: translateY(-12px); opacity: 0; } }
+
+  /* Goal completed: lime floods out from where the ring sits, the check draws itself, then the words land. */
+  .flood { animation: flood 620ms cubic-bezier(0.7, 0, 0.2, 1) both; }
+  @keyframes flood { from { clip-path: circle(0% at 50% 40%); } to { clip-path: circle(150% at 50% 40%); } }
+  .check-disc { animation: pop 420ms 380ms var(--ease-out) both; }
+  @keyframes pop { from { transform: scale(0.4); opacity: 0; } 70% { transform: scale(1.06); } }
+  .check-path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 420ms 680ms ease-out forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .land { animation: land 460ms var(--delay, 800ms) var(--ease-out) both; }
+  @keyframes land { from { transform: translateY(24px); opacity: 0; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+}
